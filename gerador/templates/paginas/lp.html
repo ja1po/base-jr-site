@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% set v = sv.v4 %}
+{% block preload %}{% if AVIF and v.galeria %}<link rel="preload" as="image" type="image/avif" media="(min-width: 960px)" imagesrcset="{% for w in IMG[v.galeria[0][0]].widths %}assets/img/projetos/{{ v.galeria[0][0] }}-{{ w }}.avif {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="44vw">{% endif %}{% endblock %}
+{% block content %}
+
+{# 1. HERO — H1 = termo do anúncio; formulário acima da dobra #}
+<section class="lp4 hero" data-enter aria-labelledby="lp-titulo">
+  <div class="container lp4__grid">
+    <div class="lp4__intro">
+      {{ m.breadcrumb([(sv.menu, None)]) }}
+      <h1 id="lp-titulo" data-variants='{{ sv.variantes | tojson }}'>{{ sv.h1 }}</h1>
+      <p class="lp4__sub">{{ v.sub }}</p>
+      {% if VAR == 'b' %}<figure class="hq8 hq8--lp"><blockquote><p>“{{ DEP[v.dep].curto or DEP[v.dep].texto }}”</p></blockquote><figcaption><strong>{{ DEP[v.dep].nome }}</strong>, {{ DEP[v.dep].servico | lower }}</figcaption></figure>{% endif %}
+    </div>
+    <div class="lp4__form" id="orcamento">
+      {% if VAR == 'd' %}<div class="wa8"><p class="wa8__t">Fale direto com a equipe</p><a class="btn btn--cta btn--lg btn--block btn--wa8" href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-loc="hero">{{ m.icon('wa') }} Chamar no WhatsApp</a><p class="wa8__s">Resposta em até 24h úteis. Ou preencha o formulário abaixo.</p></div>{% endif %}
+      {{ m.lead_form('orcamento-' ~ sv.slug, sv.valor, 'Orçamento gratuito', '1 minuto · resposta em até 24h úteis') }}
+    </div>
+    <div class="lp4__more">
+      <ul class="lp4__list">{% for b in v.bullets %}<li>{{ m.icon('check') }}<span>{{ b }}</span></li>{% endfor %}</ul>
+      <p class="hero7__fact">{% if SENIOR %}{{ S.stats.anos }} de experiência · {{ S.stats.projetos }} projetos entregues · resposta em até 24h úteis{% else %}Mais de {{ S.stats.projetos | replace('+','') }} projetos entregues desde 2012 · resposta em até 24h úteis{% endif %}</p>
+      <div class="lp4__media">
+        {% if VAR == 'b' %}<figure class="lp7__pic">{{ m.pic('equipe-escadaria', 'Equipe da Base Jr reunida em uma escadaria no campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 760px, 1px', bare=True) }}<span class="tag3d tag3d--foto">Foto · equipe da Base Jr</span></figure>
+        {% elif v.galeria %}<figure class="lp7__pic" data-moment="picture-develops">{{ m.pic(v.galeria[0][0], IMG_ALT.get(v.galeria[0][0], v.galeria[0][1]), '(min-width: 960px) 760px, 1px', bare=True) }}<span class="tag3d">Imagem 3D · {{ v.galeria[0][1] }}</span></figure>
+        {% else %}{{ m.blueprint(sv.blueprint) }}{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if SENIOR %}
+{# 1b. QUEM CONFIA, logo abaixo do herói (modelo v8) #}
+<section class="tr8" aria-label="Clientes da Base Jr">
+  <div class="container">{{ m.logos_marquee() }}</div>
+</section>
+{% endif %}
+{% if v.galeria %}
+{# 2. TRABALHOS DESTE SERVIÇO #}
+<section class="section section--tight sec-gal" aria-labelledby="gal-titulo">
+  <div class="container">
+    <div class="head4 head4--row"><h2 id="gal-titulo" class="h3">{{ v.gal_titulo }}</h2><a class="link-arrow" href="portfolio.html">Ver portfólio {{ m.icon('arrow') }}</a></div>
+    {{ m.gallery(v.galeria) }}
+    {% if SENIOR %}<div class="gal8__depo">{{ m.depo(DEP[v.dep]) }}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if not SENIOR %}
+{# 3. QUEM CONFIA #}
+<section class="band-logos" aria-label="Clientes">
+  <div class="container">{{ m.logos() }}</div>
+</section>
+{% endif %}
+
+{# 4. O QUE VOCÊ RECEBE + PRAZO E INVESTIMENTO #}
+<section class="section" aria-labelledby="inc-titulo">
+  <div class="container inc4">
+    <div>
+      <h2 id="inc-titulo">O que você recebe</h2>
+      <ul class="inc4__list">{% for i in v.incluso %}<li>{{ m.icon('check') }}<span>{{ i }}</span></li>{% endfor %}</ul>
+    </div>
+    <aside class="inc4__box" aria-label="Prazo e investimento">
+      {% if SENIOR and not v.prazo_real and not v.valor_real %}
+      <dl><div><dt>Prazo e valor</dt><dd>Definidos na proposta, conforme o tamanho do seu projeto.</dd></div></dl>
+      {% else %}
+      <dl>
+        <div><dt>Prazo médio</dt><dd>{% if v.prazo_real %}{{ v.prazo_real }}{% else %}{{ m.ph(sv.prazo) }}{% endif %}</dd></div>
+        <div><dt>Investimento</dt><dd>A partir de {% if v.valor_real %}{{ v.valor_real }}{% else %}{{ m.ph(sv.investimento) }}{% endif %}</dd></div>
+        {% if v.valor_real %}<div><dt>Média de mercado</dt><dd class="inc4__mkt">{{ MERCADO.faixa }} por projeto de arquitetura, segundo a <a href="{{ MERCADO.url }}" target="_blank" rel="noopener">{{ MERCADO.fonte }}</a></dd></div>{% endif %}
+      </dl>
+      {% endif %}
+      <p class="inc4__fine">Valor e prazo exatos vão por escrito na proposta, sem custo.</p>
+      {% if sv.ancora %}<p class="inc4__anchor">Para comparar: pelo CUB-RS de {{ S.cub.mes }}, construir 100 m² em padrão normal custa cerca de <strong>{{ brl0(S.cub.R1N*100) }}</strong>. O projeto é uma fração disso e evita retrabalho. <a href="calculadora-custo-de-obra.html">Calcule a sua obra</a></p>{% endif %}
+      {{ m.cta('Pedir orçamento gratuito', '#orcamento', 'incluso', 'btn--block') }}
+    </aside>
+  </div>
+</section>
+
+{# 5. COMO FUNCIONA + QUEM ASSINA + MISSÃO #}
+{% if VAR != 'c' %}
+<section class="section section--tint" aria-labelledby="cf-titulo">
+  <div class="container">
+    <div class="head4"><h2 id="cf-titulo">Como funciona</h2><p>Você aprova cada etapa antes da próxima.</p></div>
+    {{ m.steps4(sv.etapas, 'steps4--cols') }}
+    {% if not SENIOR %}{{ m.trazer(v.trazer) }}{% endif %}
+    <div class="who4">
+      {% if SENIOR %}<div class="who4__head"><h3>Quem assina o seu projeto</h3><p>Nossos projetos são revisados por arquiteto e engenheiro parceiros, que assinam o registro de responsabilidade técnica (RRT ou ART) quando o projeto exige. A Base Jr é a empresa júnior de Arquitetura e Engenharia Civil da UFSM: sem fins lucrativos, por isso o preço é mais acessível.</p></div>
+      {% else %}<div class="who4__head"><h3>Quem assina o seu projeto</h3><p>Estudantes da UFSM desenvolvem; profissionais habilitados revisam e assinam. A Base Jr não tem fins lucrativos: a receita volta para a formação dos alunos (Lei 13.267/2016).</p></div>{% endif %}
+      {{ m.signers(sv.resp) }}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# 6. DEPOIMENTO (no modelo novo, fica junto dos trabalhos) #}
+{% if not SENIOR or not v.galeria %}
+<section class="section section--tight" aria-label="Depoimento de cliente">
+  <div class="container">{{ m.depo(DEP[v.dep]) }}</div>
+</section>
+{% endif %}
+
+{# 7. DÚVIDAS #}
+<section class="section section--tint" aria-labelledby="faq-titulo">
+  <div class="container faq4">
+    <div class="faq4__head">
+      <h2 id="faq-titulo">Perguntas sobre {{ sv.menu|lower }}</h2>
+      <p>Outra dúvida? <a href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-loc="faq">Fale com a gente no WhatsApp</a>.</p>
+    </div>
+    {{ m.faq(sv.faq) }}
+  </div>
+</section>
+
+{# 8. CTA FINAL + LINKS INTERNOS #}
+{% if VAR != 'c' %}
+<section class="section section--tight" aria-labelledby="final-titulo">
+  <div class="container">
+    {{ m.band4('Vamos tirar o seu projeto do papel?', 'Orçamento gratuito, com resposta em até 24h úteis.', '#orcamento', 'cta-final', sv.wa) }}
+    {{ m.see_also(sv.rel, sv.leia) }}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

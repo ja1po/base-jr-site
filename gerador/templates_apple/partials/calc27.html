@@ -1,0 +1,120 @@
+{# ===== v27: "Quanto custa construir em Santa Maria?" =====
+   Simulador em 4 etapas pelo CUB-RS (Sinduscon-RS). Os valores vêm de S.cub (conteudo.py),
+   que se atualiza todo mês. Nada de valores inventados: o que o CUB não mede aparece listado, sem preço. #}
+{% import 'partials/macros.html' as m with context %}
+
+{% macro ico(n) -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" class="c27__svg">{% if n == 'casa' %}<path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/>{% elif n == 'sobrado' %}<path d="M5 12 16 4l11 8M8 10.5V28h16V10.5M8 18.5h16M12 14h3M17 14h3M13 28v-5h6v5"/>{% elif n == 'predio' %}<path d="M9 28V4h14v24M5 28h22M13 8h2M17 8h2M13 12h2M17 12h2M13 16h2M17 16h2M13 20h2M17 20h2M14 28v-4h4v4"/>{% elif n == 'comercial' %}<path d="M5 12h22M6 12l2-6h16l2 6M7 12v16h18V12M11 28v-8h5v8M19 19h4v4h-4z"/>{% else %}<path d="M3 13 16 6l13 7v15H3zM8 28V18h16v10M8 22h16"/>{% endif %}</svg>
+{%- endmacro %}
+
+{% macro calc(id='c27', destino='#orcamento') -%}
+{% set c = S.cub %}
+<div class="c27" data-c27 id="{{ id }}" data-destino="{{ destino }}" data-servicos="{{ B }}index.html#servicos">
+  <script type="application/json" data-c27-dados>{{ {'tab': c.tab, 'var12': c.var12, 'mes': c.mes, 'publicado': c.publicado} | tojson }}</script>
+  <div class="c27__top">
+    <p class="c27__k">Simulador · CUB-RS de {{ c.mes }}</p>
+    <ol class="c27__prog" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+    <p class="c27__etapa" data-c27-etapa aria-live="polite">Etapa 1 de 4</p>
+  </div>
+
+  <form class="c27__form" data-c27-form novalidate>
+    <fieldset class="c27__p is-on" data-p="1">
+      <legend tabindex="-1">O que você vai construir?</legend>
+      <div class="c27__opts c27__opts--tipo">
+        {% for v, t, d in [('casa','Casa térrea','Um pavimento'), ('sobrado','Sobrado','Dois ou três pavimentos'), ('predio','Edifício residencial','Apartamentos'), ('comercial','Salas e lojas','Edifício comercial'), ('galpao','Galpão','Uso industrial ou depósito')] %}
+        <label class="c27__o"><input type="radio" name="tipo" value="{{ v }}"{% if loop.first %} checked{% endif %}><span class="c27__oi">{{ ico(v) }}</span><span class="c27__ot">{{ t }}</span><span class="c27__od">{{ d }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="c27__p" data-p="2" hidden>
+      <legend tabindex="-1">Qual o tamanho da obra?</legend>
+      <div class="c27__campo">
+        <label for="{{ id }}-area">Área construída total</label>
+        <div class="c27__num"><input type="number" id="{{ id }}-area" name="area" min="20" max="50000" step="1" value="100" inputmode="numeric" aria-describedby="{{ id }}-area-ajuda"><span aria-hidden="true">m²</span></div>
+        <input class="c27__range" type="range" min="30" max="500" step="5" value="100" aria-label="Área construída em metros quadrados" data-c27-range>
+        <small id="{{ id }}-area-ajuda">Some a área de todos os pavimentos, com garagem e varandas cobertas.</small>
+      </div>
+      <div class="c27__campo" data-c27-pavcampo hidden>
+        <label for="{{ id }}-pav">Número de pavimentos</label>
+        <div class="c27__passo"><button type="button" data-pav="-1" aria-label="Um pavimento a menos">−</button><input type="number" id="{{ id }}-pav" name="pav" min="1" max="40" value="2" inputmode="numeric"><button type="button" data-pav="1" aria-label="Um pavimento a mais">+</button></div>
+        <small data-c27-pavnota></small>
+      </div>
+    </fieldset>
+
+    <fieldset class="c27__p" data-p="3" hidden>
+      <legend tabindex="-1">Qual o padrão de acabamento?</legend>
+      <div class="c27__opts c27__opts--padrao">
+        {% for v, t, d in [('B','Baixo','Materiais simples e econômicos'), ('N','Normal','O mais comum, bom custo-benefício'), ('A','Alto','Materiais e acabamentos superiores'), ('S','Superior','Acima do alto: o CUB não mede, usamos o alto como piso')] %}
+        <label class="c27__o c27__o--txt"><input type="radio" name="padrao" value="{{ v }}"{% if v == 'N' %} checked{% endif %}><span class="c27__ot">{{ t }}</span><span class="c27__od">{{ d }}</span></label>
+        {% endfor %}
+      </div>
+      <p class="c27__aviso" data-c27-aviso hidden></p>
+    </fieldset>
+
+    <fieldset class="c27__p" data-p="4" hidden>
+      <legend tabindex="-1">A obra vai ter algum destes itens?</legend>
+      <p class="c27__ajuda">O CUB não inclui nenhum deles. Marque os que valem para você: eles aparecem no resumo como custos à parte.</p>
+      <div class="c27__chks">
+        {% for v, t in [('fundacao','Fundação e contenções'), ('projetos','Projetos, aprovação e taxas'), ('terreno','Compra do terreno'), ('elevador','Elevador'), ('equip','Ar-condicionado, aquecedor ou bombas'), ('externo','Muros, calçadas e paisagismo'), ('lazer','Piscina ou área de lazer')] %}
+        <label class="c27__c"><input type="checkbox" name="extra" value="{{ v }}" data-t="{{ t }}"><span>{{ t }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="c27__nav">
+      <button type="button" class="c27__voltar" data-c27-voltar hidden>{{ m.icon('arrow-left') }} Voltar</button>
+      <button type="submit" class="btn btn--cta c27__ir" data-c27-ir>Continuar {{ m.icon('arrow') }}</button>
+    </div>
+  </form>
+
+  <div class="c27__r" data-c27-r hidden tabindex="-1">
+    <p class="c27__k">Estimativa da sua obra</p>
+    <p class="c27__total"><span class="c27__pre" data-o="pre" hidden>a partir de </span><span data-o="total">—</span></p>
+    <p class="c27__m2"><strong data-o="m2">—</strong> por m² · <span data-o="cod">—</span></p>
+
+    <div class="c27__faixa" aria-label="Faixa de valores">
+      <div class="c27__fbar" aria-hidden="true"><span class="c27__fill"></span><i class="c27__ptmin"></i><i class="c27__ptmax"></i></div>
+      <dl class="c27__fx">
+        <div><dt>Mínimo</dt><dd data-o="min">—</dd><small>com os preços de hoje</small></div>
+        <div><dt>Máximo</dt><dd data-o="max">—</dd><small data-o="maxnota">—</small></div>
+      </dl>
+    </div>
+
+    <ul class="c27__res" data-o="resumo" role="list" aria-label="O que você informou"></ul>
+
+    <div class="c27__bl">
+      <p class="c27__h">A mesma obra em outros padrões</p>
+      <div class="c27__cmp" data-o="cmp"></div>
+    </div>
+
+    <div class="c27__bl">
+      <p class="c27__h">Fica fora desta conta</p>
+      <ul class="c27__fora" data-o="fora" role="list"></ul>
+    </div>
+
+    <details class="c27__como">
+      <summary>Como calculamos e fontes</summary>
+      <p data-o="metodo"></p>
+      <ul role="list">
+        <li><strong>CUB-RS de {{ c.mes }}</strong>, divulgado em {{ c.publicado }} pelo <a href="{{ c.url }}" target="_blank" rel="noopener">Sinduscon-RS</a>. Valores sem desoneração, de pesquisa com empresas do Rio Grande do Sul. Não existe um CUB só de Santa Maria.</li>
+        <li>Método da ABNT NBR 12.721:2006 e da Lei 4.591/1964. O CUB é um custo de referência de projetos-padrão, não o preço final de uma obra.</li>
+        {% if c.sinapi %}<li>Para comparar: o <a href="{{ c.sinapi.url }}" target="_blank" rel="noopener">SINAPI</a>, do {{ c.sinapi.fonte }}, indica {{ brl(c.sinapi.valor) }}/m² no RS em {{ c.sinapi.mes }} ({{ c.sinapi.regime }}). Ele usa outra cesta de projetos e não entra na conta.</li>{% endif %}
+        <li>Faixa: o mínimo usa o CUB de hoje; o máximo repete a alta dos últimos 12 meses, como se a obra levasse um ano.</li>
+      </ul>
+    </details>
+
+    <div class="c27__cta">
+      <p class="c27__ctat">Quer tirar seu projeto do papel?</p>
+      <p>Um projeto bem feito é o que deixa essa conta mais precisa.</p>
+      <div class="c27__ctab">
+        {% if destino == 'wa' %}<a class="btn btn--cta btn--wa8" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-c27-falar data-loc="calculadora">{{ m.icon('wa') }} Falar com a equipe</a>
+        {% else %}<a class="btn btn--cta" href="{{ destino }}" data-c27-falar data-cta="calculadora-falar">Falar com a equipe {{ m.icon('arrow') }}</a>{% endif %}
+        <a class="ln11" href="{{ B }}index.html#servicos" data-cta="calculadora-servicos">Conhecer os serviços {{ m.icon('arrow') }}</a>
+      </div>
+    </div>
+    <button type="button" class="c27__refazer" data-c27-refazer>Refazer a simulação</button>
+  </div>
+  <noscript><p class="c27__ns">Para usar o simulador, ative o JavaScript. A tabela do CUB-RS está em <a href="{{ B }}blog/quanto-custa-construir-casa-santa-maria.html">quanto custa construir em Santa Maria</a>.</p></noscript>
+</div>
+{%- endmacro %}

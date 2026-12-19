@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% block preload %}{% if AVIF and VAR != 'c' %}{% set heroimg = 'equipe-escadaria' if VAR == 'b' else 'casa-sandra-carlos-fachada' %}<link rel="preload" as="image" type="image/avif" imagesrcset="{% for w in IMG[heroimg].widths %}assets/img/projetos/{{ heroimg }}-{{ w }}.avif {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 46vw, 100vw">{% endif %}{% endblock %}
+{% block content %}
+{#- Modelo novo (Sênior) + teste A/B.
+    a = controle: herói com imagem 3D → serviços → processo → trabalhos → por que → orçamento.
+    b = prova no topo: foto da equipe + depoimento no herói; trabalhos e "por que" antes dos serviços.
+    c = orçamento direto: formulário no herói, página curta (sem grade de serviços e sem processo).
+    d = WhatsApp primeiro: o botão principal abre o WhatsApp; o formulário fica como alternativa.
+    Mesma marca, mesmos dados, nada inventado; só muda ordem, ênfase e canal. #}
+
+{% set lead = 'Projetos de casas, reformas e comércios com preço mais acessível. Somos a empresa júnior de Arquitetura e Engenharia Civil da UFSM.' %}
+
+{% macro facts() -%}
+<ul class="facts8" role="list">
+  <li><strong>{{ S.stats.anos }}</strong><span>de experiência</span></li>
+  <li><strong>{{ S.stats.projetos }}</strong><span>projetos entregues</span></li>
+  <li><strong>24h úteis</strong><span>para responder seu pedido</span></li>
+</ul>
+{%- endmacro %}
+
+{% macro cta_row() -%}
+{% if VAR == 'd' %}
+<div class="hero7__cta"><a class="btn btn--cta btn--lg btn--wa8" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="hero">{{ m.icon('wa') }} Chamar no WhatsApp</a><a class="link-arrow" href="#orcamento" data-cta="hero-form">Prefiro o formulário {{ m.icon('arrow') }}</a></div>
+<p class="hero8__note">Respondemos em até 24h úteis. Sem compromisso.</p>
+{% else %}
+<div class="hero7__cta">{{ m.cta('Pedir orçamento gratuito', '#orcamento', 'hero') }}<a class="link-arrow" href="#projetos">Ver projetos {{ m.icon('arrow') }}</a></div>
+{% endif %}
+{%- endmacro %}
+
+{# ---------- 1. HERÓI ---------- #}
+{% if VAR == 'c' %}
+<section class="lp4 hero hero8c" data-enter aria-labelledby="h-titulo" id="topo">
+  <div class="container lp4__grid">
+    <div class="lp4__intro">
+      <h1 id="h-titulo">Arquitetura e engenharia em Santa Maria</h1>
+      <p class="lp4__sub">{{ lead }}</p>
+    </div>
+    <div class="lp4__form" id="orcamento">
+      {{ m.lead_form('orcamento-home', '', 'Orçamento gratuito', '1 minuto · resposta em até 24h úteis', 'h2') }}
+    </div>
+    <div class="lp4__more">
+      {{ facts() }}
+      <div class="hero8__trust hero8__trust--always">{{ m.logos_marquee() }}</div>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="hero hero7 hero8{% if VAR == 'b' %} hero8b{% endif %}" data-enter aria-labelledby="h-titulo">
+  <div class="container wrap">
+   <div class="hero-text hero7__grid">
+    <div class="hero7__text">
+      <h1 id="h-titulo">Arquitetura e engenharia em Santa Maria</h1>
+      {% if VAR == 'b' %}
+      <p class="hero7__lead">{{ S.stats.anos }} e mais de {{ S.stats.projetos | replace('+','') }} projetos entregues. Somos a empresa júnior de Arquitetura e Engenharia Civil da UFSM, com preço mais acessível.</p>
+      {% else %}
+      <p class="hero7__lead">{{ lead }}</p>
+      {% endif %}
+      {{ cta_row() }}
+      {% if VAR == 'b' %}
+      <figure class="hq8">
+        <blockquote><p>“{{ DEP['lidia'].texto }}”</p></blockquote>
+        <figcaption><strong>{{ DEP['lidia'].nome }}</strong>, cliente de projeto de interiores</figcaption>
+      </figure>
+      {% else %}
+      {{ facts() }}
+      {% endif %}
+      <div class="hero8__trust">{{ m.logos_marquee() }}</div>
+    </div>
+    <div class="hero7__media hero__media">
+      {% if VAR == 'b' %}
+      {{ m.pic('equipe-escadaria', 'Equipe da Base Jr reunida em uma escadaria no campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 960px, 100vw', eager=True) }}
+      <span class="tag3d tag3d--foto">Foto · equipe da Base Jr no campus da UFSM</span>
+      {% else %}
+      {{ m.pic('casa-sandra-carlos-fachada', 'Imagem 3D da fachada de um sobrado com pedra, madeira e varanda, projeto da Base Jr', '(min-width: 960px) 960px, 100vw', eager=True) }}
+      <span class="tag3d">Imagem 3D · Residência Sandra e Carlos</span>
+      {% endif %}
+    </div>
+   </div>
+  </div>
+</section>
+<section class="tr8" aria-label="Clientes da Base Jr">
+  <div class="container wrap">{{ m.logos_marquee() }}</div>
+</section>
+{% endif %}
+
+{# ---------- seções ---------- #}
+{% macro servicos() -%}
+<section class="section s7" id="servicos" aria-labelledby="sv-titulo">
+  <div class="container wrap">
+    <h2 id="sv-titulo">Projetos para casa, reforma e comércio</h2>
+    <ul class="svc4" role="list">
+      {% for c in HOME_SERV %}
+      <li><a class="svc4__card" href="{{ c.slug }}.html" data-cta="servico-{{ c.slug }}">
+        <div class="svc4__media m-zoom">{{ m.pic(c.img, c.alt, '(min-width: 960px) 700px, 100vw') }}</div>
+        <div class="svc4__body"><h3>{{ c.titulo }}</h3><p>{{ c.texto }}</p></div>
+        <span class="svc4__go" aria-hidden="true">{{ m.icon('arrow') }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    <p class="svc4__more"><span>Também fazemos</span>{% for sl in HOME_MAIS %}<a class="svc4__link" href="{{ sl }}.html">{{ SV[sl].menu }}</a>{% endfor %}<a class="svc4__calc" href="calculadora-custo-de-obra.html">{{ m.icon('calc') }} Calcular o custo da obra</a></p>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro processo() -%}
+<section class="section s7 st8" id="como-funciona" aria-labelledby="cf-titulo">
+  <div class="container wrap">
+    <div class="head7"><h2 id="cf-titulo">Como fazemos o seu projeto arquitetônico</h2><p class="st8__note">Modelagem e imagem 3D: Lancheria Serve Bem, projeto da Base Jr.</p></div>
+    <ol class="st8__list" role="list" tabindex="0" aria-label="Etapas do projeto arquitetônico (no celular, deslize para o lado)">
+      <li>
+        <figure class="st8__pic st8__pic--equipe m-zoom">{{ m.pic('equipe-campus', 'Equipe da Base Jr reunida no campus da UFSM', '(min-width: 960px) 400px, 100vw') }}<span class="tag3d tag3d--foto">Foto · equipe da Base Jr</span></figure>
+        <span class="st8__n" aria-hidden="true">01</span>
+        <h3>Diagnóstico e proposta</h3>
+        <p>Vamos até o local, entendemos o que você precisa e enviamos a proposta por escrito, com escopo, prazo e valor.</p>
+      </li>
+      <li>
+        <figure class="st8__pic m-zoom">{{ m.pic('serve-bem-modelo', 'Modelo digital do salão da Lancheria Serve Bem, com mesas, painel ripado e letreiro', '(min-width: 960px) 400px, 100vw') }}<span class="tag3d">Modelagem</span></figure>
+        <span class="st8__n" aria-hidden="true">02</span>
+        <h3>Levantamento e modelagem</h3>
+        <p>Medimos o espaço e modelamos o que existe, para projetar em cima da realidade.</p>
+      </li>
+      <li>
+        <figure class="st8__pic m-zoom">{{ m.pic('serve-bem-interior', 'Imagem 3D do salão da Lancheria Serve Bem, com cadeiras amarelas e letreiro em neon', '(min-width: 960px) 400px, 100vw') }}<span class="tag3d">Imagem 3D</span></figure>
+        <span class="st8__n" aria-hidden="true">03</span>
+        <h3>Projeto e imagens 3D</h3>
+        <p>Você vê o resultado em 3D e aprova cada ajuste antes de receber o projeto final.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro projetos() -%}
+<section class="section s7 section--tint" id="projetos" aria-labelledby="pj-titulo">
+  <div class="container wrap">
+    <div class="head7"><h2 id="pj-titulo">Projetos da Base Jr</h2><a class="link-arrow" href="portfolio.html">Ver o portfólio completo {{ m.icon('arrow') }}</a></div>
+    <ul class="pj7" role="list">
+      {% for pid, img in [('sibrama','sibrama-depois'), ('quarto','quarto-infantil-depois'), ('queijo-e-carne','queijo-e-carne-fachada'), ('interiores','interiores-sala-jantar')] %}
+      {% set p = P[pid] %}
+      <li><a class="pj7__card" href="projetos/{{ pid }}.html">
+        <span class="pj7__media m-zoom">{{ m.pic(img, IMG_ALT.get(img, p.titulo), '(min-width: 960px) 600px, 100vw') }}</span>
+        <strong>{{ p.titulo }}</strong><span>{{ {'residencial':'Residencial','reforma':'Reforma e interiores','comercial':'Comercial'}[p.cat.split()[0]] }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro porque(com_depo=True) -%}
+<section class="section s7 why7 why8" id="por-que" aria-labelledby="pq-titulo">
+  <div class="container wrap">
+    <div class="why7__grid">
+      <div class="why7__text">
+        <h2 id="pq-titulo">Assinatura profissional. Preço de empresa júnior.</h2>
+        <dl class="why7__list">
+          {% for p in PILARES %}<div><dt>{{ p.t }}</dt><dd>{{ p.d }}</dd></div>{% endfor %}
+        </dl>
+        <a class="link-arrow" href="sobre.html">Conhecer a Base Jr {{ m.icon('arrow') }}</a>
+      </div>
+      {% if VAR == 'b' %}
+      <figure class="why7__pic why8__pic" data-moment="picture-develops">{{ m.pic('amabile-cozinha-churrasqueira', IMG_ALT['amabile-cozinha-churrasqueira'], '(min-width: 960px) 1100px, 100vw', bare=True) }}<figcaption class="tag3d">Imagem 3D · área gourmet Amabile</figcaption></figure>
+      {% else %}
+      <figure class="why7__pic why8__pic" data-moment="picture-develops">{{ m.pic('equipe-escadaria', 'Equipe da Base Jr reunida em uma escadaria no campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 1100px, 100vw', bare=True) }}<figcaption class="tag3d">Equipe da Base Jr no campus da UFSM</figcaption></figure>
+      {% endif %}
+    </div>
+    {% if com_depo %}
+    <div class="why7__proof">
+      {{ m.google_badge() }}
+      {{ m.depo(DEP['lidia']) }}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro orcamento(com_form=True) -%}
+<section class="section s7 orc7" id="{{ 'orcamento' if com_form else 'duvidas-sec' }}" aria-labelledby="orc-titulo">
+  <div class="container wrap budget4{% if not com_form %} budget4--faq{% endif %}">
+    {% if com_form %}
+    <div class="budget4__text">
+      <h2 id="orc-titulo">{{ 'Prefere o formulário?' if VAR == 'd' else 'Peça o orçamento do seu projeto' }}</h2>
+      <p>Quatro toques e o seu contato. Em até 24h úteis você recebe escopo, prazo e valor por escrito.</p>
+      <ul class="facts7" role="list"><li>Orçamento gratuito</li><li>Sem compromisso</li><li>Resposta em até 24h úteis</li></ul>
+    </div>
+    <div class="budget4__form">{{ m.lead_form('orcamento-home', '', 'Orçamento gratuito', 'Leva menos de 1 minuto.', 'h3') }}</div>
+    {% else %}
+    <h2 id="orc-titulo" class="sr-only">Dúvidas</h2>
+    {% endif %}
+    <div class="faq7" id="duvidas">
+      <h3 id="faq-titulo">Dúvidas sobre o orçamento do projeto</h3>
+      {{ m.faq(FAQ_HOME_V4) }}
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{# ---------- ordem por variante ---------- #}
+{% if VAR == 'b' %}
+{{ projetos() }}
+{{ porque() }}
+{{ processo() }}
+{{ servicos() }}
+{{ orcamento() }}
+{% elif VAR == 'c' %}
+{{ projetos() }}
+{{ porque() }}
+{{ orcamento(False) }}
+{% else %}
+{{ servicos() }}
+{{ processo() }}
+{{ projetos() }}
+{{ porque() }}
+{{ orcamento() }}
+{% endif %}
+{% endblock %}

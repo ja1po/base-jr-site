@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section"><div class="container thanks">
+  <h1>Esta página não existe (ou mudou de endereço)</h1>
+  <p class="lead">Mas o seu projeto pode existir. Escolha por onde seguir:</p>
+  <div class="cta-row" style="justify-content:center">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', '404') }}</div>
+  <p style="margin-top:20px"><a href="index.html">Voltar ao início</a> · <a href="portfolio.html">Ver portfólio</a> · <a href="blog.html">Blog</a></p>
+</div></section>
+{% endblock %}

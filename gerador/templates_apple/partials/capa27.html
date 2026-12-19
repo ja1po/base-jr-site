@@ -1,0 +1,17 @@
+{# v27g: capa de tela cheia (mesma linguagem da página inicial) para páginas internas #}
+{% import 'partials/macros.html' as m with context %}
+{% macro capa(img, titulo, lead, eb, hid, loc, pos='50% 45%', segundo=None) -%}
+<section class="h27 h27--int" aria-labelledby="{{ hid }}" data-h27 style="--h27-pos:{{ pos }}">
+  <figure class="h27__bg">{{ m.pic(img, '', '100vw', eager=True, bare=True) }}</figure>
+  <div class="h27__veu" aria-hidden="true"></div>
+  <div class="h27__c">
+    <p class="h27__eb">{{ eb }}</p>
+    <h1 id="{{ hid }}" class="h27__t">{{ titulo }}</h1>
+    <p class="h27__lead">{{ lead }}</p>
+    <div class="h27__acoes">
+      <a class="btn btn--cta btn--lg" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">Pedir orçamento {{ m.icon('arrow') }}</a>
+      {% if segundo %}<a class="h27__sec" href="{{ segundo[1] }}">{{ segundo[0] }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}

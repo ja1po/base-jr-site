@@ -1,0 +1,341 @@
+{
+ "amabile-area-gourmet": {
+  "w": 2048,
+  "h": 1152,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2048
+  ]
+ },
+ "amabile-cozinha-churrasqueira": {
+  "w": 1800,
+  "h": 1350,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ]
+ },
+ "casa-sandra-carlos-fachada": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
+ "escritorio-depois-1": {
+  "w": 1333,
+  "h": 1000,
+  "widths": [
+   480,
+   800,
+   1200,
+   1333
+  ]
+ },
+ "escritorio-depois-2": {
+  "w": 1333,
+  "h": 1000,
+  "widths": [
+   480,
+   800,
+   1200,
+   1333
+  ]
+ },
+ "escritorio-antes": {
+  "w": 1078,
+  "h": 1440,
+  "widths": [
+   480,
+   800,
+   1078
+  ]
+ },
+ "cozinha-reforma-depois-1": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "cozinha-reforma-depois-2": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "interiores-sala-jantar": {
+  "w": 1100,
+  "h": 619,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "interiores-cozinha": {
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "interiores-banheiro-1": {
+  "w": 900,
+  "h": 1125,
+  "widths": [
+   480,
+   800,
+   900
+  ]
+ },
+ "interiores-banheiro-2": {
+  "w": 900,
+  "h": 1125,
+  "widths": [
+   480,
+   800,
+   900
+  ]
+ },
+ "serve-bem-fachada": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "serve-bem-salao": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "quarto-infantil-antes": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
+ "quarto-infantil-depois": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "residencial-cozinha-jantar": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "residencial-sala-jantar": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "cozinha-marmore": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "queijo-e-carne-fachada": {
+  "w": 1350,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1350
+  ]
+ },
+ "sibrama-antes": {
+  "w": 1200,
+  "h": 896,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sibrama-depois": {
+  "w": 1644,
+  "h": 925,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1644
+  ]
+ },
+ "area-de-lazer-spa": {
+  "w": 1778,
+  "h": 1000,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "lidia-sala": {
+  "w": 833,
+  "h": 460,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "base-sala-ct": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
+ "base-sala-ct-2": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
+ "serve-bem-modelo": {
+  "w": 1032,
+  "h": 677,
+  "widths": [
+   480,
+   800,
+   1032
+  ]
+ },
+ "serve-bem-interior": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "equipe-campus": {
+  "w": 2576,
+  "h": 1720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "equipe-escadaria": {
+  "w": 2576,
+  "h": 1720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2576
+  ]
+ },
+ "equipe-evento": {
+  "w": 2048,
+  "h": 1363,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "casa-sandra-carlos-fachada-traco": {
+  "w": 2000,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "amabile-area-gourmet-traco": {
+  "w": 2048,
+  "h": 1152,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "bairro-casas": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ }
+}

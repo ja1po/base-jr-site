@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+  <div class="container container--narrow prose">
+    {{ m.breadcrumb([('Política de Privacidade', None)]) }}
+    <h1 style="font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem)">Política de Privacidade</h1>
+    <p class="muted">Última atualização: {{ m.ph('data de publicação') }}. Texto-base para revisão jurídica antes de publicar.</p>
+    <h2>Quem somos</h2>
+    <p>Base Júnior — Empresa Júnior de Engenharia Civil e Arquitetura da UFSM ({{ m.ph('razão social') }}, CNPJ {{ m.ph('CNPJ') }}), com sede no Centro de Tecnologia da UFSM, sala 229, Av. Roraima, 1000, Camobi, Santa Maria – RS. Somos a controladora dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD).</p>
+    <h2>Quais dados coletamos e para quê</h2>
+    <table>
+      <thead><tr><th>Dado</th><th>Finalidade</th><th>Base legal (LGPD)</th></tr></thead>
+      <tbody>
+        <tr><td>Nome, WhatsApp, e-mail e informações do projeto (formulários)</td><td>Responder ao seu pedido e enviar a proposta ou o material solicitado</td><td>Procedimentos preliminares a contrato, a seu pedido (art. 7º, V) e consentimento (art. 7º, I)</td></tr>
+        <tr><td>Origem da visita (página de entrada, campanha e identificador de clique do Google)</td><td>Saber quais conteúdos e anúncios trazem pedidos</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+        <tr><td>Cookies de medição e de anúncios</td><td>Estatísticas de visitas (Google Analytics) e medição de conversões (Google Ads)</td><td>Consentimento (art. 7º, I) — só após você aceitar</td></tr>
+      </tbody>
+    </table>
+    <h2 id="cookies">Cookies</h2>
+    <p>Cookies de medição e de anúncios só são ativados se você clicar em “Aceitar” no aviso de cookies. Você pode mudar a escolha a qualquer momento pelo link “Preferências de cookies”, no rodapé. Usamos o modo de consentimento do Google: sem o seu aceite, essas ferramentas não gravam cookies no seu navegador.</p>
+    <h2>Com quem compartilhamos</h2>
+    <p>Não vendemos dados. Eles podem ser processados por fornecedores que nos ajudam a operar o site: o serviço de formulários ({{ m.ph('fornecedor do formulário') }}), o Google (Analytics, Tag Manager e Ads) e a hospedagem do site ({{ m.ph('hospedagem') }}). Também compartilhamos o necessário com os profissionais responsáveis técnicos quando você contrata um projeto.</p>
+    <h2>Por quanto tempo guardamos</h2>
+    <p>Dados de pedidos que não viraram projeto são guardados por até {{ m.ph('prazo, ex.: 12 meses') }} e depois excluídos. Dados de clientes são mantidos pelo prazo exigido por lei e pelas normas profissionais.</p>
+    <h2>Seus direitos</h2>
+    <p>Você pode pedir acesso, correção, exclusão, portabilidade e informações sobre o uso dos seus dados, além de revogar o consentimento (art. 18 da LGPD). Escreva para {{ m.ph('e-mail do encarregado de dados') }} ou {{ S.email }}.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{#- Regularização: diagnóstico em 4 perguntas. Diz o caminho provável, sem prometer resultado. #}
+<div class="dg9" data-diag aria-labelledby="dg-titulo">
+  <div class="dg9__head"><p class="dg9__k">Diagnóstico rápido · 4 perguntas</p><h2 id="dg-titulo" class="dg9__t">O seu imóvel está regular?</h2></div>
+  {% for q, nome, cond in [
+    ('A construção tem projeto aprovado na Prefeitura?', 'aprovado', ''),
+    ('O que está construído hoje é igual ao projeto aprovado?', 'igual', 'aprovado'),
+    ('O imóvel tem habite-se?', 'habite', ''),
+    ('A construção está averbada na matrícula do imóvel?', 'averbada', '')] %}
+  <fieldset class="dg9__q" data-q="{{ nome }}"{% if cond %} data-if="{{ cond }}"{% endif %}>
+    <legend><span class="dg9__n" aria-hidden="true"></span>{{ q }}</legend>
+    <div class="dg9__ops">
+      {% for val, rot in [('sim','Sim'), ('nao','Não'), ('naosei','Não sei')] %}<input type="radio" name="dg-{{ nome }}" id="dg-{{ nome }}-{{ val }}" value="{{ val }}"><label for="dg-{{ nome }}-{{ val }}">{{ rot }}</label>{% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+  <div class="dg9__res" aria-live="polite" data-diag-res>
+    <p class="dg9__wait">Responda às perguntas para ver o caminho provável.</p>
+  </div>
+  <template data-diag-tpl>
+    <p class="dg9__rk">Caminho provável</p>
+    <p class="dg9__rt" data-r-t></p>
+    <ol class="dg9__rs" role="list" data-r-s></ol>
+    <p class="dg9__rn">Isto não é um parecer técnico. A análise gratuita confirma o caminho com os seus documentos.</p>
+    <a class="btn9 btn9--cta btn9--sm" href="#orcamento" data-cta="diagnostico">Pedir análise gratuita {{ m.icon('arrow') }}</a>
+  </template>
+</div>

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% import 'partials/pr.html' as pr with context %}
+{% block content %}
+{% set sv_ = SV[pj.servico] %}
+{% set tipo = pj.label if pj.label not in ['Depois'] else 'Interiores' %}
+<section class="h9 h9--pj" aria-labelledby="pj-titulo">
+  <div class="w9 pj9__head">
+    <div>
+      {{ m.breadcrumb([('Portfólio', B ~ 'portfolio.html'), (pj.titulo, None)]) }}
+      <p class="h9__k"><span>Prancha do projeto</span><span>{{ tipo }}</span></p>
+      <h1 id="pj-titulo">{{ pj.titulo }}</h1>
+      <p class="h9__lead">{{ pj.resumo }}</p>
+    </div>
+    {{ pr.carimbo([('Tipo', tipo), ('Serviço', '<a href="' ~ B ~ sv_.slug ~ '.html">' ~ sv_.menu ~ '</a>'), ('Tema', pj.tags | join(' · '))] + ([('Avaliação do cliente', pj.avaliacao)] if pj.avaliacao else []), 'cb9--pj', 'Ficha do projeto') }}
+  </div>
+</section>
+
+<section class="sec9 sec9--flush" aria-label="Imagens do projeto">
+  <div class="w9 pj9__imgs">
+    {% if antes %}
+      {{ pr.cmp(depois[0], antes, IMG_ALT.get(depois[0], pj.titulo), IMG_ALT.get(antes, pj.titulo), 'Imagem 3D', 'Antes · foto', 'cmp-' ~ pj.id, eager=True, pos=50, ar='16/10', nota='Arraste para comparar o antes (foto do local) com a proposta (imagem 3D).') }}
+      {% set resto = depois[1:] %}
+    {% else %}
+      <figure class="fr9 fr9--main">{{ m.pic(depois[0], IMG_ALT.get(depois[0], pj.titulo), '(min-width: 1240px) 1200px, 100vw', eager=True, bare=True) }}<figcaption class="tag9">Imagem 3D</figcaption></figure>
+      {% set resto = depois[1:] %}
+    {% endif %}
+    {% if resto %}<ul class="pj9__more" role="list">{% for img in resto %}<li><figure class="fr9">{{ m.pic(img, IMG_ALT.get(img, pj.titulo), '(min-width: 960px) 600px, 100vw') }}<figcaption class="tag9">Imagem 3D</figcaption></figure></li>{% endfor %}</ul>{% endif %}
+  </div>
+</section>
+
+{% if caso %}
+<section class="sec9" aria-labelledby="cs-titulo">
+  <div class="w9">
+    {{ pr.head('Memorial', 'Estudo de caso', (caso.titulo.split(':')[0] if ':' in caso.titulo else 'O projeto') ~ ': o pedido e a solução', 'cs-titulo') }}
+    {{ pr.carimbo([('Pedido', caso.problema), ('Solução', caso.solucao), ('Resultado', caso.resultado)], 'cb9--memo cb9--3') }}
+  </div>
+</section>
+{% endif %}
+
+{% if pj.depoimento %}{% set d = DEP[pj.depoimento] %}
+<section class="sec9" aria-label="Depoimento do cliente"><div class="w9"><figure class="qt9"><blockquote><p>{{ d.texto }}</p></blockquote><figcaption><strong>{{ d.nome }}</strong><span>{{ d.servico | lower }}</span></figcaption></figure></div></section>
+{% endif %}
+
+<section class="sec9 sec9--tight" aria-labelledby="pj-cta">
+  <div class="w9">
+    <div class="bd9">
+      <div><p class="bd9__k">Próxima prancha</p><h2 id="pj-cta">Quer um projeto como este?</h2><p>Orçamento gratuito de {{ sv_.menu|lower }}, com resposta em até 24h úteis.</p></div>
+      {{ pr.acoes(B ~ sv_.slug ~ '.html#orcamento', 'projeto-' ~ pj.id, sv_.wa) }}
+    </div>
+  </div>
+</section>
+
+<section class="sec9" aria-labelledby="rel-titulo">
+  <div class="w9">
+    <div class="ph9row"><h2 id="rel-titulo" class="ph9__mini">Outros projetos</h2><a class="ln9" href="{{ B }}portfolio.html">Ver portfólio completo {{ m.icon('arrow') }}</a></div>
+    <ul class="pf9 pf9--3" role="list">
+      {% for q in relacionados %}
+      <li class="pf9__i"><a class="pf9__a" href="{{ B }}projetos/{{ q.id }}.html"><span class="pf9__media">{{ m.pic(q.imgs[0], q.alts[0], '(min-width: 960px) 420px, 100vw') }}</span><span class="pf9__cb"><span class="pf9__t"><strong>{{ q.titulo }}</strong><small>{{ q.label if q.label not in ['Depois'] else 'Interiores' }}</small></span><span class="pf9__go" aria-hidden="true">{{ m.icon('arrow') }}</span></span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

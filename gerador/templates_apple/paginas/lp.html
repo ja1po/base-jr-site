@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% set v4 = sv.v4 %}
+{% block preload %}{% if v4.galeria %}<link rel="preload" as="image" type="image/webp" media="(min-width: 960px)" imagesrcset="{% for w in IMG[v4.galeria[0][0]].widths %}assets/img/projetos/{{ v4.galeria[0][0] }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="100vw">{% endif %}{% endblock %}
+{% block content %}
+{#- v11: página de serviço. Formulário no topo (anúncio), fotografia grande logo abaixo,
+    trabalhos em composição assimétrica, depoimento com estrelas, etapas tipográficas. #}
+
+<section class="h11 h11--lp" aria-labelledby="lp-titulo">
+  <div class="w11 h11__formgrid">
+    <div class="h11__intro">
+      {{ m.breadcrumb([(sv.menu, None)]) }}
+      <h1 id="lp-titulo" class="h11__t h11__t--md" data-variants='{{ sv.variantes | tojson }}'>{{ sv.h1 }}</h1>
+      <p class="h11__lead">{{ v4.sub }}</p>
+      {{ v.fatos() }}
+      {% if VAR == 'b' %}{{ v.quote(DEP[v4.dep], 'qt11--mini') }}{% endif %}
+    </div>
+    <div class="h11__form" id="orcamento">
+      {{ m.lead_form('orcamento-' ~ sv.slug, sv.valor, 'Peça seu orçamento', '1 minuto · resposta em até 24h úteis') }}
+    </div>
+    <ul class="h11__bul" role="list">{% for b in v4.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {% if VAR == 'b' %}
+  {{ v.foto('equipe-escadaria', 'Equipe da Base Jr reunida em uma escadaria no campus da UFSM, com a bandeira da empresa', '100vw', 'b', 'ph11--band', tag='Foto · equipe da Base Jr', tag_foto=True) }}
+  {% elif v4.galeria %}
+  {{ v.foto(v4.galeria[0][0], IMG_ALT.get(v4.galeria[0][0], v4.galeria[0][1]), '100vw', 'b', 'ph11--band ph11--dup', tag='Imagem 3D · ' ~ v4.galeria[0][1]) }}
+  {% endif %}
+</section>
+
+<section class="s11 s11--nums" aria-label="Clientes da Base Jr">
+  <div class="w11"><div class="tr11">{{ m.logos_marquee() }}</div></div>
+</section>
+
+{% if v4.galeria %}
+<section class="s11" aria-labelledby="gal-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split">
+      <div>{{ v.eb('Projetos deste serviço') }}<h2 id="gal-titulo">{{ v4.gal_titulo }}</h2></div>
+      <a class="ln11" href="portfolio.html">Ver portfólio {{ m.icon('arrow') }}</a>
+    </header>
+    <ul class="pj11 pj11--lp" role="list">
+      {% for img, leg in v4.galeria[:4] %}{% set cls = 'abcd'[loop.index0] %}
+      <li class="pj11__i pj11__i--{{ cls }}"><figure class="pj11__fig">
+        {{ v.foto(img, IMG_ALT.get(img, leg), '(min-width: 960px) 66vw, 100vw' if cls in 'ad' else '(min-width: 960px) 34vw, 100vw', 'b', 'ph11--pj', tag='Imagem 3D') }}
+        <figcaption class="pj11__cap"><strong>{{ leg }}</strong></figcaption>
+      </figure></li>
+      {% endfor %}
+    </ul>
+    {{ v.quote(DEP[v4.dep]) }}
+  </div>
+</section>
+{% else %}
+<section class="s11" aria-label="Depoimento de cliente">
+  <div class="w11">{{ v.quote(DEP[v4.dep], 'qt11--first') }}</div>
+</section>
+{% endif %}
+
+{#- v22: "O que você recebe", "Como funciona" e "Quem assina" viraram uma seção só (os três diziam a mesma coisa). #}
+<section class="s11 s11--tint" aria-labelledby="cf-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split">
+      <div>{{ v.eb('Como funciona') }}<h2 id="cf-titulo">Você aprova cada etapa, tudo por escrito</h2></div>
+      <p class="hd11__note">{% if SENIOR and not v4.prazo_real and not v4.valor_real %}Prazo e valor vão por escrito na proposta.{% else %}Valor e prazo exatos vão por escrito na proposta, sem custo.{% endif %}</p>
+    </header>
+    <ol class="et11" role="list">{% for s in sv.etapas %}<li><span class="et11__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>{% endfor %}</ol>
+    {% if sv.ancora %}<p class="cf22__cub">Para comparar: construir 100 m² custa cerca de <strong>{{ brl0(S.cub.R1N*100) }}</strong> (CUB-RS, {{ S.cub.mes }}). O projeto é uma fração disso.</p>{% endif %}
+    <p class="pr23__sig">Revisão e assinatura: {% for k in sv.resp %}{% set r = RESP[k] %}{{ r.nome }}{% if not loop.last %} e {% endif %}{% endfor %}, quando o projeto exige.</p>
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="faq-titulo">
+  <div class="w11 fq11 fq11--lp">
+    <div><h2 id="faq-titulo">Perguntas sobre {{ sv.menu|lower }}</h2><p>Outra dúvida? <a href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-loc="faq">Fale com a gente no WhatsApp</a>.</p></div>
+    {{ m.faq(sv.faq) }}
+  </div>
+</section>
+
+{% if VAR != 'c' %}
+<section class="fn11" aria-labelledby="final-titulo">
+  <div class="w11 fn11__in">
+    <h2 id="final-titulo">Vamos tirar o seu projeto do papel?</h2>
+    <p>Resposta em até 24h úteis, sem compromisso.</p>
+    <div class="ac11"><a class="btn btn--cta btn--lg btn--wa8" href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-loc="cta-final">{{ m.icon('wa') }} Pedir pelo WhatsApp</a></div>
+  </div>
+</section>
+{% if sv.rel or sv.leia %}<div class="w11">{{ m.see_also(sv.rel, sv.leia) }}</div>{% endif %}
+{% endif %}
+{% endblock %}

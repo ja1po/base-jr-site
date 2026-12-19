@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% block preload %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG['casa-sandra-carlos-fachada'].widths %}assets/img/projetos/casa-sandra-carlos-fachada-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="100vw" fetchpriority="high">{% endblock %}
+{% block content %}
+{#- v27 "Institucional sênior" (modelo Sênior + teste A/B).
+    a = controle · b = prova antes · c = contato logo após a capa · d = WhatsApp primeiro.
+    Todas as versões abrem com a mesma capa; muda a ordem dos blocos. #}
+
+{# ---------- 1. CAPA CINEMATOGRÁFICA ---------- #}
+<section class="h27" aria-labelledby="h-titulo" data-h27>
+  <figure class="h27__bg">
+    {{ m.pic('casa-sandra-carlos-fachada', '', '100vw', eager=True, bare=True) }}
+  </figure>
+  <div class="h27__veu" aria-hidden="true"></div>
+  <div class="h27__c">
+    <img class="h27__logo" src="{{ B }}assets/img/logo-base-jr-claro.svg" alt="Base Jr — Engenharia Civil e Arquitetura" width="2075" height="697">
+    <h1 id="h-titulo" class="h27__t">Arquitetura e engenharia em Santa&nbsp;Maria</h1>
+    <p class="h27__lead">Projeto para construir, reformar ou regularizar seu imóvel, com preço mais acessível e resposta em até 24h úteis.</p>
+    <div class="h27__acoes">
+      <a class="btn btn--cta btn--lg{{ ' btn--wa8' if VAR == 'd' }}" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="hero">{% if VAR == 'd' %}{{ m.icon('wa') }} Chamar no WhatsApp{% else %}Pedir orçamento {{ m.icon('arrow') }}{% endif %}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- 2. NÚMEROS + QUEM CONFIA ---------- #}
+{% set NUMS = [(14, ' anos', 'de experiência'), (150, '+', 'projetos entregues'), (50, '+', 'estudantes por ano'), (24, 'h úteis', 'para responder')] %}
+<section class="s11 s11--nums" id="numeros" aria-label="A Base Jr em números e clientes">
+  <div class="w11">
+    {{ v.nums(NUMS) }}
+    <div class="tr11">{{ m.logos_marquee() }}</div>
+  </div>
+</section>
+
+{% macro servicos(tint=False) -%}
+<section class="s11{{ ' s11--tint' if tint }}" id="servicos" aria-labelledby="sv-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="sv-titulo" class="sv17__t">Projetamos o que vai ser construído. <span class="sv17__m">Regularizamos o que já existe.</span></h2>
+    </header>
+    <div class="ar11s ar11s--2">
+    <article class="ar11">
+      <a class="ar11__media" href="projeto-de-casa.html" tabindex="-1" aria-hidden="true">{{ v.foto('casa-sandra-carlos-fachada', '', '(min-width: 960px) 62vw, 50vw', 'r', 'ph11--ar', tag='Imagem 3D · Casa Sandra e Carlos') }}</a>
+      <div class="ar11__t">
+        <h3><a href="projeto-de-casa.html" data-cta="servico-projeto">Projeto arquitetônico</a></h3>
+        <p class="ar11__curto">Planta, fachada e imagens 3D para você ver tudo antes de construir.</p>
+        <ul class="sb16" role="list">
+          {% for sl in ['projeto-de-casa','reforma-e-interiores','projeto-comercial'] %}<li><a href="{{ sl }}.html" data-cta="servico-{{ sl }}">{{ {'projeto-de-casa':'Casa nova','reforma-e-interiores':'Reforma e interiores','projeto-comercial':'Comercial'}[sl] }} {{ m.icon('arrow') }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </article>
+    <article class="ar11 ar11--rev">
+      <a class="ar11__media" href="regularizacao-de-imovel.html" tabindex="-1" aria-hidden="true">{{ v.foto('bairro-casas', '', '(min-width: 960px) 62vw, 50vw', 'l', 'ph11--ar', tag='Foto ilustrativa', tag_foto=True) }}</a>
+      <div class="ar11__t">
+        <h3><a href="regularizacao-de-imovel.html" data-cta="servico-regularizacao-de-imovel">Regularização de imóvel</a></h3>
+        <p class="ar11__curto">Seu imóvel em dia na Prefeitura para vender, financiar ou ampliar.</p>
+        <a class="ln11" href="regularizacao-de-imovel.html" data-cta="servico-regularizar">Regularizar meu imóvel {{ m.icon('arrow') }}</a>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro projetos(tint=False) -%}
+<section class="s11{{ ' s11--tint' if tint }}" id="projetos" aria-labelledby="pj-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split">
+      <div><h2 id="pj-titulo">Projetos que já saíram do papel</h2></div>
+      <a class="ln11" href="portfolio.html">Ver todos {{ m.icon('arrow') }}</a>
+    </header>
+    <ul class="pj11" role="list">
+      {% for pid, img, cls in [('sibrama','sibrama-depois','a'), ('quarto','quarto-infantil-depois','b'), ('queijo-e-carne','queijo-e-carne-fachada','c'), ('amabile','amabile-area-gourmet','d')] %}
+      {% set p = P[pid] %}
+      <li class="pj11__i pj11__i--{{ cls }}"><a href="projetos/{{ pid }}.html">
+        {{ v.foto(img, IMG_ALT.get(img, p.titulo), '(min-width: 960px) 66vw, 100vw' if cls in 'ad' else '(min-width: 960px) 34vw, 100vw', 'b', 'ph11--pj', tag='Imagem 3D') }}
+        <span class="pj11__cap"><strong>{{ p.titulo }}</strong><span>{{ {'residencial':'Residencial','reforma':'Reforma e interiores','comercial':'Comercial'}[p.cat.split()[0]] }}</span></span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endmacro %}
+
+{# Prova social: os 4 depoimentos reais publicados pela Base, em cartões lado a lado #}
+{% macro prova(tint=True) -%}
+{% set g = S.google %}
+<section class="s11 pr27{{ ' s11--tint' if tint }}" id="depoimentos" aria-labelledby="pr-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split pr27__hd">
+      <div><h2 id="pr-titulo">O que dizem nossos clientes</h2></div>
+      {% if g and g.url and g.nota and (g.avaliacoes or 0) >= 5 %}
+      <a class="pr27__nota" href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.nota }}</strong><span class="pr27__est" aria-hidden="true">★★★★★</span><span>{{ g.avaliacoes }} avaliações no Google</span></a>
+      {% endif %}
+    </header>
+    {% import 'partials/depo29.html' as dp with context %}
+    {{ dp.carrossel(['pedro','lidia','eloes','gabriel'] if VAR == 'b' else ['lidia','pedro','eloes','gabriel']) }}
+    <p class="pr23__sig">Revisão e assinatura: Arq. Gabriel Munhoz (CAU) e Eng. Guilherme Lotito (CREA), quando o projeto exige.</p>
+  </div>
+</section>
+{%- endmacro %}
+
+
+{# Presença humana: último bloco, colado no rodapé (como no site da ITEP).
+   A foto do integrante entra em RETRATO (conteudo.py); sem ela, só a marca. #}
+{% macro equipe() -%}
+<section class="eq27{{ ' eq27--foto' if RETRATO }}" id="orcamento" aria-labelledby="eq-titulo">
+  <div class="w11 eq27__grid">
+    <div class="eq27__arte">
+      <svg class="eq27__marca" viewBox="0 0 675 697" aria-hidden="true"><defs><linearGradient id="eq27g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0084C7"/><stop offset=".48" stop-color="#917F7F"/><stop offset=".78" stop-color="#E75325"/><stop offset="1" stop-color="#FBC31B"/></linearGradient></defs><path fill="url(#eq27g)" d="M511 0 L0 148 L1 165 L506 19 L657 157 L656 206 L462 112 L1 213 L1 294 L401 244 L419 245 L657 292 L657 342 L1 342 L2 421 L261 471 L649 424 L658 425 L658 472 L656 474 L218 570 L202 565 L1 466 L1 548 L164 697 L675 550 L675 533 L169 678 L18 540 L18 495 L20 494 L214 588 L674 487 L674 405 L267 455 L18 406 L18 359 L674 359 L673 277 L414 227 L18 274 L18 228 L20 226 L458 130 L475 136 L674 233 L674 149Z"/></svg>
+      {% if RETRATO %}<img class="eq27__pessoa" src="{{ B }}assets/img/{{ RETRATO.arquivo }}" alt="{{ RETRATO.alt }}" width="{{ RETRATO.w }}" height="{{ RETRATO.h }}" loading="lazy" decoding="async">{% endif %}
+    </div>
+    <div class="eq27__t">
+      <h2 id="eq-titulo">Gente de verdade por trás de cada projeto</h2>
+      <p>Seu projeto é feito por estudantes de Engenharia Civil e Arquitetura da UFSM e revisado por profissionais registrados quando o projeto exige. Chame a equipe e tire suas dúvidas.</p>
+      <div class="eq27__acoes">
+        <a class="btn btn--cta btn--lg btn--wa8" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="equipe">{{ m.icon('wa') }} Falar com a equipe</a>
+        <a class="ln11" href="sobre.html">Conhecer a Base {{ m.icon('arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+
+{# ---------- ordem por variante (a equipe fecha a página, colada no rodapé) ---------- #}
+{% if VAR == 'b' %}
+{{ projetos(False) }}
+{{ prova(True) }}
+{{ servicos(False) }}
+{% elif VAR == 'c' %}
+{{ projetos(True) }}
+{{ servicos(False) }}
+{{ prova(True) }}
+{% else %}
+{{ servicos(False) }}
+{{ projetos(True) }}
+{{ prova(False) }}
+{% endif %}
+{% import 'partials/faq27.html' as fq with context %}
+{{ fq.faq(FAQ_HOME_V27, 'faq-titulo') }}
+{{ equipe() }}
+{% endblock %}

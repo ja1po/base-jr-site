@@ -1,0 +1,180 @@
+{% import 'partials/macros.html' as m with context %}<!DOCTYPE html>
+<html lang="pt-BR" class="no-js{{ ' ap' if APPLE }}" data-type="service" data-variante="{{ VAR }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% if APPLE %}<script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"*.html"},{"not":{"href_matches":"*obrigado*"}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}</script>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t;try{t=localStorage.getItem('bj-tema')}catch(e){}if(t!=='escuro'&&t!=='claro'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t)})()</script>
+<script>document.documentElement.setAttribute('data-btn','amarelo')</script>{% endif %}
+<title>{{ page.title }}</title>
+<meta name="claude:search" content="Site da Base Jr, empresa júnior de Engenharia Civil e Arquitetura da UFSM em Santa Maria. Páginas de serviços com pedido de orçamento pelo WhatsApp, portfólio de projetos com antes e depois e blog. Visual claro em branco e grafite com botões amarelos; um site institucional e de captação de clientes.">
+<meta name="description" content="{{ page.description }}">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+{% if page.noindex or VAR != 'a' %}<meta name="robots" content="noindex, follow">{% endif %}
+<link rel="canonical" href="{{ S.dominio }}/{{ page.canonical }}">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="{{ page.og_type or 'website' }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Base Jr">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ S.dominio }}/{{ page.canonical }}">
+<meta property="og:image" content="{{ S.dominio }}/assets/img/og/{{ page.og or 'home' }}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ B }}favicon.ico" sizes="48x48">
+<link rel="icon" href="{{ B }}assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ B }}assets/img/apple-touch-icon.png">
+<link rel="manifest" href="{{ B }}site.webmanifest">
+<link rel="preload" href="{{ B }}assets/fonts/montserrat-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ B }}assets/fonts/montserrat-regular.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ B }}assets/css/site.css?v={{ V }}">
+<link rel="stylesheet" href="{{ B }}assets/taste/motion/motion.css?v={{ V }}">
+{% if APPLE %}<link rel="stylesheet" href="{{ B }}assets/css/apple.css?v={{ V }}">{% endif %}
+<script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>
+<script>
+document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');
+window.BJ_CONFIG={{ CONFIG_JSON | safe }};window.BJ_CONFIG.base={{ B | tojson }};
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{if(localStorage.getItem('bj_consent')==='"granted"'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+{% if S.gtm and 'XXXX' not in S.gtm %}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ S.gtm }}');{% endif %}
+</script>
+{% for sch in page.schema or [] %}<script type="application/ld+json">{{ sch | tojson }}</script>
+{% endfor %}
+</head>
+<body{% if page.service %} data-service="{{ page.service }}"{% endif %}>
+{% include 'partials/sprite.html' %}
+<header class="header nav" data-loc="header">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="container header__bar">
+    <a class="header__logo" href="{{ B }}index.html" aria-label="Base Jr — página inicial"><img src="{{ B }}assets/img/logo-base-jr.svg" alt="Base Jr — Engenharia Civil e Arquitetura" width="143" height="48"></a>
+    <nav class="mainnav" aria-label="Principal">
+      {% if APPLE %}<a href="{{ B }}index.html"{% if page.og == 'home' %} aria-current="page"{% endif %}>Início</a>{% endif %}
+      <div class="dropdown" data-dropdown>
+        <button type="button" aria-expanded="false" aria-controls="dd-servicos">Serviços {{ m.icon('chevron') }}</button>
+        <div class="dropdown__panel" id="dd-servicos">
+          {% if GRUPOS %}{% for g in GRUPOS %}<p class="dropdown__label">{{ g.nome }}</p>
+          {% for sl in g.slugs %}{% set s = SV[sl] %}<a href="{{ B }}{{ s.slug }}.html">{{ m.icon(s.icone) }}<span>{{ s.menu }}<small>{{ s.menu_desc }}</small></span></a>{% endfor %}
+          {% endfor %}{% else %}{% for s in SERVICOS %}<a href="{{ B }}{{ s.slug }}.html">{{ m.icon(s.icone) }}<span>{{ s.menu }}<small>{{ s.menu_desc }}</small></span></a>{% endfor %}{% endif %}
+          <p class="dropdown__label">{{ 'Ferramentas' if APPLE else 'Grátis' }}</p>
+          {% if not APPLE %}<a href="{{ B }}calculadora-custo-de-obra.html">{{ m.icon('calc') }}<span>Calculadora de custo de obra<small>Estimativa pelo CUB-RS, sem cadastro</small></span></a>{% endif %}
+          <a href="{{ B }}checklist-antes-de-construir.html">{{ m.icon('doc') }}<span>Checklist antes de construir<small>PDF com os 10 passos</small></span></a>
+        </div>
+      </div>
+      {% for item in NAV %}<a href="{{ B }}{{ item.href }}"{% if page.nav == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    </nav>
+    {% if APPLE %}<button class="tema23" type="button" data-tema-toggle aria-label="Alternar tema claro e escuro" title="Tema claro ou escuro"><svg class="tema23__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="tema23__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>{% endif %}
+    {% if not SENIOR %}<a class="header__tel" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="header">{{ m.icon('wa') }}<span>WhatsApp {{ S.whatsapp_fmt }}</span></a>{% endif %}
+    {% if APPLE %}{% set f_wa = True %}{% set f_href = wa(page.wa or S.wa_padrao) if f_wa else (page.cta_href or (B ~ 'index.html#orcamento')) %}
+    <a class="btn btn--cta fab27{{ ' btn--wa8' if VAR == 'd' }}" href="{{ f_href }}"{% if f_wa %} target="_blank" rel="noopener" data-loc="header"{% else %} data-cta="header"{% endif %}>{% if VAR == 'd' %}{{ m.icon('wa') }}{% endif %}<span class="fab27__l">{{ 'Chamar no WhatsApp' if VAR == 'd' else 'Pedir orçamento' }}</span><span class="fab27__s">{{ 'WhatsApp' if VAR == 'd' else 'Orçamento' }}</span></a>
+    {% else %}
+    {% if VAR == 'd' %}<a class="btn btn--cta header__cta btn--wa8" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="header">{{ m.icon('wa') }} Chamar no WhatsApp</a>
+    <a class="btn btn--cta header__cta-mobile btn--wa8" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="header-mobile">{{ m.icon('wa') }} WhatsApp</a>
+    {% else %}<a class="btn btn--cta header__cta" href="{{ page.cta_href or (B ~ 'index.html#orcamento') }}" data-cta="header">{{ 'Pedir orçamento gratuito' if SENIOR else 'Pedir orçamento' }}</a>
+    <a class="btn btn--cta header__cta-mobile" href="{{ page.cta_href or (B ~ 'index.html#orcamento') }}" data-cta="header-mobile">{{ 'Orçamento grátis' if SENIOR else 'Orçamento' }}</a>{% endif %}
+    {% endif %}
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav" data-menu-open>{{ m.icon('menu') }}</button>
+  </div>
+  </header>
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnav__top"><img src="{{ B }}assets/img/logo-base-jr.svg" alt="Base Jr" width="125" height="42"><button class="menu-btn" type="button" aria-label="Fechar menu" data-menu-close>{{ m.icon('close') }}</button></div>
+    <div class="mnav__body">
+      {% if APPLE %}<a class="mnav__inicio" href="{{ B }}index.html"{% if page.og == 'home' %} aria-current="page"{% endif %}>{{ m.icon('house') }}Início</a>{% endif %}
+      {% if GRUPOS %}{% for g in GRUPOS %}<p class="mnav__label">{{ g.nome }}</p>
+      {% for sl in g.slugs %}{% set s = SV[sl] %}<a href="{{ B }}{{ s.slug }}.html">{{ m.icon(s.icone) }}{{ s.menu }}</a>{% endfor %}
+      {% endfor %}{% else %}<p class="mnav__label">Serviços</p>
+      {% for s in SERVICOS %}<a href="{{ B }}{{ s.slug }}.html">{{ m.icon(s.icone) }}{{ s.menu }}</a>{% endfor %}{% endif %}
+      {% if not APPLE %}{% if GRUPOS %}<p class="mnav__label">Grátis</p>{% endif %}
+      <a href="{{ B }}calculadora-custo-de-obra.html">{{ m.icon('calc') }}Calculadora de custo de obra</a>{% endif %}
+      <p class="mnav__label">Base Jr</p>
+      {% for item in NAV %}<a href="{{ B }}{{ item.href }}">{{ item.label }}</a>{% endfor %}
+      <div class="mnav__ctas">
+        {% if APPLE %}<a class="btn btn--cta btn--lg btn--wa8" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="menu-mobile">{{ m.icon('wa') }} Pedir orçamento</a>
+        {% else %}<a class="btn btn--cta btn--lg" href="{{ page.cta_href or (B ~ 'index.html#orcamento') }}" data-cta="menu-mobile" data-menu-close>Pedir orçamento gratuito</a>
+        {{ m.wa_btn(page.wa or S.wa_padrao, 'Conversar no WhatsApp', 'menu-mobile') }}{% endif %}
+      </div>
+    </div>
+  </div>
+
+<main id="conteudo">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer closing{{ ' closing--full' if page.close }}" data-loc="rodape">
+  <div class="container wrap">
+    {% if page.close %}<div class="close7">
+      <p class="close7__line">Seu projeto começa com uma conversa.</p>
+      <div class="close7__act">{{ m.cta('Pedir orçamento' if APPLE else 'Pedir orçamento gratuito', '#orcamento', 'fecho') }}<a class="close7__wa" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="fecho">{{ m.icon('wa') }} Conversar no WhatsApp</a></div>
+    </div>{% endif %}
+    {{ m.inst_strip() }}
+    <div class="footer__grid">
+      <div>
+        <p>Empresa júnior de Engenharia Civil e Arquitetura e Urbanismo da Universidade Federal de Santa Maria (UFSM). Associação sem fins lucrativos: a receita dos projetos é reinvestida na formação dos estudantes.</p>
+        <div class="footer__social">
+          <a href="{{ S.instagram }}" target="_blank" rel="noopener" aria-label="Instagram da Base Jr">{{ m.icon('instagram') }}</a>
+          <a href="{{ S.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn da Base Jr">{{ m.icon('linkedin') }}</a>
+          <a href="{{ S.facebook }}" target="_blank" rel="noopener" aria-label="Facebook da Base Jr">{{ m.icon('facebook') }}</a>
+        </div>
+      </div>
+      <div>
+        {% if GRUPOS %}{% for g in GRUPOS %}<h3 class="footer__h{{ ' footer__h--2' if not loop.first }}">{{ g.nome }}</h3>
+        <ul>{% for sl in g.slugs %}<li><a href="{{ B }}{{ SV[sl].slug }}.html">{{ SV[sl].menu if g.slugs|length > 1 else 'Regularizar imóvel' }}</a></li>{% endfor %}</ul>{% endfor %}
+        {% else %}<h3 class="footer__h">Serviços</h3>
+        <ul>{% for s in SERVICOS %}<li><a href="{{ B }}{{ s.slug }}.html">{{ s.menu }}</a></li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div>
+        <h3 class="footer__h">Base Jr</h3>
+        <ul>
+          <li><a href="{{ B }}portfolio.html">Portfólio</a></li>
+          <li><a href="{{ B }}sobre.html">Por que uma empresa júnior</a></li>
+          {% if not APPLE %}<li><a href="{{ B }}calculadora-custo-de-obra.html">Calculadora de custo de obra</a></li>{% endif %}
+          <li><a href="{{ B }}checklist-antes-de-construir.html">Checklist antes de construir</a></li>
+          <li><a href="{{ B }}blog.html">Blog</a></li>
+          <li><a href="{{ B }}sobre.html#faca-parte">Faça parte (estudantes UFSM)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__h">Fale com a gente</h3>
+        <ul class="footer__contact">
+          <li>{{ m.icon('wa') }}<a href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="rodape">WhatsApp {{ S.whatsapp_fmt }}</a></li>
+          <li>{{ m.icon('phone') }}<a href="tel:{{ S.telefone }}" data-loc="rodape">{{ S.whatsapp_fmt }}</a></li>
+          <li>{{ m.icon('mail') }}<a href="mailto:{{ S.email }}" data-loc="rodape">{{ S.email }}</a></li>
+          <li>{{ m.icon('pin') }}<span>{{ S.endereco_curto }}<br>Santa Maria – RS</span></li>
+          {% if S.google and S.google.url %}<li>{{ m.icon('pin') }}<a href="{{ S.google.url }}" target="_blank" rel="noopener" data-loc="rodape">Avaliações no Google</a></li>{% endif %}
+          {% if S.atendimento %}<li>{{ m.icon('clock') }}<span>Atendimento: {{ S.atendimento }}</span></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Base Júnior{% if S.cnpj %} · CNPJ {{ S.cnpj }}{% elif APPLE %} · CNPJ [PLACEHOLDER]{% endif %}</span>
+      <span><a href="{{ B }}politica-de-privacidade.html">Política de Privacidade</a> · <button type="button" data-consent-open>Preferências de cookies</button></span>
+    </div>
+  </div>
+  <div class="consent-banner" id="consent" role="region" aria-label="Aviso de cookies" hidden>
+  <p><strong>Cookies:</strong> usamos para medir visitas e anúncios do Google. Você escolhe. <a href="{{ B }}politica-de-privacidade.html#cookies">Ler a política de cookies</a></p>
+  <div class="consent-banner__actions"><button type="button" class="btn btn--secondary" data-consent-reject>Recusar</button><button type="button" class="btn btn--secondary" data-consent-accept>Aceitar</button></div>
+</div>
+</footer>
+{% if not APPLE %}<nav class="mbar actionbar" data-mbar aria-label="Ações rápidas" aria-hidden="true">
+  {% if VAR == 'd' %}<a class="btn mbar__cta mbar__cta--wa" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="barra-mobile" tabindex="-1">{{ m.icon('wa') }} Chamar no WhatsApp</a>
+  <a class="mbar__form" href="{{ page.cta_href or (B ~ 'index.html#orcamento') }}" data-cta="barra-mobile" tabindex="-1">Formulário</a>
+  {% else %}  <a class="btn btn--cta mbar__cta" href="{{ page.cta_href or (B ~ 'index.html#orcamento') }}" data-cta="barra-mobile" tabindex="-1">Orçamento grátis {{ m.icon('arrow') }}</a>
+  <a class="mbar__wa" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="barra-mobile" aria-label="WhatsApp" tabindex="-1">{{ m.icon('wa') }}</a>{% endif %}
+</nav>{% endif %}
+
+
+
+
+
+
+
+<script src="{{ B }}assets/js/site.js?v={{ V }}" defer></script>
+{% if APPLE %}<script src="{{ B }}assets/js/apple.js?v={{ V }}" defer></script>{% endif %}
+<script type="module" src="{{ B }}assets/taste/motion/motion.js?v={{ V }}"></script>
+{% if page.moments %}<script type="module" src="{{ B }}assets/taste/moments/moments.js"></script>{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

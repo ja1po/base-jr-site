@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<article>
+  <header class="lp-hero" style="padding-bottom:16px">
+    <div class="container container--narrow">
+      {{ m.breadcrumb([('Blog', B ~ 'blog.html'), (post.cat, None)]) }}
+      <h1 style="font-size:clamp(1.8rem,1.3rem + 2vw,2.75rem)">{{ post.titulo }}</h1>
+      <p class="post-meta"><span>Por Equipe Base Jr</span><span><time datetime="{{ post.data }}">{{ post.data_fmt }}</time></span><span>{{ post.leitura }} de leitura</span></p>
+    </div>
+  </header>
+  <div class="container container--narrow">
+    <div class="media-frame" style="aspect-ratio:16/9;margin-bottom:32px">{{ m.pic(post.img, '', '(min-width: 820px) 760px, 100vw', eager=True) }}</div>
+    <div class="prose">{% block corpo %}{% endblock %}</div>
+    <aside class="cta-band" style="margin:48px 0 72px" aria-label="Orçamento">
+      <h2>{{ post.cta_titulo }}</h2>
+      <p>{{ post.cta_texto }}</p>
+      <div class="cta-row">{{ m.cta('Pedir orçamento gratuito', B ~ post.cta_href, 'post') }}</div>
+      {{ m.proof() }}
+    </aside>
+  </div>
+</article>
+{% endblock %}

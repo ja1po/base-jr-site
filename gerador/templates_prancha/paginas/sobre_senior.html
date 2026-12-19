@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% import 'partials/pr.html' as pr with context %}
+{% block preload %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG['equipe-campus'].widths %}assets/img/projetos/equipe-campus-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 56vw, 100vw">{% endblock %}
+{% block content %}
+{#- v9: o Sobre conta a Base como uma obra: fundação (2012), estrutura (2016), aprovação (2023), em uso (hoje). #}
+
+<section class="h9 h9--sobre" aria-labelledby="sb-titulo">
+  <div class="w9 h9__grid">
+    <div class="h9__title">
+      {{ m.breadcrumb([('Sobre nós', None)]) }}
+      <p class="h9__k"><span>Prancha 01</span><span>Sobre nós</span></p>
+      <h1 id="sb-titulo">Contratar a Base&nbsp;Jr é mais do que contratar um projeto</h1>
+    </div>
+    <div class="h9__text">
+      <p class="h9__lead">Há {{ S.stats.anos }}, a empresa júnior de Arquitetura e Engenharia Civil da UFSM projeta casas, reformas e negócios em Santa Maria. Com revisão profissional e preço acessível.</p>
+      {{ pr.acoes('index.html#orcamento', 'sobre-hero', segundo=('Ver projetos', 'portfolio.html')) }}
+    </div>
+    <div class="h9__fig">
+      {{ pr.cota('Equipe · campus da UFSM', 'cota9--top') }}
+      <figure class="fr9">{{ m.pic('equipe-campus', 'Equipe da Base Jr reunida entre os pinheiros do campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 56vw, 100vw', eager=True, bare=True) }}<figcaption class="tag9">Foto · equipe da Base Jr</figcaption></figure>
+    </div>
+    <div class="h9__stamp">{{ pr.carimbo([
+      ('Experiência', S.stats.anos),
+      ('Projetos entregues', S.stats.projetos),
+      ('Estudantes por ano', S.stats.estudantes_ano),
+      ('Resultado', '100% reinvestido na formação')], 'cb9--hero', 'A Base Jr em números') }}</div>
+  </div>
+</section>
+
+<section class="sec9 rv9" aria-labelledby="df-titulo">
+  <div class="w9">
+    {{ pr.head('02', 'Notas de revisão', 'Por que contratar a Base Jr', 'df-titulo') }}
+    <ol class="rv9__list rv9__list--4" role="list">
+      {% for t, d in [
+        ('Preço acessível', 'Somos uma associação sem fins lucrativos. Você paga o projeto, não a margem de lucro.'),
+        ('Revisão profissional', 'Arquiteto (CAU) e engenheiro (CREA) parceiros revisam nossos projetos e assinam o RRT ou a ART quando exigido.'),
+        (S.stats.anos ~ ' de experiência', 'Mais de 150 projetos em Santa Maria, com um processo testado e documentado.'),
+        ('Conhecimento da UFSM', 'Equipe dos cursos de Arquitetura e Urbanismo e de Engenharia Civil, com apoio de professores.')] %}
+      <li><span class="rv9__n" aria-hidden="true">{{ loop.index }}</span><div><h3>{{ t }}</h3><p>{{ d }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec9 sec9--grid" aria-labelledby="q-titulo">
+  <div class="w9 cm9">
+    <div>
+      {{ pr.head('03', 'Corte em camadas', 'Como garantimos a qualidade', 'q-titulo', 'Cada projeto passa por três camadas antes de chegar a você.') }}
+      <dl class="cb9 cb9--sign">
+        {% for k in ['gabriel', 'resoluto'] %}{% set r = RESP[k] %}<div class="cb9__c"><dt>{{ r.registro }}</dt><dd><strong>{{ r.nome }}</strong>{{ r.papel }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+    <ol class="cm9__list" role="list">
+      <li class="cm9__l cm9__l--1"><span class="cm9__k">Camada 1</span><h3>Quem sabe mais ensina quem chega</h3><p>Membros experientes capacitam e acompanham os novos em cada projeto.</p></li>
+      <li class="cm9__l cm9__l--2"><span class="cm9__k">Camada 2</span><h3>Processo documentado</h3><p>Cada etapa segue um padrão escrito, refinado ao longo de {{ S.stats.anos }}.</p></li>
+      <li class="cm9__l cm9__l--3"><span class="cm9__k">Camada 3</span><h3>Revisão profissional</h3><p>Profissionais habilitados revisam o projeto final e assinam a responsabilidade técnica quando ela é exigida.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec9 ob9" aria-labelledby="hist-titulo">
+  <div class="w9">
+    {{ pr.head('04', 'Cronograma da obra', S.stats.anos ~ ' de história', 'hist-titulo') }}
+    <ol class="ob9__list" role="list">
+      <li class="ob9__i ob9__i--1"><span class="ob9__fase">Fundação</span><strong>2012</strong><p>Estudantes de Engenharia Civil da UFSM fundam a Base Jr. Os primeiros projetos são regularizações de imóveis em Santa Maria.</p></li>
+      <li class="ob9__i ob9__i--2"><span class="ob9__fase">Estrutura</span><strong>2016</strong><p>Estudantes de Arquitetura e Urbanismo entram no time, e a Base passa a unir as duas áreas.</p></li>
+      <li class="ob9__i ob9__i--3"><span class="ob9__fase">Aprovação</span><strong>2023</strong><p>A UFSM aprova o plano acadêmico da Base Jr, vinculada aos dois cursos (Resolução nº 130/2023).</p></li>
+      <li class="ob9__i ob9__i--4"><span class="ob9__fase">Em uso</span><strong>Hoje</strong><p>Mais de {{ S.stats.projetos | replace('+','') }} projetos entregues para famílias e negócios de Santa Maria e região.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec9" aria-labelledby="ft-titulo">
+  <div class="w9">
+    <div class="ph9row">{{ pr.head('05', 'Registro fotográfico', 'Por dentro da Base', 'ft-titulo') }}<a class="ln9" href="{{ S.instagram }}" target="_blank" rel="noopener">Ver no Instagram {{ m.icon('arrow') }}</a></div>
+    <ul class="ft9" role="list">
+      <li class="ft9__i ft9__i--a"><figure>{{ m.pic('equipe-escadaria', 'Equipe da Base Jr de braços cruzados em uma escadaria do campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 720px, 100vw') }}<figcaption class="tag9">A equipe no campus da UFSM</figcaption></figure></li>
+      <li class="ft9__i ft9__i--b"><figure>{{ m.pic('equipe-evento', 'Membros da Base Jr em um palco, com a bandeira da empresa e um troféu', '(min-width: 960px) 480px, 100vw') }}<figcaption class="tag9">Equipe em evento</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec9 mj9" aria-labelledby="mej-titulo">
+  <div class="w9 mj9__grid">
+    <div>
+      {{ pr.head('06', 'Contexto', 'Parte do maior movimento de empresas juniores do mundo', 'mej-titulo') }}
+      <p class="mj9__p">O Movimento Empresa Júnior nasceu na França, em 1967, e chegou ao Brasil em 1988. Hoje o país tem o maior movimento do mundo. Em todas as empresas juniores, a regra é a mesma: aprender fazendo projetos reais, sem fins lucrativos (Lei 13.267/2016).</p>
+    </div>
+    {{ pr.carimbo([('Início do movimento', '1967, na França'), ('Empresas juniores no Brasil', '1.600+'), ('Universitários no movimento', '28 mil')], 'cb9--dark', 'O movimento em números') }}
+    <p class="mj9__src">Números da Brasil Júnior, confederação nacional das empresas juniores (Rádio Senado, dezembro de 2025).</p>
+  </div>
+</section>
+
+<section class="sec9" aria-labelledby="dep-titulo">
+  <div class="w9">
+    {{ pr.head('07', 'Depoimentos', 'O que dizem os clientes', 'dep-titulo') }}
+    {{ m.google_badge() }}
+    <div class="qs9">{% for k in ['lidia','pedro','eloes'] %}{% set d = DEP[k] %}<figure class="qt9 qt9--sm"><blockquote><p>{{ d.curto or d.texto }}</p></blockquote><figcaption><strong>{{ d.nome }}</strong><span>{{ d.servico | lower }}</span></figcaption></figure>{% endfor %}</div>
+    <div class="tr9 tr9--in">{{ m.logos_marquee('Clientes da Base Jr') }}</div>
+  </div>
+</section>
+
+<section class="sec9 sec9--tight" aria-labelledby="sb-cta">
+  <div class="w9">
+    <div class="bd9">
+      <div><p class="bd9__k">Próxima prancha</p><h2 id="sb-cta">Tem um projeto em mente?</h2><p>Orçamento gratuito, com resposta em até 24h úteis.</p></div>
+      {{ pr.acoes('index.html#orcamento', 'sobre-final') }}
+    </div>
+    <p class="fp8" id="faca-parte">Estudante de Engenharia Civil ou de Arquitetura e Urbanismo da UFSM? <a href="{{ S.instagram }}" target="_blank" rel="noopener">Acompanhe o processo seletivo no Instagram</a>.</p>
+  </div>
+</section>
+{% endblock %}

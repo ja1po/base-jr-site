@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+{#- Página interna (noindex): as quatro versões do teste A/B e o resultado do protocolo de testes. #}
+<section class="section" aria-labelledby="ab-titulo">
+  <div class="container wrap ab9">
+    <h1 id="ab-titulo">Teste A/B do site</h1>
+    <p class="ab9__lead">Quatro versões do modelo novo, com a mesma marca e os mesmos dados. Muda só a ordem, a ênfase e o canal de contato. Página interna, fora do Google.</p>
+    <ul class="ab9__grid" role="list">
+      {% for v in AB_VERS %}
+      <li class="ab9__card">
+        <p class="ab9__tag">Versão {{ v.id|upper }}{% if v.id == 'a' %} · controle{% endif %}</p>
+        <h2>{{ v.nome }}</h2>
+        <p>{{ v.hip }}</p>
+        <p class="ab9__links"><a class="link-arrow" href="{{ v.home }}">Página inicial {{ m.icon('arrow') }}</a><a class="link-arrow" href="{{ v.casa }}">Projeto de casa {{ m.icon('arrow') }}</a></p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if AB_RES %}
+    <h2 class="ab9__h2">Mesmo protocolo de testes nas quatro versões</h2>
+    <p>Medido no celular (390 px), em {{ AB_DATA }}. Todas passaram em formulário até o fim, acessibilidade, deslocamento de layout zero e largura de 320 px.</p>
+    <div class="ab9__table" role="region" aria-label="Resultados do protocolo de testes" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Medida (celular)</th>{% for v in AB_VERS %}<th scope="col">{{ v.id|upper }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Pedido de orçamento chega com a variante certa</th>{% for v in AB_VERS %}{% set r = AB_RES[v.id] %}<td>{{ 'Sim' if r['form_index.html'].ok and r['form_projeto-de-casa.html'].ok else 'Não' }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Telas da página inicial</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_index.html'].telas }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Palavras da página inicial</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_index.html'].palavras }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Altura da 1ª prova (logos, depoimento), início</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_index.html'].y_prova }} px</td>{% endfor %}</tr>
+        <tr><th scope="row">Altura da 1ª opção do formulário, início</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_index.html'].y_primeira_opcao_form }} px</td>{% endfor %}</tr>
+        <tr><th scope="row">Altura do 1º WhatsApp, início</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_index.html'].y_whatsapp }} px</td>{% endfor %}</tr>
+        <tr><th scope="row">Telas da página de casa</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_projeto-de-casa.html'].telas }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Altura da 1ª prova, página de casa</th>{% for v in AB_VERS %}<td>{{ AB_RES[v.id]['m_projeto-de-casa.html'].y_prova }} px</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="ab9__note">A tela do celular tem 844 px de altura: até aí, a pessoa vê sem rolar. Quem decide o vencedor é o tráfego real do Google Ads, não esta tabela.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

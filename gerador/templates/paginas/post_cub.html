@@ -1,0 +1,49 @@
+{% extends 'paginas/post.html' %}
+{% block corpo %}
+<p class="lead">Em novembro de 2026, construir uma casa de padrão normal no Rio Grande do Sul custou, em média, <strong>{{ brl(S.cub.R1N) }} por metro quadrado</strong>, segundo o CUB-RS divulgado pelo Sinduscon-RS em {{ S.cub.publicado }}. Neste guia, você entende o que esse número significa, faz contas para casas de 70 a 150 m² e descobre o que fica de fora da conta.</p>
+
+<h2>O que é o CUB e por que ele importa</h2>
+<p>O CUB (Custo Unitário Básico) é um indicador calculado todo mês pelos sindicatos da indústria da construção, seguindo a norma ABNT NBR 12.721 e a Lei 4.591/1964. Ele representa o custo médio para construir um metro quadrado de um projeto-padrão, considerando materiais, mão de obra, despesas administrativas e equipamentos. No Rio Grande do Sul, quem publica é o Sinduscon-RS.</p>
+<p>Para quem vai construir uma casa, o padrão de referência é o <strong>R1</strong> (residência unifamiliar), dividido em três níveis de acabamento: baixo (R1-B), normal (R1-N) e alto (R1-A).</p>
+
+<h2>CUB-RS de {{ S.cub.mes }}</h2>
+<table>
+  <thead><tr><th>Padrão</th><th>R$/m²</th><th>Variação em 12 meses</th></tr></thead>
+  <tbody>
+    <tr><td>R1-B (baixo)</td><td class="num">{{ brl(S.cub.R1B) }}</td><td class="num">7,29%</td></tr>
+    <tr><td>R1-N (normal)</td><td class="num">{{ brl(S.cub.R1N) }}</td><td class="num">9,42%</td></tr>
+    <tr><td>R1-A (alto)</td><td class="num">{{ brl(S.cub.R1A) }}</td><td class="num">10,52%</td></tr>
+  </tbody>
+</table>
+<p class="muted" style="font-size:.9rem">Fonte: Sinduscon-RS, “Preços e Custos da Construção” de novembro de 2026, publicado em {{ S.cub.publicado }}.</p>
+
+<h2>Quanto custa construir uma casa de 70, 100 e 150 m²</h2>
+<p>A conta básica é simples: <strong>área construída × CUB do padrão</strong>. Veja os valores de referência:</p>
+<table>
+  <thead><tr><th>Área</th><th>Baixo (R1-B)</th><th>Normal (R1-N)</th><th>Alto (R1-A)</th></tr></thead>
+  <tbody>
+    {% for a in [70,100,150] %}<tr><td>{{ a }} m²</td><td class="num">{{ brl0(S.cub.R1B*a) }}</td><td class="num">{{ brl0(S.cub.R1N*a) }}</td><td class="num">{{ brl0(S.cub.R1A*a) }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% if APPLE %}<div class="callout"><strong>Quer o valor do seu projeto?</strong> Mande a área e o padrão da casa no <a href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener">WhatsApp da Base Jr</a> e a equipe responde em até 24h úteis.</div>{% else %}<div class="callout"><strong>Faça a sua conta:</strong> use a nossa <a href="{{ B }}calculadora-custo-de-obra.html">calculadora de custo de obra</a> com a área e o padrão da sua casa.</div>{% endif %}
+
+<h2>O que o CUB não inclui</h2>
+<p>O CUB é uma referência, não um orçamento. A própria publicação do Sinduscon-RS lista itens que ficam de fora e precisam ser somados conforme cada projeto:</p>
+<ul>
+  <li>fundações especiais, contenções e rebaixamento do lençol freático;</li>
+  <li>projetos (arquitetônico, estrutural e de instalações);</li>
+  <li>impostos, taxas e custos de cartório;</li>
+  <li>equipamentos como aquecedores, bombas e ar-condicionado;</li>
+  <li>obras complementares, urbanização e paisagismo;</li>
+  <li>remuneração do construtor e do incorporador.</li>
+</ul>
+<p>Na prática, o custo final depende do terreno, da complexidade do projeto e das suas escolhas de acabamento. Por isso, o projeto vem antes da obra: é nele que você define o tamanho certo da casa e evita pagar por metro quadrado que não vai usar.</p>
+
+<h2>Três formas de gastar menos sem perder qualidade</h2>
+<ol>
+  <li><strong>Defina a área com cuidado.</strong> Cada metro quadrado a menos economiza, em média, um CUB inteiro. Um bom projeto aproveita melhor os ambientes.</li>
+  <li><strong>Projete antes de comprar material.</strong> Com o projeto e os complementares prontos, você compara orçamentos iguais e evita retrabalho.</li>
+  <li><strong>Escolha onde investir no acabamento.</strong> Misturar padrões (por exemplo, normal na estrutura e alto só na cozinha) costuma ter melhor custo-benefício.</li>
+</ol>
+<p>Quer saber por onde começar? Baixe o <a href="{{ B }}checklist-antes-de-construir.html">checklist “Antes de construir em Santa Maria”</a>.</p>
+{% endblock %}

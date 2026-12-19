@@ -1,0 +1,37 @@
+{#- Elétrico e hidrossanitário: "raio-x" de uma planta simples, com camadas que ligam e desligam.
+    Ilustração esquemática (não é um projeto real). #}
+<figure class="lx9" data-layers>
+  <div class="lx9__ctrl" role="group" aria-label="Camadas da planta">
+    <button type="button" aria-pressed="true" data-layer="arq"><span class="lx9__sw lx9__sw--arq" aria-hidden="true"></span>Arquitetura</button>
+    <button type="button" aria-pressed="true" data-layer="ele"><span class="lx9__sw lx9__sw--ele" aria-hidden="true"></span>Elétrica</button>
+    <button type="button" aria-pressed="false" data-layer="hid"><span class="lx9__sw lx9__sw--hid" aria-hidden="true"></span>Hidrossanitário</button>
+  </div>
+  <div class="lx9__frame">
+    <svg class="lx9__svg" viewBox="0 0 400 300" role="img" aria-labelledby="lx-t lx-d">
+      <title id="lx-t">Planta de uma casa pequena em camadas</title>
+      <desc id="lx-d">Sala, cozinha, banheiro e quarto. A camada elétrica mostra o quadro de distribuição, as lâmpadas, as tomadas e os circuitos. A camada hidrossanitária mostra a água fria e o esgoto da cozinha e do banheiro.</desc>
+      <defs><pattern id="lx-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".18"/></pattern></defs>
+      <rect width="400" height="300" fill="url(#lx-grid)" class="lx9__grid"/>
+      <g class="lx9__l lx9__l--arq" data-g="arq">
+        <path class="w-ext" d="M24 24H376V276H24Z"/>
+        <path class="w-int" d="M220 24V112M220 150V276M220 160H376M300 160V112H376M220 112H262"/>
+        <path class="w-door" d="M110 276h36M220 112v38M262 112h38"/>
+        <path class="w-win" d="M60 24h70M60 28h70M290 24h60M290 28h60M376 200v50M372 200v50"/>
+        <g class="w-txt"><text x="44" y="204">SALA</text><text x="232" y="48">COZINHA</text><text x="306" y="130">BWC</text><text x="236" y="262">QUARTO</text></g>
+      </g>
+      <g class="lx9__l lx9__l--ele" data-g="ele">
+        <rect class="e-qd" x="34" y="246" width="22" height="16"/><text class="e-lbl" x="60" y="258">QD</text>
+        <path class="e-cir" d="M45 246C60 190 100 140 120 120M56 254C140 250 220 226 298 210M45 246C80 120 220 100 300 80M56 250C200 220 320 180 356 144"/>
+        <g class="e-lamp"><circle cx="120" cy="120" r="9"/><path d="M114 114l12 12M126 114l-12 12"/><circle cx="298" cy="210" r="9"/><path d="M292 204l12 12M304 204l-12 12"/><circle cx="300" cy="80" r="9"/><path d="M294 74l12 12M306 74l-12 12"/><circle cx="356" cy="144" r="7"/><path d="M351 139l10 10M361 139l-10 10"/></g>
+        <g class="e-tom"><path d="M24 90h8v10h-8M212 200h8v10h-8M368 60h8v10h-8M228 240h8v10h-8M120 268h10v8h-10"/></g>
+      </g>
+      <g class="lx9__l lx9__l--hid" data-g="hid">
+        <path class="h-af" d="M376 96H330V70M330 96v34h14M344 130v18"/>
+        <circle class="h-pt" cx="330" cy="66" r="4"/><circle class="h-pt" cx="344" cy="150" r="4"/>
+        <path class="h-es" d="M318 70v14H244V290M352 150v14h-20V200H244"/>
+        <rect class="h-cx" x="236" y="282" width="16" height="14"/><text class="h-lbl" x="256" y="294">CX</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lx9__cap">Exemplo ilustrativo de uma planta simples, não é um projeto real. No seu projeto, cada camada vira uma prancha, com memorial e lista de materiais.</figcaption>
+</figure>

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lp-hero" aria-labelledby="calc-titulo">
+  <div class="container">
+    {{ m.breadcrumb([('Calculadora de custo de obra', None)]) }}
+    <h1 id="calc-titulo">Quanto custa construir uma casa em Santa Maria?</h1>
+    <p class="hero__sub">Faça uma estimativa em segundos com o CUB-RS, o custo de referência por metro quadrado publicado todo mês pelo Sinduscon-RS. Sem cadastro.</p>
+
+    <div class="calc" data-calc>
+      <div class="card">
+        <fieldset class="fstep">
+          <legend>1. Padrão de acabamento</legend>
+          <div class="seg">
+            <div class="choice"><input type="radio" name="padrao" id="p-b" value="R1B"><label for="p-b">Baixo<small>Acabamentos simples e econômicos</small></label></div>
+            <div class="choice"><input type="radio" name="padrao" id="p-n" value="R1N" checked><label for="p-n">Normal<small>Padrão médio, o mais comum</small></label></div>
+            <div class="choice"><input type="radio" name="padrao" id="p-a" value="R1A"><label for="p-a">Alto<small>Materiais e acabamentos superiores</small></label></div>
+          </div>
+        </fieldset>
+        <div class="field" style="margin-top:24px">
+          <label for="calc-area-n">2. Área construída (m²)</label>
+          <div class="range-row">
+            <input type="range" id="calc-area" min="30" max="500" step="5" value="100" aria-label="Área construída em metros quadrados">
+            <input type="number" id="calc-area-n" min="10" max="2000" step="1" value="100" inputmode="numeric" aria-describedby="calc-area-help">
+          </div>
+          <small id="calc-area-help" class="muted">Some a área de todos os pavimentos. Uma casa de 2 quartos costuma ter entre 60 e 90 m².</small>
+        </div>
+        <p class="muted" style="font-size:.875rem;margin:16px 0 0">Referência: CUB-RS residência unifamiliar (R1), {{ S.cub.mes }}, publicado em {{ S.cub.publicado }} — <a href="{{ S.cub.url }}" target="_blank" rel="noopener">{{ S.cub.fonte }}</a>.</p>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <p class="calc-result__value num" data-calc-out>—</p>
+        <p class="calc-result__meta"><span data-calc-area>100 m²</span> · padrão <span data-calc-padrao>Normal (R1-N)</span> · <span data-calc-m2>—</span></p>
+        <div class="cmp" aria-label="Comparação entre padrões para a mesma área">
+          {% for k, n in [('R1B','Baixo'),('R1N','Normal'),('R1A','Alto')] %}
+          <div class="cmp__row" data-cmp="{{ k }}"><span class="cmp__lbl">{{ n }}</span><span class="cmp__bar"><span style="width:{{ (S.cub[k] / S.cub.R1A * 100) | round(1) }}%"></span></span><span class="cmp__val num" data-cmp-val>—</span></div>
+          {% endfor %}
+        </div>
+        <div class="calc-actions">
+          <a class="btn btn--cta btn--block" href="projeto-de-casa.html#orcamento" data-calc-cta data-cta="calculadora-resultado">Pedir orçamento do projeto desta casa {{ m.icon('arrow') }}</a>
+          <a class="btn btn--light btn--wa btn--block" href="https://wa.me/?text=" target="_blank" rel="noopener" data-calc-share data-loc="calculadora-compartilhar">{{ m.icon('wa') }} Enviar este cálculo para alguém</a>
+        </div>
+        <details class="calc-more">
+          <summary>Como o valor se divide e o que fica de fora</summary>
+          <p style="margin-top:12px"><strong>Composição do CUB</strong> no padrão escolhido (proporções de agosto/2026, Sinduscon-RS):</p>
+          <div class="comp" data-comp></div>
+          <p style="margin-top:14px"><strong>O CUB não inclui:</strong> fundações especiais e contenções; projetos, taxas, licenças e cartório; equipamentos (aquecedor, bombas, ar-condicionado); paisagismo e urbanização; remuneração do construtor.</p>
+          <p style="margin:0">É uma referência oficial, não um orçamento. O custo real depende do projeto, do terreno e das suas escolhas.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="lead-titulo">
+  <div class="container lp-hero__grid">
+    <div>
+      <h2 id="lead-titulo">Quer o resumo no WhatsApp e o checklist para planejar a obra?</h2>
+      <p class="lead">Enviamos o seu cálculo, o checklist “Antes de construir em Santa Maria” (PDF) e, se você quiser, uma conversa sem compromisso com a nossa equipe sobre o projeto.</p>
+      <ul class="checklist" style="margin-top:20px">
+        <li>{{ m.icon('check') }}<span>Resumo do seu cálculo com a fonte oficial</span></li>
+        <li>{{ m.icon('check') }}<span>Checklist com os 10 passos do terreno ao habite-se</span></li>
+        <li>{{ m.icon('check') }}<span>Dicas para não estourar o orçamento</span></li>
+      </ul>
+    </div>
+    <div class="lp-hero__form">{{ m.short_form('calculadora-lead', 'calculadora', 'Receber no WhatsApp', 'Leva 20 segundos.', 'Enviar meu resultado', {'pergunta':'Em que fase você está?','opcoes':['Ainda sem terreno','Já tenho terreno','Já tenho projeto']}) }}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="como-titulo">
+  <div class="container container--narrow prose">
+    <h2 id="como-titulo" style="margin-top:0">Como o cálculo funciona</h2>
+    <p>O CUB (Custo Unitário Básico) é calculado mensalmente pelos sindicatos da construção, conforme a norma ABNT NBR 12.721 e a Lei 4.591/1964. Ele indica quanto custa, em média, construir um metro quadrado de um projeto-padrão. A calculadora multiplica a área informada pelo CUB do padrão escolhido para residência unifamiliar (R1):</p>
+    <table>
+      <thead><tr><th>Padrão (R1)</th><th>CUB-RS {{ S.cub.mes }}</th><th>100 m²</th></tr></thead>
+      <tbody>
+        {% for k, n in [('R1B','Baixo'),('R1N','Normal'),('R1A','Alto')] %}<tr><td>{{ n }} ({{ k[:2] }}-{{ k[2] }})</td><td class="num">{{ brl(S.cub[k]) }}/m²</td><td class="num">{{ brl0(S.cub[k]*100) }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <p>Quer entender os números com exemplos? Leia <a href="blog/quanto-custa-construir-casa-santa-maria.html">quanto custa construir uma casa em Santa Maria</a>. Já decidiu construir? Veja como funciona o <a href="projeto-de-casa.html">projeto da sua casa com a Base Jr</a>.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{# ===== v9 "Caderno de projeto": componentes próprios da repaginada =====
+   O site é organizado como um caderno de pranchas: cada seção tem número de prancha, cotas,
+   eixos e carimbo. Tudo em HTML/CSS/SVG leve; as interações têm alternativa por teclado. #}
+{% import 'partials/macros.html' as m with context %}
+
+{# Cabeçalho de seção: número da prancha + rótulo técnico + título #}
+{% macro head(n, rotulo, titulo, id, lead=None, cls='') -%}
+<header class="ph9 {{ cls }}">
+  <p class="ph9__k"><span class="ph9__n">{{ n }}</span><span class="ph9__r">{{ rotulo }}</span></p>
+  <h2 id="{{ id }}">{{ titulo }}</h2>
+  {% if lead %}<p class="ph9__lead">{{ lead }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{# Linha de cota (decorativa, desenha-se ao entrar na tela) #}
+{% macro cota(texto, cls='') -%}
+<span class="cota9 {{ cls }}" aria-hidden="true"><span class="cota9__t">{{ texto }}</span></span>
+{%- endmacro %}
+
+{# Carimbo de prancha: células rótulo/valor #}
+{% macro carimbo(celulas, cls='', titulo=None) -%}
+<dl class="cb9 {{ cls }}"{% if titulo %} aria-label="{{ titulo }}"{% endif %}>
+  {% for rot, val in celulas %}<div class="cb9__c"><dt>{{ rot }}</dt><dd>{{ val | safe }}</dd></div>{% endfor %}
+</dl>
+{%- endmacro %}
+
+{# Comparador: imagem de base (a da direita, sempre visível) + camada de cima recortada.
+   Input range acessível; sem JS, fica em 50%. #}
+{% macro cmp(base, topo, alt_base, alt_topo, rot_base, rot_topo, id, eager=False, sizes='(min-width: 960px) 56vw, 100vw', nota=None, ar=None, pos=50, foco_topo='50% 50%', foco_base='50% 50%') -%}
+{%- set mb = IMG[base] -%}
+<figure class="cmp9" data-cmpx style="--pos:{{ pos }}%;--ar:{{ ar or (mb.w ~ '/' ~ mb.h) }};--ft:{{ foco_topo }};--fb:{{ foco_base }}">
+  <div class="cmp9__frame">
+    <div class="cmp9__base">{{ m.pic(base, alt_base, sizes, eager=eager, bare=True) }}</div>
+    <div class="cmp9__top">{{ m.pic(topo, alt_topo, sizes, eager=eager, bare=True) }}</div>
+    <span class="cmp9__lbl cmp9__lbl--l" aria-hidden="true">{{ rot_topo }}</span>
+    <span class="cmp9__lbl cmp9__lbl--r" aria-hidden="true">{{ rot_base }}</span>
+    <span class="cmp9__bar" aria-hidden="true"><span class="cmp9__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+    <input class="cmp9__in" type="range" min="0" max="100" value="{{ pos }}" step="1" id="{{ id }}" aria-label="Comparar {{ rot_topo | lower }} e {{ rot_base | lower }}: arraste para o lado">
+  </div>
+  {% if nota %}<figcaption class="cmp9__cap">{{ nota | safe }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+{# Eixos (A, B, C…) para etapas #}
+{% macro eixos(itens, cls='') -%}
+<ol class="ex9 {{ cls }}" role="list">
+  {% for e in itens %}<li class="ex9__i"><span class="ex9__b" aria-hidden="true">{{ 'ABCDEFG'[loop.index0] }}</span><div><h3>{{ e.t }}</h3><p>{{ e.d }}</p></div></li>{% endfor %}
+</ol>
+{%- endmacro %}
+
+{# Botões de orçamento + WhatsApp em linha #}
+{% macro acoes(href='#orcamento', loc='hero', wa_msg=None, segundo=None) -%}
+<div class="ac9">
+  <a class="btn9 btn9--cta" href="{{ href }}" data-cta="{{ loc }}">Pedir orçamento gratuito {{ m.icon('arrow') }}</a>
+  {% if segundo %}<a class="ln9" href="{{ segundo[1] }}">{{ segundo[0] }} {{ m.icon('arrow') }}</a>
+  {% else %}<a class="ln9" href="{{ wa(wa_msg or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ m.icon('wa') }} Conversar no WhatsApp</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{# Carimbo de confiança usado nos heróis #}
+{% macro fatos(extra=None) -%}
+{{ carimbo([
+  ('Desde', '2012 · ' ~ S.stats.anos),
+  ('Projetos entregues', S.stats.projetos),
+  ('Revisão', 'Profissional, com RRT ou ART quando o projeto exige'),
+  ('Quem somos', 'Empresa júnior da UFSM, sem fins lucrativos')
+] + (extra or []), 'cb9--hero', 'A Base Jr em resumo') }}
+{%- endmacro %}
+
+{# Bloco de orçamento: folha de pedido #}
+{% macro pedido(form_id, preselect='', titulo='Peça o orçamento do seu projeto', n='—', lead='Quatro toques e o seu contato. Em até 24h úteis você recebe escopo, prazo e valor por escrito.') -%}
+<section class="sec9 fp9" id="orcamento" aria-labelledby="{{ form_id }}-h">
+  <div class="w9 fp9__grid">
+    <div class="fp9__text">
+      <header class="ph9"><p class="ph9__k"><span class="ph9__n">{{ n }}</span><span class="ph9__r">Folha de pedido</span></p><h2 id="{{ form_id }}-h">{{ titulo }}</h2><p class="ph9__lead">{{ lead }}</p></header>
+      <ul class="fp9__notes" role="list"><li>Orçamento gratuito e sem compromisso</li><li>Resposta em até 24h úteis</li><li>Seus dados só servem para responder o pedido (LGPD)</li></ul>
+    </div>
+    <div class="fp9__sheet">
+      <div class="fp9__stamp" aria-hidden="true"><span>BASE JR</span><span>PEDIDO DE ORÇAMENTO</span><span>FOLHA {{ n }}</span></div>
+      {{ m.lead_form(form_id, preselect, 'Orçamento gratuito', 'Leva menos de 1 minuto.', 'h3') }}
+    </div>
+  </div>
+</section>
+{%- endmacro %}

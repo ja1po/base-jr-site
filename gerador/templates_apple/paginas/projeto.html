@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% block content %}
+{% set sv_ = SV[pj.servico] %}
+{% set tipo = pj.label if pj.label not in ['Depois'] else 'Interiores' %}
+<section class="h11 h11--plain" aria-labelledby="pj-titulo">
+  <div class="w11 h11__top">
+    <div class="h11__head">
+      {{ m.breadcrumb([('Portfólio', B ~ 'portfolio.html'), (pj.titulo, None)]) }}
+      {{ v.eb(tipo ~ ' · ' ~ sv_.menu) }}
+      <h1 id="pj-titulo" class="h11__t h11__t--md">{{ pj.titulo }}</h1>
+    </div>
+    <div class="h11__side">
+      <p class="h11__lead">{{ pj.resumo }}</p>
+      <dl class="fc11">
+        <div><dt>Serviço</dt><dd><a href="{{ B }}{{ sv_.slug }}.html">{{ sv_.menu }}</a></dd></div>
+        <div><dt>Tema</dt><dd>{{ pj.tags | join(' · ') }}</dd></div>
+        {% if pj.avaliacao %}<div><dt>Avaliação do cliente</dt><dd>{{ pj.avaliacao }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--flush" aria-label="Imagens do projeto">
+  {% if antes %}
+  <div class="w11 pg11__ba">{{ m.ba_toggle(depois[0], antes, IMG_ALT.get(depois[0], pj.titulo), IMG_ALT.get(antes, pj.titulo), 'pj-' ~ pj.id) }}</div>
+  {% else %}
+  {{ v.foto(depois[0], IMG_ALT.get(depois[0], pj.titulo), '100vw', 'b', 'ph11--band', eager=True, tag='Imagem 3D') }}
+  {% endif %}
+  {% if depois[1:] %}
+  <div class="w11"><div class="pg11">{% for img in depois[1:] %}{{ v.foto(img, IMG_ALT.get(img, pj.titulo), '(min-width: 960px) 50vw, 100vw', 'b', 'ph11--pg', tag='Imagem 3D') }}{% endfor %}</div></div>
+  {% endif %}
+  <div class="w11"><p class="nt11">Imagens 3D do projeto{% if antes %}; a foto “antes” foi tirada no local, com pessoas e placas desfocadas{% endif %}.</p></div>
+</section>
+
+{% if caso %}
+<section class="s11" aria-labelledby="cs-titulo">
+  <div class="w11">
+    <header class="hd11">{{ v.eb('Estudo de caso') }}<h2 id="cs-titulo">{{ caso.titulo.split(':')[0] if ':' in caso.titulo else 'O projeto' }}: o pedido e a solução</h2></header>
+    <dl class="cs11__dl cs11__dl--3"><div><dt>Pedido</dt><dd>{{ caso.problema }}</dd></div><div><dt>Solução</dt><dd>{{ caso.solucao }}</dd></div><div><dt>Resultado</dt><dd>{{ caso.resultado }}</dd></div></dl>
+  </div>
+</section>
+{% endif %}
+
+{% if pj.depoimento %}
+<section class="s11" aria-label="Depoimento do cliente"><div class="w11">{{ v.quote(DEP[pj.depoimento], 'qt11--first') }}</div></section>
+{% endif %}
+
+<section class="fn11" aria-labelledby="pj-cta">
+  <div class="w11 fn11__in">
+    <h2 id="pj-cta">Quer um projeto como este?</h2>
+    <p>Orçamento de {{ sv_.menu|lower }}, com resposta em até 24h úteis.</p>
+    {{ v.acoes(B ~ sv_.slug ~ '.html#orcamento', 'projeto-' ~ pj.id, wa_msg=sv_.wa) }}
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="rel-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split"><div><h2 id="rel-titulo" class="hd11__sm">Outros projetos</h2></div><a class="ln11" href="{{ B }}portfolio.html">Ver portfólio completo {{ m.icon('arrow') }}</a></header>
+    <ul class="pf11 pf11--3" role="list">
+      {% for q in relacionados %}
+      <li class="pf11__i"><a href="{{ B }}projetos/{{ q.id }}.html">{{ v.foto(q.imgs[0], q.alts[0], '(min-width: 960px) 33vw, 100vw', 'b', 'ph11--pf') }}<span class="pj11__cap"><strong>{{ q.titulo }}</strong><span>{{ q.label if q.label not in ['Depois'] else 'Interiores' }}</span></span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

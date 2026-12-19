@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+{# 1. QUEM SOMOS — em uma tela #}
+<section class="page4 page4--split" aria-labelledby="sb-titulo">
+  <div class="container page4__grid">
+    <div>
+      {{ m.breadcrumb([('Sobre', None)]) }}
+      <h1 id="sb-titulo">A empresa júnior de arquitetura e engenharia da UFSM</h1>
+      <p class="page4__lead">Desde 2012, estudantes de Engenharia Civil e de Arquitetura e Urbanismo da UFSM desenvolvem projetos reais para famílias e pequenos negócios de Santa Maria, com revisão e assinatura de profissionais habilitados.</p>
+      {{ m.nums() }}
+      <div class="hero4__cta">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', 'sobre-hero') }}</div>
+    </div>
+    <div class="brandpanel" aria-hidden="true">
+      <div class="brandpanel__sym">{{ SYMBOL | safe }}</div>
+      <p>Base Jr<span>Engenharia Civil e Arquitetura · UFSM</span></p>
+    </div>
+  </div>
+</section>
+
+{# 2. COMO GARANTIMOS A QUALIDADE #}
+<section class="section section--tint" aria-labelledby="q-titulo">
+  <div class="container">
+    <div class="why4">
+      <div class="why4__head">
+        <h2 id="q-titulo">Como um projeto feito por estudantes chega com segurança técnica</h2>
+      </div>
+      {{ m.pillars() }}
+    </div>
+    <div class="who4 who4--plain">
+      <div class="who4__head"><h3>Quem revisa e assina</h3></div>
+      {{ m.signers(['gabriel', 'resoluto']) }}
+    </div>
+  </div>
+</section>
+
+{# EQUIPE — rostos reais (o espaço fica marcado até a Base enviar a foto) #}
+<section class="section" aria-labelledby="eq-titulo">
+  <div class="container">
+    <h2 id="eq-titulo" class="sr-only">Equipe</h2>
+    {{ m.equipe() }}
+  </div>
+</section>
+
+{# 3. HISTÓRIA + TRANSPARÊNCIA (missão — exigência do Google Ad Grants) #}
+<section class="section" aria-labelledby="hist-titulo">
+  <div class="container cols4">
+    <div>
+      <h2 id="hist-titulo">Nossa história</h2>
+      <p>A Base Júnior nasceu em 2012, fundada por estudantes de Engenharia Civil da Universidade Federal de Santa Maria. Em 2016, estudantes de Arquitetura e Urbanismo passaram a integrar o time. Hoje unimos as duas áreas para atender famílias, pequenos negócios e quem precisa regularizar um imóvel em Santa Maria e região.</p>
+      <p>Somos um projeto de extensão: cada projeto entregue é também uma experiência de formação em técnica, gestão e liderança.</p>
+    </div>
+    <div>
+      <h2 id="din-titulo">Para onde vai o valor do seu projeto</h2>
+      <p>A Lei 13.267/2016 define a empresa júnior como uma associação com fins educacionais e não lucrativos: a renda dos projetos é revertida para as atividades da própria empresa.</p>
+      <p>Ninguém “lucra” com o seu projeto. O valor paga a estrutura da empresa, os profissionais que assinam a responsabilidade técnica e a capacitação dos mais de {{ S.stats.estudantes_ano }} estudantes que passam pela Base a cada ano.</p>
+    </div>
+  </div>
+</section>
+
+{# 4. QUEM CONFIA + PARCEIROS #}
+<section class="section section--tint" aria-labelledby="cl-titulo">
+  <div class="container">
+    <h2 id="cl-titulo" class="sr-only">Clientes e parceiros</h2>
+    {{ m.logos(CLIENTES, 'Clientes') }}
+    {{ m.logos(PARCEIROS, 'Parceiros', 'logos4--sep', True) }}
+  </div>
+</section>
+
+{% if MIDIA|length >= 2 %}
+<section class="section" aria-labelledby="md-titulo">
+  <div class="container">
+    <div class="head4"><h2 id="md-titulo">Na mídia</h2></div>
+    <ul class="media5" role="list">{% for x in MIDIA %}<li><a href="{{ x.url }}" target="_blank" rel="noopener"><span>{{ x.veiculo }}</span><strong>{{ x.titulo }}</strong></a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
+{# 5. DEPOIMENTOS — trechos curtos #}
+<section class="section" aria-labelledby="dep-titulo">
+  <div class="container">
+    <div class="head4"><h2 id="dep-titulo">O que dizem os clientes</h2><p>NPS {{ S.stats.nps }} na pesquisa de satisfação {{ m.ph('nº de respostas e período') }}</p></div>
+    {{ m.google_badge() }}
+    <div class="quotes4">{% for k in ['lidia','pedro','eloes'] %}{{ m.quote_big(DEP[k]) }}{% endfor %}</div>
+  </div>
+</section>
+
+{# 6. MOVIMENTO EMPRESA JÚNIOR + FAÇA PARTE #}
+<section class="section section--tint" id="faca-parte" aria-labelledby="mej-titulo">
+  <div class="container cols4">
+    <div>
+      <h2 id="mej-titulo">Parte do Movimento Empresa Júnior</h2>
+      <p>O Movimento Empresa Júnior surgiu na França no fim dos anos 1960 e chegou ao Brasil no fim dos anos 1980. Hoje, segundo o próprio movimento, reúne mais de 20 mil empresários juniores em universidades de todo o país. Federação/rede: {{ m.ph('selo Brasil Júnior / federação estadual, se a Base for federada') }}</p>
+    </div>
+    <div>
+      <h2 id="fp-titulo">Estudante da UFSM? Faça parte</h2>
+      <p>Se você cursa Engenharia Civil ou Arquitetura e Urbanismo na UFSM e quer aprender na prática, acompanhe o processo seletivo no Instagram. Próximo processo: {{ m.ph('data ou link de inscrição') }}</p>
+      <a class="link-arrow" href="{{ S.instagram }}" target="_blank" rel="noopener">Acompanhar no Instagram {{ m.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="sb-cta">
+  <div class="container">
+    <div class="band4">
+      <div class="band4__text"><h2 id="sb-cta">Tem um projeto em mente?</h2><p>Orçamento gratuito, com resposta em até 24h úteis.</p></div>
+      <div class="band4__act">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', 'sobre-final') }}<a class="band4__wa" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="sobre-final">{{ m.icon('wa') }} ou chame no WhatsApp</a></div>
+    </div>
+    {{ m.see_also(['projeto-de-casa','reforma-e-interiores','projeto-comercial','regularizacao-de-imovel']) }}
+  </div>
+</section>
+{% endblock %}

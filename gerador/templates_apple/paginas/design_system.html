@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{#- v21: documentação viva do sistema. Cada exemplo usa os tokens reais de apple.css. #}
+{% block preload %}<style>
+.ap .ds21-p{font-size:var(--fs-lead);line-height:1.5;color:var(--a-ink2);max-width:40ch;margin:0}
+.ap .ds21-note{font-size:var(--fs-sm);line-height:1.6;color:var(--a-mute);max-width:62ch;margin:var(--sp-6) 0 0}
+.ds21-top{display:grid;gap:var(--sp-gap);align-items:end;margin-bottom:var(--sp-hd)}
+@media (min-width:960px){.ds21-top{grid-template-columns:1.618fr 1fr}}
+.ap .ds21-top .hd11{margin:0}
+.ds21 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8125em;letter-spacing:0;color:var(--a-link)}
+.ds21-ty{margin:0;padding:0;list-style:none}
+.ds21-ty li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--sp-5);align-items:baseline;padding:var(--sp-5) 0;border-top:.5px solid var(--a-hair2)}
+.ds21-ty li:last-child{border-bottom:.5px solid var(--a-hair2)}
+.ds21-m{font-size:var(--fs-cap);line-height:1.6;color:var(--a-mute);font-variant-numeric:tabular-nums}
+.ds21-m b{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--a-ink);letter-spacing:-.005em}
+.ds21-s{color:var(--a-ink);font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
+.ds21-sp{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-3);max-width:40rem}
+.ap .ds21-sp li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:center;gap:var(--sp-4);font-size:var(--fs-sm);color:var(--a-ink2);font-variant-numeric:tabular-nums}
+.ds21-bar{display:block;height:12px;border-radius:3px;background:var(--a-blue)}
+.ds21-ratio{display:flex;height:72px;border-radius:var(--a-r);overflow:hidden;box-shadow:inset 0 0 0 .5px var(--a-hair2);margin:0 0 var(--sp-6)}
+.ds21-ratio span{display:flex;align-items:flex-end;padding:var(--sp-3) var(--sp-4);font-size:clamp(.9375rem,.75rem + .75vw,1.25rem);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ds21-cores{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
+.ap .ds21-cores li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:var(--sp-4);align-items:center;padding:var(--sp-4);border-radius:var(--a-r);background:#fff;box-shadow:0 0 0 .5px var(--a-hair2);font-size:var(--fs-sm);line-height:1.45;color:var(--a-mute)}
+.ds21-sw{grid-row:span 3;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(31,43,49,.2)}
+.ds21-cores b{color:var(--a-ink);font-weight:600}
+.ds21-phi{display:grid;grid-template-columns:1.618fr 1fr;aspect-ratio:1.618;width:100%;max-width:36rem;margin:0;border-radius:var(--a-r-xl);overflow:hidden;box-shadow:inset 0 0 0 .5px var(--a-hair2)}
+.ds21-phi>div{display:flex;align-items:flex-end;padding:var(--sp-4) var(--sp-5);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ds21-phi__a{background:var(--a-ink);color:#fff;font-size:var(--fs-h3x)}
+.ds21-phi__b{display:grid!important;grid-template-rows:1.618fr 1fr;padding:0!important}
+.ds21-phi__b>span{display:flex;align-items:flex-end;padding:var(--sp-3) var(--sp-4);font-size:var(--fs-h4)}
+.ds21-phi__b>span:first-child{background:var(--a-tint);color:var(--a-ink)}
+.ds21-phi__b>span:last-child{background:var(--a-blue);color:#fff}
+.ds21-two{display:grid;gap:var(--sp-gap);align-items:center}
+@media (min-width:960px){.ds21-two{grid-template-columns:1.618fr 1fr}}
+.ds21-list{margin:0;padding:0;list-style:none}
+.ap .ds21-list li{padding:var(--sp-4) 0;border-top:.5px solid var(--a-hair2);color:var(--a-ink2)}
+.ds21-list li:last-child{border-bottom:.5px solid var(--a-hair2)}
+.ds21-list b{color:var(--a-ink);font-weight:600}
+.ds21-r{margin:0 0 var(--sp-7);padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-5)}
+.ap .ds21-r li{display:grid;gap:var(--sp-2);font-size:var(--fs-cap);line-height:1.45;color:var(--a-mute);width:8.5rem}
+.ds21-r i{display:block;width:100%;aspect-ratio:1;background:var(--a-tint);box-shadow:inset 0 0 0 .5px var(--a-hair2)}
+.ds21-r b{font-size:var(--fs-sm);color:var(--a-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ds21-sh{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-6);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.ap .ds21-sh li{display:grid;gap:var(--sp-1);padding:var(--sp-6) var(--sp-5);border-radius:var(--a-r-xl);background:#fff;font-size:var(--fs-sm);line-height:1.5;color:var(--a-mute)}
+.ds21-sh b{font-size:var(--fs-h4);letter-spacing:-.015em;color:var(--a-ink)}
+.ds21-mo{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-6);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.ap .ds21-mo li{display:grid;gap:var(--sp-3);align-content:start;font-size:var(--fs-sm);line-height:1.55;color:var(--a-mute)}
+.ds21-mo svg{width:100%;max-width:200px;height:auto;display:block;overflow:visible}
+.ds21-mo b{font-size:var(--fs-h4);letter-spacing:-.015em;color:var(--a-ink)}
+.ds21-track{position:relative;width:100%;max-width:200px;height:12px;border-radius:980px;background:rgba(31,43,49,.08)}
+.ds21-dot{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--a-ink);animation:ds21run 2.8s infinite}
+@keyframes ds21run{0%,18%{transform:translateX(0)}50%,68%{transform:translateX(188px)}100%{transform:translateX(0)}}
+@media (max-width:420px){.ds21-track,.ds21-mo svg{max-width:160px}@keyframes ds21run{0%,18%{transform:translateX(0)}50%,68%{transform:translateX(148px)}100%{transform:translateX(0)}}}
+@media (prefers-reduced-motion:reduce){.ds21-dot{animation:none}}
+@media (max-width:700px){.ds21-ty li{grid-template-columns:1fr;gap:var(--sp-2)}.ap .ds21-sp li{grid-template-columns:8rem minmax(0,1fr)}.ds21-r{gap:var(--sp-4)}.ap .ds21-r li{width:calc(50% - var(--sp-2))}}
+</style>{% endblock %}
+{% block content %}
+<section class="h11 ds21" aria-labelledby="ds-titulo">
+  <div class="w11 h11__top">
+    <div class="h11__head">
+      {{ m.breadcrumb([('Sistema de design', None)]) }}
+      {{ v.eb('Uso interno · sistema de design v21') }}
+      <h1 id="ds-titulo" class="h11__t h11__t--md">Cada medida do site sai&nbsp;daqui</h1>
+    </div>
+    <div class="h11__side">
+      <p class="h11__lead">Uma escala de tipos, uma grade de 8 pontos, três papéis de cor e uma proporção. Tudo é CSS real de <code>assets/css/apple.css</code>: muda aqui, muda no site inteiro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s11 ds21" aria-labelledby="ds-tipo">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('1 · Tipografia') }}<h2 id="ds-tipo">Uma escala só, do celular ao computador</h2></header>
+      <p class="ds21-p">Montserrat em três pesos. No computador, cada nível é o anterior × 1,333 (quarta justa), a partir dos 17&nbsp;px do texto. Quanto maior o título, mais justas as letras.</p>
+    </div>
+    <ul class="ds21-ty" role="list">
+      <li><div class="ds21-m"><b>Display</b><code>--fs-d</code> · 44 → 95 px · −0,045 em</div><div class="ds21-s" style="font-size:var(--fs-d);line-height:1;letter-spacing:-.045em">Projeto de casa</div></li>
+      <li><div class="ds21-m"><b>Título</b><code>--fs-h2</code> · 32 → 72 px · −0,04 em</div><div class="ds21-s" style="font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.04em">Você aprova cada etapa.</div></li>
+      <li><div class="ds21-m"><b>Título de bloco</b><code>--fs-h2s</code> · 28 → 54 px · −0,035 em</div><div class="ds21-s" style="font-size:var(--fs-h2s);line-height:1.08;letter-spacing:-.035em">Regularizamos o que já existe.</div></li>
+      <li><div class="ds21-m"><b>Destaque</b><code>--fs-h3x</code> · 26 → 40 px · −0,03 em</div><div class="ds21-s" style="font-size:var(--fs-h3x);line-height:1.1;letter-spacing:-.03em">Perguntas sobre projeto de casa</div></li>
+      <li><div class="ds21-m"><b>Subtítulo</b><code>--fs-h3</code> · 22 → 30 px</div><div class="ds21-s" style="font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.02em">Orçamento gratuito</div></li>
+      <li><div class="ds21-m"><b>Item</b><code>--fs-h4</code> · 18 → 22,7 px · peso 600</div><div class="ds21-s" style="font-size:var(--fs-h4);line-height:1.25;letter-spacing:-.015em;font-weight:600">Diagnóstico e proposta</div></li>
+      <li><div class="ds21-m"><b>Abertura</b><code>--fs-lead</code> · 17 → 21 px · altura 1,5</div><div class="ds21-s" style="font-size:var(--fs-lead);line-height:1.5;font-weight:400;color:var(--a-ink2);max-width:38ch">Projeto arquitetônico e regularização de imóveis, com preço mais acessível.</div></li>
+      <li><div class="ds21-m"><b>Texto</b><code>--fs-body</code> · 16 → 17 px · altura 1,6</div><div class="ds21-s" style="font-size:var(--fs-body);line-height:1.6;font-weight:400;color:var(--a-ink2);max-width:62ch">Nossos projetos são revisados por arquiteto e engenheiro parceiros, que assinam o registro de responsabilidade técnica quando o projeto exige.</div></li>
+      <li><div class="ds21-m"><b>Apoio</b><code>--fs-sm</code> · 14 → 15 px</div><div class="ds21-s" style="font-size:var(--fs-sm);line-height:1.5;font-weight:400;color:var(--a-mute)">Gratuito, sem compromisso. Dados protegidos (LGPD).</div></li>
+      <li><div class="ds21-m"><b>Rótulo</b><code>--fs-cap</code> · 13 px · +0,12 em</div><div class="ds21-s" style="font-size:var(--fs-cap);line-height:1.4;letter-spacing:.12em;font-weight:600;text-transform:uppercase;color:var(--a-link)">Como funciona</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s11 ds21" aria-labelledby="ds-espaco">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('2 · Espaço') }}<h2 id="ds-espaco">Grade de 8 pontos</h2></header>
+      <p class="ds21-p">Todo espaço é um destes dez valores. Dentro de um grupo, o espaço é sempre menor do que entre grupos: é assim que o olho entende o que vai junto.</p>
+    </div>
+    <ol class="ds21-sp" role="list">
+      {% for n, px in [(1,4),(2,8),(3,12),(4,16),(5,24),(6,32),(7,48),(8,64),(9,96),(10,128)] %}<li><span><code>--sp-{{ n }}</code> · {{ px }} px</span><span class="ds21-bar" style="width:{{ px }}px" aria-hidden="true"></span></li>
+      {% endfor %}
+    </ol>
+    <p class="ds21-note">Entre seções: 40 px no celular, 128 px no computador (<code>--sp-sec</code>). Do título ao conteúdo: 28 → 64 px (<code>--sp-hd</code>). Entre colunas: 24 → 48 px (<code>--sp-gap</code>).</p>
+  </div>
+</section>
+
+<section class="s11 s11--tint ds21" aria-labelledby="ds-cor">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('3 · Cor') }}<h2 id="ds-cor">60 · 30 · 10</h2></header>
+      <p class="ds21-p">Neutros em 60% da tela, grafite em 30%, azul em 10%. O gradiente fica fora da conta: só o botão principal usa, por isso o olho chega nele primeiro.</p>
+    </div>
+    <div class="ds21-ratio" role="img" aria-label="Proporção de cor: 60% neutros, 30% grafite, 10% azul da marca">
+      <span style="flex:60;background:#fff;color:var(--a-ink)">60</span><span style="flex:30;background:var(--a-ink);color:#fff">30</span><span style="flex:10;background:var(--a-blue);color:#fff;padding-inline:0;justify-content:center">10</span>
+    </div>
+    <ul class="ds21-cores" role="list">
+      <li><span class="ds21-sw" style="background:#1F2B31" aria-hidden="true"></span><b>Tinta · títulos</b><code>#1F2B31</code><span>14,5 : 1 no branco</span></li>
+      <li><span class="ds21-sw" style="background:#374248" aria-hidden="true"></span><b>Grafite · texto</b><code>#374248</code><span>10,3 : 1 no branco</span></li>
+      <li><span class="ds21-sw" style="background:#5E6A70" aria-hidden="true"></span><b>Suave · apoio</b><code>#5E6A70</code><span>5,6 : 1 no branco</span></li>
+      <li><span class="ds21-sw" style="background:#00708C" aria-hidden="true"></span><b>Link · rótulos</b><code>#00708C</code><span>5,7 : 1 no branco</span></li>
+      <li><span class="ds21-sw" style="background:#008EB1" aria-hidden="true"></span><b>Azul da marca</b><code>#008EB1</code><span>Ícones e texto grande</span></li>
+      <li><span class="ds21-sw" style="background:linear-gradient(100deg,#00789A,#5B3FA6 38%,#C2303F 72%,#C8431C)" aria-hidden="true"></span><b>Gradiente · só a ação</b><code>#00789A → #C8431C</code><span>Texto branco: ≥ 4,9 : 1</span></li>
+      <li><span class="ds21-sw" style="background:#F5F3F2" aria-hidden="true"></span><b>Areia · seções suaves</b><code>#F5F3F2</code><span>Tinta sobre ela: 13,1 : 1</span></li>
+    </ul>
+    <p class="ds21-note">Todo texto pequeno passa no nível AA da WCAG (4,5 : 1). Nos painéis escuros, o texto vai de branco (14,5 : 1) a cinza-claro (8,1 : 1).</p>
+  </div>
+</section>
+
+<section class="s11 ds21" aria-labelledby="ds-prop">
+  <div class="w11">
+    <div class="ds21-two">
+      <figure class="ds21-phi" role="img" aria-label="Retângulo áureo: um quadrado e um retângulo menor com a mesma proporção">
+        <div class="ds21-phi__a">1</div>
+        <div class="ds21-phi__b"><span>0,618</span><span>0,382</span></div>
+      </figure>
+      <div>
+        <header class="hd11">{{ v.eb('4 · Proporção') }}<h2 id="ds-prop">1 : 1,618</h2></header>
+        <ul class="ds21-list" role="list">
+          <li><b>Fotos dos serviços</b> · 1,618 : 1</li>
+          <li><b>Texto e imagem lado a lado</b> · colunas de 1,618 e 1</li>
+          <li><b>Faixa larga das landing pages</b> · 2,618 : 1 (φ²)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint ds21" aria-labelledby="ds-sup">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('5 · Superfície') }}<h2 id="ds-sup">Raio e profundidade</h2></header>
+      <p class="ds21-p">Quanto maior a superfície, maior o raio. Cada sombra tem duas camadas: uma curta e nítida, de contato, e uma longa e difusa, de ambiente.</p>
+    </div>
+    <ul class="ds21-r" role="list">
+      <li><i style="border-radius:12px"></i><b>12 px</b>Campos do formulário</li>
+      <li><i style="border-radius:16px"></i><b>16 px</b>Opções e cartões pequenos</li>
+      <li><i style="border-radius:28px"></i><b>28 px</b>Fotos e cartões</li>
+      <li><i style="border-radius:clamp(24px,3vw,40px)"></i><b>24 → 40 px</b>Painéis de seção</li>
+      <li><i style="border-radius:980px;aspect-ratio:2.4;align-self:start"></i><b>Pílula</b>Botões e etiquetas</li>
+    </ul>
+    <ul class="ds21-sh" role="list">
+      <li style="box-shadow:0 1px 0 rgba(31,43,49,.06),0 12px 32px -24px rgba(31,43,49,.35)"><b>Cabeçalho ao rolar</b>Só uma borda de luz: separa sem pesar.</li>
+      <li style="box-shadow:var(--sh-2)"><b>Formulário</b><code>--sh-2</code> · flutua acima da página.</li>
+      <li style="box-shadow:var(--sh-3)"><b>Menu aberto</b><code>--sh-3</code> · por cima de tudo.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s11 ds21" aria-labelledby="ds-mov">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('6 · Movimento') }}<h2 id="ds-mov">Rápido para responder, calmo para revelar</h2></header>
+      <p class="ds21-p">Interface em 160 a 300 ms. Títulos e fotos se revelam uma vez, ao entrar na tela. Com “reduzir movimento” ligado no aparelho, nada se mexe.</p>
+    </div>
+    <ul class="ds21-mo" role="list">
+      {% for nome, cb, uso in [('Saída', (0.23,1,0.32,1), 'Botões, entradas e respostas: começa rápido, pousa devagar.'), ('Ida e volta', (0.77,0,0.175,1), 'Revelações grandes: a capa e as fotos que se abrem.'), ('Gaveta', (0.32,0.72,0,1), 'O menu do celular.')] %}
+      <li>
+        {%- set ax = (10 + 100*cb[0])|round(1) %}{% set ay = (110 - 100*cb[1])|round(1) %}{% set bx = (10 + 100*cb[2])|round(1) %}{% set by = (110 - 100*cb[3])|round(1) %}
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <rect x="10" y="10" width="100" height="100" fill="none" stroke="rgba(31,43,49,.14)" stroke-width=".5"/>
+          <path d="M10 110 L{{ ax }} {{ ay }} M110 10 L{{ bx }} {{ by }}" stroke="rgba(31,43,49,.35)" stroke-width=".75" stroke-dasharray="2 2"/>
+          <path d="M10 110 C{{ ax }} {{ ay }} {{ bx }} {{ by }} 110 10" fill="none" stroke="#008EB1" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="{{ ax }}" cy="{{ ay }}" r="2.5" fill="#1F2B31"/><circle cx="{{ bx }}" cy="{{ by }}" r="2.5" fill="#1F2B31"/>
+        </svg>
+        <span class="ds21-track" aria-hidden="true"><span class="ds21-dot" style="animation-timing-function:cubic-bezier({{ cb|join(',') }})"></span></span>
+        <b>{{ nome }}</b>
+        <code>cubic-bezier({{ cb|join(', ') }})</code>
+        <span>{{ uso }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="ds21-note">Ao pressionar, o botão encolhe para 97% em 160 ms: a resposta chega antes de a página mudar.</p>
+  </div>
+</section>
+
+<section class="s11 ds21" aria-labelledby="ds-acao">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('7 · Ação') }}<h2 id="ds-acao">Um botão em gradiente por tela</h2></header>
+      <p class="ds21-p">A ação principal é sempre a mesma frase, no gradiente da bandeira da Base. Ao lado, uma saída mais leve, para quem ainda não quer decidir.</p>
+    </div>
+    {{ v.acoes('index.html#orcamento', 'design-system') }}
+    <p class="ds21-note">Botão com 56 px de altura no computador e 52 px no celular. Foco do teclado: anel de 3 px na cor do link.</p>
+  </div>
+</section>
+
+<section class="s11 s11--tint ds21" aria-labelledby="ds-texto">
+  <div class="w11">
+    <div class="ds21-top">
+      <header class="hd11">{{ v.eb('8 · Texto') }}<h2 id="ds-texto">Metade das palavras</h2></header>
+      <p class="ds21-p">Quase ninguém lê a página inteira: as pessoas passam o olho nos títulos e nas listas. Por isso o texto do site segue estas regras.</p>
+    </div>
+    <ul class="ds21-list" role="list">
+      <li><b>O título diz o essencial</b> · quem lê só os títulos entende a página</li>
+      <li><b>Frases curtas</b> · até 14 palavras (a média do site é 8)</li>
+      <li><b>Uma ideia por parágrafo</b> · no máximo duas frases</li>
+      <li><b>Listas de até 5 itens</b> · a palavra-chave vem primeiro</li>
+      <li><b>Detalhe fica nas perguntas</b> · fechadas, abrem só para quem quer</li>
+      <li><b>Sem elogio sem prova</b> · número, nome ou foto no lugar de adjetivo</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

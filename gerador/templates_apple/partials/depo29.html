@@ -1,0 +1,24 @@
+{# v27e: depoimentos em carrossel — um em destaque, dois menores ao lado #}
+{% import 'partials/macros.html' as m with context %}
+{% macro carrossel(chaves) -%}
+    <div class="pr29" data-pr29 role="region" aria-roledescription="carrossel" aria-label="Depoimentos de clientes">
+      <ul class="pr29__lista" role="list">
+        {% for k in chaves %}{% set t = DEP[k] %}
+        <li class="pr29__c" data-pos="{{ ['m','a','b','x'][loop.index0] }}" style="view-transition-name:dep-{{ k }}">
+          <figure>
+            <span class="pr28__est" aria-hidden="true">{% for _ in range(5) %}<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>{% endfor %}</span>
+            <blockquote><p>{{ t.texto if t.texto|length < 260 else (t.curto or t.texto) }}</p></blockquote>
+            <figcaption><span class="pr27__ini" aria-hidden="true">{{ t.iniciais }}</span><span><strong>{{ t.nome }}</strong><span>{{ t.servico }}</span></span></figcaption>
+          </figure>
+          <button type="button" class="pr29__ver" data-pr29-ir="{{ loop.index0 }}" aria-label="Destacar o depoimento de {{ t.nome }}"></button>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="pr29__nav">
+        <button type="button" class="pr29__seta" data-pr29-passo="-1" aria-label="Depoimento anterior">{{ m.icon('arrow-left') }}</button>
+        <span class="pr29__pts" aria-hidden="true">{% for _ in range(4) %}<i{% if loop.first %} class="is-on"{% endif %}></i>{% endfor %}</span>
+        <button type="button" class="pr29__seta" data-pr29-passo="1" aria-label="Próximo depoimento">{{ m.icon('arrow') }}</button>
+        <p class="sr-only" aria-live="polite" data-pr29-aviso></p>
+      </div>
+    </div>
+{%- endmacro %}

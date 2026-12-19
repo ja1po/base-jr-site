@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page4" aria-labelledby="pt-titulo">
+  <div class="container">
+    {{ m.breadcrumb([('Portfólio', None)]) }}
+    <h1 id="pt-titulo">Portfólio</h1>
+    <p class="page4__lead">Casas, reformas, interiores e espaços comerciais em Santa Maria e região, desenvolvidos por estudantes da UFSM e assinados por profissionais habilitados.</p>
+  </div>
+</section>
+
+<section class="section section--flush" aria-labelledby="grid-titulo">
+  <div class="container">
+    <h2 id="grid-titulo" class="sr-only">Galeria de projetos</h2>
+    <div class="pf4__bar">
+      <div class="filters" role="group" aria-label="Filtrar projetos por tipo" data-filters>
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="residencial" aria-pressed="false">Residencial</button>
+        <button type="button" data-filter="reforma" aria-pressed="false">Reforma e interiores</button>
+        <button type="button" data-filter="comercial" aria-pressed="false">Comercial</button>
+      </div>
+      <p class="pf4__count" aria-live="polite" data-filter-count>{{ PROJETOS|length }} projetos</p>
+    </div>
+    <ul class="pf4" role="list">
+      {% for p in PROJETOS %}
+      <li class="pf4__item" data-cat="{{ p.cat }}">
+        <a class="pf4__link" href="projetos/{{ p.id }}.html">
+          <figure>
+            {{ m.pic(p.imgs[0], p.alts[0], '(min-width: 960px) 33vw, 50vw') }}
+            <figcaption><strong>{{ p.titulo }}</strong><span>{{ p.label if p.label not in ['Depois'] else 'Interiores' }}{% if p.id in CASOS_IDS %} · estudo de caso{% endif %}</span></figcaption>
+          </figure>
+        </a>
+      </li>
+      {% if loop.index == 6 %}
+      <li class="pf4__cta"><p><strong>Gostou do que viu?</strong> Peça um orçamento gratuito do seu projeto.</p>{{ m.cta('Pedir orçamento', 'index.html#orcamento', 'portfolio-meio', '') }}</li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    <p class="note4">Imagens 3D dos projetos. Nas fotos “antes”, pessoas e placas de veículos foram desfocadas.</p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="casos-titulo">
+  <div class="container">
+    {% set c = CASOS[0] %}{% set p = P[c.projeto] %}
+    <article class="case4" id="caso-{{ p.id }}" aria-labelledby="casos-titulo">
+      <div class="case4__media">{{ m.ba_toggle('sibrama-depois', 'sibrama-antes', p.alts[0], p.alts[1], 'sibrama-caso') }}</div>
+      <div class="case4__text">
+        <h2 id="casos-titulo" class="h3">{{ c.titulo }}</h2>
+        <dl class="case4__dl">
+          <div><dt>Pedido</dt><dd>{{ c.problema }}</dd></div>
+          <div><dt>Solução</dt><dd>{{ c.solucao }}</dd></div>
+        </dl>
+        <a class="link-arrow case4__more" href="projetos/{{ p.id }}.html">Ver o estudo de caso completo {{ m.icon('arrow') }}</a>
+      </div>
+    </article>
+    <p class="cases5__more">Outros estudos de caso: {% for c2 in CASOS[1:] %}<a href="projetos/{{ c2.projeto }}.html">{{ P[c2.projeto].titulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </div>
+</section>
+
+<section class="band-logos" aria-label="Clientes">
+  <div class="container">{{ m.logos(CLIENTES) }}</div>
+</section>
+
+<section class="section section--tight" aria-labelledby="pf-cta">
+  <div class="container">
+    <div class="band4">
+      <div class="band4__text"><h2 id="pf-cta">O próximo projeto do portfólio pode ser o seu</h2><p>Conte o que você precisa e receba uma proposta gratuita em até 24h úteis.</p></div>
+      <div class="band4__act">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', 'portfolio-final') }}<a class="band4__wa" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="portfolio-final">{{ m.icon('wa') }} ou chame no WhatsApp</a></div>
+    </div>
+    {{ m.see_also(['projeto-de-casa','reforma-e-interiores','projeto-comercial']) }}
+  </div>
+</section>
+{% endblock %}

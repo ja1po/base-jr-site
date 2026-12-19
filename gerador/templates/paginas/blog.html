@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lp-hero" aria-labelledby="bl-titulo">
+  <div class="container">
+    {{ m.breadcrumb([('Blog', None)]) }}
+    <h1 id="bl-titulo">Guias para construir, reformar e regularizar em Santa Maria</h1>
+    <p class="hero__sub">Conteúdo técnico em linguagem simples, escrito pela equipe da Base Jr.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid grid--2">
+      {% for p in POSTS %}
+      <a class="card post-card" href="blog/{{ p.slug }}.html">
+        <div class="media-frame" style="aspect-ratio:16/9">{{ m.pic(p.img, '', '(min-width: 640px) 50vw, 100vw') }}</div>
+        <p class="post-meta mb-0"><span>{{ p.cat }}</span><span>{{ p.data_fmt }}</span><span>{{ p.leitura }} de leitura</span></p>
+        <h2 style="font-size:1.3rem;margin:0">{{ p.titulo }}</h2>
+        <p class="muted mb-0">{{ p.resumo }}</p>
+        <span class="link-arrow">Ler {{ m.icon('arrow') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+{% if not SENIOR %}    <p class="muted" style="margin-top:32px;font-size:.875rem">Próximos artigos (pauta): {{ m.ph('migrar os 6 posts do blog atual e publicar 2 artigos locais por mês — ver plano') }}</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

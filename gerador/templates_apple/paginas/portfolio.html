@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% import 'partials/capa27.html' as cp with context %}
+{% block preload %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG['amabile-area-gourmet'].widths %}assets/img/projetos/amabile-area-gourmet-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="100vw" fetchpriority="high">{% endblock %}
+{% block content %}
+{# v27g: o portfólio vira uma galeria da Base — capa de tela cheia, filtros e fotos que abrem em tela cheia #}
+{{ cp.capa('amabile-area-gourmet', 'Projetos que já saíram do papel', 'Casas, reformas, interiores e comércios projetados pela Base Jr em Santa Maria.', 'Portfólio', 'pt-titulo', 'portfolio-capa', '50% 55%', ('Ver os projetos', '#galeria')) }}
+
+{% set G = [] %}{% for p in PROJETOS if p.id != 'escritorio' %}{% for im in p.imgs %}{% if 'antes' not in im %}{% set _ = G.append((p, im, p.alts[loop.index0])) %}{% endif %}{% endfor %}{% endfor %}
+<section class="s11 g27" id="galeria" aria-labelledby="grid-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split g27__hd">
+      <div><h2 id="grid-titulo">Portfólio</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar por tipo de projeto" data-g27-filtros>
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="residencial" aria-pressed="false">Residencial</button>
+        <button type="button" data-f="reforma" aria-pressed="false">Reforma e interiores</button>
+        <button type="button" data-f="comercial" aria-pressed="false">Comercial</button>
+      </div>
+    </header>
+    <ul class="g27__grade" role="list" data-g27>
+      {% for p, im, alt in G %}
+      <li class="g27__i" data-g27-cat="{{ p.cat }}">
+        <button type="button" class="g27__b" data-g27-abre data-titulo="{{ p.titulo }}" data-cat="{{ p.label if p.label not in ['Depois'] else 'Interiores' }}" data-href="projetos/{{ p.id }}.html" data-alt="{{ alt }}"
+          data-srcset="{% for w in IMG[im].widths %}assets/img/projetos/{{ im }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">
+          {{ m.pic(im, alt, '(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw', bare=True) }}
+          <span class="g27__cap"><strong>{{ p.titulo }}</strong><span>{{ p.label if p.label not in ['Depois'] else 'Interiores' }}</span></span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="g27__n" aria-live="polite" data-g27-n>{{ G|length }} imagens</p>
+  </div>
+  <dialog class="g27__lb" data-g27-lb aria-label="Imagem ampliada">
+    <figure>
+      <img data-g27-img alt="" sizes="100vw">
+      <figcaption><span><strong data-g27-t></strong><span data-g27-c></span></span><a class="ln11" data-g27-link href="#">Ver o projeto {{ m.icon('arrow') }}</a></figcaption>
+    </figure>
+    <button type="button" class="g27__x" data-g27-fecha aria-label="Fechar">{{ m.icon('close') }}</button>
+    <button type="button" class="g27__seta g27__seta--a" data-g27-passo="-1" aria-label="Imagem anterior">{{ m.icon('arrow-left') }}</button>
+    <button type="button" class="g27__seta g27__seta--p" data-g27-passo="1" aria-label="Próxima imagem">{{ m.icon('arrow') }}</button>
+  </dialog>
+</section>
+
+<div class="w11">{{ m.see_also(['projeto-de-casa','reforma-e-interiores','projeto-comercial']) }}</div>
+{% import 'partials/faixa27.html' as fx with context %}
+{% call fx.faixa('projetos/integrante-membro.webp', 'Integrante da Base Jr sorrindo, com a camiseta da empresa', 600, 733, 'O próximo projeto do portfólio pode ser o seu', 'pf-cta', 'portfolio-final') %}
+      <p>Conte o que você precisa e receba uma proposta em até 24h úteis, com escopo, prazo e valor por escrito.</p>
+{% endcall %}
+{% endblock %}

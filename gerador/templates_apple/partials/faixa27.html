@@ -1,0 +1,20 @@
+{# v27f: faixa final com foto de integrantes (recorte sem fundo), colada no rodapé — usada na home, Sobre e Portfólio #}
+{% import 'partials/macros.html' as m with context %}
+{% macro faixa(img, alt, w, h, titulo, hid, loc, grupo=False) -%}
+<section class="eq27 eq27--foto{{ ' eq27--grupo' if grupo }}" aria-labelledby="{{ hid }}">
+  <div class="w11 eq27__grid">
+    <div class="eq27__arte">
+      <svg class="eq27__marca" viewBox="0 0 675 697" aria-hidden="true"><defs><linearGradient id="{{ hid }}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0084C7"/><stop offset=".48" stop-color="#917F7F"/><stop offset=".78" stop-color="#E75325"/><stop offset="1" stop-color="#FBC31B"/></linearGradient></defs><path fill="url(#{{ hid }}-g)" d="M511 0 L0 148 L1 165 L506 19 L657 157 L656 206 L462 112 L1 213 L1 294 L401 244 L419 245 L657 292 L657 342 L1 342 L2 421 L261 471 L649 424 L658 425 L658 472 L656 474 L218 570 L202 565 L1 466 L1 548 L164 697 L675 550 L675 533 L169 678 L18 540 L18 495 L20 494 L214 588 L674 487 L674 405 L267 455 L18 406 L18 359 L674 359 L673 277 L414 227 L18 274 L18 228 L20 226 L458 130 L475 136 L674 233 L674 149Z"/></svg>
+      <img class="eq27__pessoa" src="{{ B }}assets/img/{{ img }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async">
+    </div>
+    <div class="eq27__t">
+      <h2 id="{{ hid }}">{{ titulo }}</h2>
+      {{ caller() }}
+      <div class="eq27__acoes">
+        <a class="btn btn--cta btn--lg" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">Pedir orçamento {{ m.icon('arrow') }}</a>
+        <a class="ln11" href="{{ B }}index.html#servicos" data-cta="{{ loc }}-servicos">Ver os serviços {{ m.icon('arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

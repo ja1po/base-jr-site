@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block preload %}{% if AVIF %}<link rel="preload" as="image" type="image/avif" imagesrcset="{% for w in IMG['casa-sandra-carlos-fachada'].widths %}assets/img/projetos/casa-sandra-carlos-fachada-{{ w }}.avif {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 46vw, 100vw">{% endif %}{% endblock %}
+{% block content %}
+{#- v7 (impeccable + taste-skill + apple-design). Tipo: serviço (empresa de projetos).
+    Herói dividido, sorteado pelo deal.mjs. Momentos sorteados pelo moments.mjs: photo-chapters (o caminho de um projeto real) e picture-develops (a imagem 3D que "revela").
+    Movimento: entrada do herói uma vez; os dois momentos; hover e toque. Nada aparece ao rolar fora dos momentos. #}
+
+{# 1. HERÓI — o quê, onde, a prova e o próximo passo, sozinho na primeira tela #}
+<section class="hero hero7" data-enter aria-labelledby="h-titulo">
+  <div class="container wrap">
+   <div class="hero-text hero7__grid">
+    <div class="hero7__text">
+      <h1 id="h-titulo">Arquitetura e engenharia em Santa Maria</h1>
+      {% if SENIOR %}<p class="hero7__lead">Projetos de casas, reformas e comércios, do estudo em 3D à aprovação na Prefeitura. Cada projeto é revisado e assinado por arquiteto ou engenheiro habilitado.</p>
+      {% else %}<p class="hero7__lead">Projetos de casas, reformas e comércios feitos por estudantes da UFSM e assinados por profissionais habilitados. Sem fins lucrativos, com preço mais acessível.</p>{% endif %}
+      <div class="hero7__cta">{{ m.cta('Pedir orçamento gratuito', '#orcamento', 'hero') }}<a class="link-arrow" href="#como-funciona">Ver como funciona {{ m.icon('arrow') }}</a></div>
+      <p class="hero7__fact">Mais de {{ S.stats.projetos | replace('+','') }} projetos entregues desde 2012 · {{ 'equipe dos cursos de Arquitetura e Engenharia Civil da UFSM' if SENIOR else 'resposta em até 24h úteis' }}</p>
+    </div>
+    <div class="hero7__media hero__media">
+      {{ m.pic('casa-sandra-carlos-fachada', 'Imagem 3D da fachada de um sobrado com pedra, madeira e varanda, projeto da Base Jr', '(min-width: 960px) 960px, 100vw', eager=True) }}
+      <span class="tag3d">Imagem 3D · Residência Sandra e Carlos</span>
+    </div>
+   </div>
+  </div>
+</section>
+
+{# 2. SERVIÇOS — cada um com o melhor projeto do tipo #}
+<section class="section s7" id="servicos" aria-labelledby="sv-titulo">
+  <div class="container wrap">
+    <h2 id="sv-titulo">Projetos para casa, reforma e comércio</h2>
+    <ul class="svc4" role="list">
+      {% for c in HOME_SERV %}
+      <li><a class="svc4__card" href="{{ c.slug }}.html" data-cta="servico-{{ c.slug }}">
+        <div class="svc4__media m-zoom">{{ m.pic(c.img, c.alt, '(min-width: 960px) 700px, 100vw') }}</div>
+        <div class="svc4__body"><h3>{{ c.titulo }}</h3><p>{{ c.texto }}</p></div>
+        <span class="svc4__go" aria-hidden="true">{{ m.icon('arrow') }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    <p class="svc4__more"><span>Também fazemos</span>{% for sl in HOME_MAIS %}<a class="svc4__link" href="{{ sl }}.html">{{ SV[sl].menu }}</a>{% endfor %}<a class="svc4__calc" href="calculadora-custo-de-obra.html">{{ m.icon('calc') }} Calcular o custo da obra</a></p>
+  </div>
+</section>
+
+{# 3. MOMENTO 1 — photo-chapters: o caminho de um projeto real, do espaço como estava ao projeto final #}
+<section class="section s7 ch7" id="como-funciona" data-moment="photo-chapters" aria-labelledby="cf-titulo">
+  <div class="container wrap mo-ph">
+    <div class="mo-ph__head">
+      <h2 id="cf-titulo">Como o seu projeto sai do papel</h2>
+      <p>O caminho de um projeto real da Base Jr, um escritório corporativo: do espaço como estava ao projeto final.</p>
+    </div>
+    <ol class="mo-ph__list">
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic">{{ m.pic('escritorio-antes', 'Foto do escritório antes do projeto: mesas soltas e paredes vazias', '(min-width: 1240px) 1200px, 200vw', bare=True) }}</figure>
+        <h3>Conversa e proposta</h3>
+        <p>Você conta o que precisa e mostra o espaço como ele está. A proposta chega por escrito, com escopo, prazo e valor.</p>
+      </li>
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic">{{ m.pic('escritorio-depois-1', 'Imagem 3D do escritório reorganizado, com estações de trabalho e armários sob medida', '(min-width: 1240px) 1200px, 200vw', bare=True) }}</figure>
+        <h3>Estudo e imagens 3D</h3>
+        <p>{{ 'A equipe de projeto desenvolve' if SENIOR else 'Os estudantes desenvolvem' }} o layout e mostram em imagens 3D como o espaço vai ficar, antes de qualquer obra.</p>
+      </li>
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic">{{ m.pic('escritorio-depois-2', 'Imagem 3D do escritório com cadeiras laranja, a cor da marca do cliente', '(min-width: 1240px) 1200px, 200vw', bare=True) }}</figure>
+        <h3>Projeto final e assinatura</h3>
+        <p>Com os ajustes aprovados, o projeto final é revisado e assinado por arquiteto ou engenheiro, com RRT ou ART.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{# 4. PROJETOS — mais trabalho real, cada cartão leva à página do projeto #}
+<section class="section s7 section--tint" id="projetos" aria-labelledby="pj-titulo">
+  <div class="container wrap">
+    <div class="head7"><h2 id="pj-titulo">Mais projetos da Base Jr</h2><a class="link-arrow" href="portfolio.html">Ver o portfólio completo {{ m.icon('arrow') }}</a></div>
+    <ul class="pj7" role="list">
+      {% for pid, img in [('sibrama','sibrama-depois'), ('quarto','quarto-infantil-depois'), ('queijo-e-carne','queijo-e-carne-fachada'), ('interiores','interiores-sala-jantar')] %}
+      {% set p = P[pid] %}
+      <li><a class="pj7__card" href="projetos/{{ pid }}.html">
+        <span class="pj7__media m-zoom">{{ m.pic(img, IMG_ALT.get(img, p.titulo), '(min-width: 960px) 600px, 100vw') }}</span>
+        <strong>{{ p.titulo }}</strong><span>{{ {'residencial':'Residencial','reforma':'Reforma e interiores','comercial':'Comercial'}[p.cat.split()[0]] }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# 5. MOMENTO 2 — picture-develops: quem faz o projeto, ao lado de uma imagem 3D que se revela; depois a prova (depoimento e clientes) #}
+<section class="section s7 why7" id="por-que" aria-labelledby="pq-titulo">
+  <div class="container wrap">
+    <div class="why7__grid">
+      <div class="why7__text">
+        <h2 id="pq-titulo">{{ 'Cada projeto passa por revisão técnica antes de chegar a você.' if SENIOR else 'Estudantes desenvolvem. Profissionais habilitados assinam.' }}</h2>
+        <dl class="why7__list">
+          {% for p in PILARES %}<div><dt>{{ p.t }}</dt><dd>{{ p.d }}</dd></div>{% endfor %}
+        </dl>
+        {% if not SENIOR %}<a class="link-arrow" href="sobre.html">Conhecer a Base Jr {{ m.icon('arrow') }}</a>{% endif %}
+      </div>
+      <figure class="why7__pic" data-moment="picture-develops">{{ m.pic('residencial-cozinha-jantar', 'Imagem 3D de cozinha e jantar integrados com tijolo aparente e horta vertical, projeto da Base Jr', '(min-width: 960px) 1100px, 100vw', bare=True) }}</figure>
+    </div>
+    <div class="why7__proof">
+      {% if SENIOR %}<div class="mis7">
+        <h3>Sobre a Base Jr</h3>
+        <p>A Base Jr é a empresa júnior de Engenharia Civil e de Arquitetura e Urbanismo da UFSM, uma associação sem fins lucrativos criada em 2012. A receita dos projetos volta para a formação da equipe, como prevê a Lei 13.267/2016. Por isso o valor costuma ficar abaixo do de um escritório.</p>
+        <a class="link-arrow" href="sobre.html">Conhecer a Base Jr {{ m.icon('arrow') }}</a>
+      </div>{% endif %}
+      {{ m.google_badge() }}
+      {{ m.depo(DEP['lidia']) }}
+      {{ m.logos() }}
+    </div>
+  </div>
+</section>
+
+{% if EQUIPE_FOTO %}
+<section class="section s7 section--tint" aria-label="Equipe">
+  <div class="container">{{ m.equipe() }}</div>
+</section>
+{% endif %}
+
+{# 7. ORÇAMENTO — o formulário, a ação principal; as dúvidas que travam o pedido ficam ao lado #}
+<section class="section s7 orc7" id="orcamento" aria-labelledby="orc-titulo">
+  <div class="container wrap budget4">
+    <div class="budget4__text">
+      <h2 id="orc-titulo">Peça o orçamento do seu projeto</h2>
+      <p>Quatro perguntas de um toque e o seu contato. Em até 24h úteis você recebe escopo, prazo e valor por escrito, sem compromisso.</p>
+      <ul class="facts7" role="list"><li>Orçamento gratuito</li><li>Projeto assinado com RRT ou ART</li></ul>
+    </div>
+    <div class="budget4__form">{{ m.lead_form('orcamento-home', '', 'Orçamento gratuito', 'Leva menos de 1 minuto.', 'h3') }}</div>
+    <div class="faq7" id="duvidas">
+      <h3 id="faq-titulo">Dúvidas sobre o orçamento do projeto</h3>
+      {{ m.faq(FAQ_HOME_V4) }}
+    </div>
+  </div>
+</section>
+{% endblock %}

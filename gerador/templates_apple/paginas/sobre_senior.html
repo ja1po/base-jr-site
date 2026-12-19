@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% import 'partials/capa27.html' as cp with context %}
+{% block preload %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG['equipe-escadaria'].widths %}assets/img/projetos/equipe-escadaria-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="100vw" fetchpriority="high">{% endblock %}
+{% block content %}
+{#- v11: o Sobre valoriza as pessoas e o propósito (referência: comunicação do Movimento Empresa Júnior). #}
+
+{{ cp.capa('equipe-escadaria', 'Contratar a Base Jr é mais do que contratar um projeto', 'Há ' ~ S.stats.anos ~ ', estudantes da UFSM projetam e regularizam imóveis em Santa Maria, com revisão profissional e preço acessível.', 'Sobre nós', 'sb-titulo', 'sobre-capa', '50% 40%', ('Ver projetos', 'portfolio.html')) }}
+
+<section class="s11 s11--nums" aria-label="A Base Jr em números">
+  <div class="w11">{{ v.nums([(14, ' anos', 'de experiência em projetos'), (150, '+', 'projetos entregues'), (50, '+', 'estudantes em formação por ano'), (100, '%', 'do resultado reinvestido na formação')]) }}</div>
+</section>
+
+{{ v.missao() }}
+
+<section class="s11 s11--tint" aria-labelledby="df-titulo">
+  <div class="w11">
+    <header class="hd11">{{ v.eb('Por que contratar') }}<h2 id="df-titulo">Gente que estuda arquitetura e engenharia, revisada por quem assina</h2></header>
+    <dl class="pq11__list pq11__list--3">
+      <div><dt>Preço acessível</dt><dd>Sem fins lucrativos: você não paga margem de lucro.</dd></div>
+      <div><dt>Revisão profissional</dt><dd>Arquiteto (CAU) e engenheiro (CREA) parceiros revisam e assinam o RRT ou a ART quando exigido.</dd></div>
+      <div><dt>Processo testado</dt><dd>Quem tem experiência treina quem chega, com um padrão escrito.</dd></div>
+    </dl>
+    <ul class="as11__list as11__list--row sb22__resp" role="list">{% for k in ['gabriel', 'resoluto'] %}{% set r = RESP[k] %}<li><strong>{{ r.nome }}</strong><span>{{ r.papel }} · {{ r.registro }}</span></li>{% endfor %}<li><strong>UFSM</strong><span>Empresa júnior do Centro de Tecnologia</span></li></ul>
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="ft-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split"><div>{{ v.eb('Por dentro da Base') }}<h2 id="ft-titulo">Uma equipe que muda todo ano. Um padrão que fica.</h2></div><a class="ln11" href="{{ S.instagram }}" target="_blank" rel="noopener">Ver no Instagram {{ m.icon('arrow') }}</a></header>
+  </div>
+  <div class="gs27" data-gs27 role="region" aria-roledescription="carrossel" aria-label="Fotos das gestões da Base Jr">
+    <ul class="gs27__trilho" role="list" data-gs27-trilho>
+      {% for g in GESTOES %}
+      <li class="gs27__i{{ ' is-foco' if loop.first }}"><figure>
+        {{ m.pic(g.img, g.alt, '(min-width: 960px) 46vw, 86vw', bare=True) }}
+        {% if g.legenda %}<figcaption>{{ g.legenda }}</figcaption>{% endif %}
+      </figure></li>
+      {% endfor %}
+    </ul>
+    <div class="w11 gs27__nav">
+      <button type="button" class="pr29__seta" data-gs27-passo="-1" aria-label="Foto anterior">{{ m.icon('arrow-left') }}</button>
+      <button type="button" class="gs27__pausa" data-gs27-pausa aria-pressed="false"><span class="gs27__ico" aria-hidden="true"></span><span data-gs27-rotulo>Pausar</span></button>
+      <button type="button" class="pr29__seta" data-gs27-passo="1" aria-label="Próxima foto">{{ m.icon('arrow') }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="s11 hs11" aria-labelledby="hist-titulo">
+  <div class="w11">
+    <header class="hd11">{{ v.eb('Trajetória') }}<h2 id="hist-titulo">{{ S.stats.anos }} de história</h2></header>
+    <ol class="hs11__list" role="list">
+      <li><strong>2012</strong><p>Estudantes de Engenharia Civil fundam a Base Jr, começando por regularizações de imóveis.</p></li>
+      <li><strong>2016</strong><p>Arquitetura e Urbanismo entra no time.</p></li>
+      <li><strong>2023</strong><p>A UFSM aprova o plano acadêmico da Base Jr (Resolução nº 130/2023).</p></li>
+      <li><strong>Hoje</strong><p>Mais de {{ S.stats.projetos | replace('+','') }} projetos para famílias e negócios da região.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mj11" aria-labelledby="mej-titulo">
+  <div class="w11">
+    {{ v.eb('Movimento Empresa Júnior', 'eb11--dark') }}
+    <h2 id="mej-titulo">Parte do maior movimento de empresas juniores do mundo</h2>
+    <p class="mj11__p">Em todas as empresas juniores, a regra é a mesma: aprender com projetos reais, sem fins lucrativos (Lei 13.267/2016).</p>
+    <dl class="nm11__list nm11__list--dark">
+      <div class="nm11__i"><dt>início do movimento, na França</dt><dd><span class="nm11__n" data-count="1967" data-nosep>1967</span></dd></div>
+      <div class="nm11__i"><dt>empresas juniores no Brasil</dt><dd><span class="nm11__n" data-count="1600">1.600</span><span class="nm11__s">+</span></dd></div>
+      <div class="nm11__i"><dt>universitários no movimento</dt><dd><span class="nm11__n" data-count="28">28</span><span class="nm11__s"> mil</span></dd></div>
+    </dl>
+    <p class="mj11__src">Números da Brasil Júnior, confederação nacional das empresas juniores (Rádio Senado, dezembro de 2025).</p>
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-labelledby="tr-titulo">
+  <div class="w11 tp12">
+    <div>{{ v.eb('Transparência') }}<h2 id="tr-titulo">Quem somos, no papel</h2></div>
+    <dl class="tp12__dl">
+      <div><dt>Natureza</dt><dd>Associação civil sem fins lucrativos (empresa júnior, Lei 13.267/2016)</dd></div>
+      <div><dt>Razão social</dt><dd>[PLACEHOLDER]</dd></div>
+      <div><dt>CNPJ</dt><dd>{{ S.cnpj or '[PLACEHOLDER]' }}</dd></div>
+      <div><dt>Vínculo</dt><dd>Cursos de Engenharia Civil e de Arquitetura e Urbanismo da UFSM (Resolução nº 130/2023)</dd></div>
+      <div><dt>Endereço</dt><dd>{{ S.endereco_curto }}</dd></div>
+      <div><dt>Prestação de contas</dt><dd>[PLACEHOLDER: link do relatório anual]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="dep-titulo">
+  <div class="w11">
+    <header class="hd11"><h2 id="dep-titulo">O que dizem nossos clientes</h2></header>
+    {% import 'partials/depo29.html' as dp with context %}
+    {{ dp.carrossel(['lidia','pedro','eloes','gabriel']) }}
+    <div class="tr11 tr11--sep">{{ m.logos_marquee('Clientes da Base Jr') }}</div>
+  </div>
+</section>
+
+{% import 'partials/faq27.html' as fq with context %}
+{{ fq.faq(FAQ_SOBRE_V27, 'faq-sobre', 'Perguntas sobre a Base Jr', True) }}
+
+{% import 'partials/faixa27.html' as fx with context %}
+{% call fx.faixa('projetos/integrante-trio.webp', 'Três integrantes da Base Jr com capacete de obra, segurando a bandeira da empresa', 1000, 794, 'Tem um projeto em mente?', 'sb-cta', 'sobre-final', True) %}
+      <p>Resposta em até 24h úteis, sem compromisso. Conte o que você precisa e a equipe te ajuda a começar.</p>
+      <p class="eq27__fp" id="faca-parte">Estuda Engenharia Civil ou Arquitetura e Urbanismo na UFSM? <a href="{{ S.instagram }}" target="_blank" rel="noopener">Veja o processo seletivo no Instagram</a>.</p>
+{% endcall %}
+{% endblock %}

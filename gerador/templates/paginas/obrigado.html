@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section" data-thanks aria-labelledby="ob-titulo">
+  <div class="container">
+    <div class="thanks">
+      <div class="thanks__icon">{{ m.icon('check') }}</div>
+      <h1 id="ob-titulo">Recebemos seu pedido<span data-lead-nome></span>!</h1>
+      <p class="lead" data-show-origem="orcamento">Um membro da Base Jr vai falar com você <strong>em até 24 horas úteis</strong>, pelo WhatsApp, para entender o seu projeto<span hidden></span>. Fique de olho no número <strong>{{ S.whatsapp_fmt }}</strong>.</p>
+
+      <div data-show-origem="checklist" hidden>
+        <p class="lead">Seu checklist está pronto. Guarde o PDF e conte com a gente quando chegar a hora do projeto.</p>
+        <p><a class="btn btn--cta btn--lg" href="materiais/checklist-antes-de-construir-santa-maria.pdf" download data-download="checklist-antes-de-construir">{{ m.icon('download') }} Baixar o checklist (PDF)</a></p>
+      </div>
+      <div data-show-origem="calculadora" hidden>
+        <p class="lead">Vamos enviar o resumo do seu cálculo no WhatsApp em até 24h úteis. Enquanto isso, o checklist já está liberado:</p>
+        <p class="card" style="text-align:left"><strong>Seu cálculo:</strong> <span data-calc-resumo>—</span></p>
+        <p><a class="btn btn--cta btn--lg" href="materiais/checklist-antes-de-construir-santa-maria.pdf" download data-download="checklist-antes-de-construir">{{ m.icon('download') }} Baixar o checklist (PDF)</a></p>
+      </div>
+
+      <p style="margin-top:24px"><a class="btn btn--secondary btn--wa" href="{{ wa('Olá! Acabei de pedir um orçamento pelo site da Base Jr.') }}" target="_blank" rel="noopener" data-wa-thanks data-loc="obrigado">{{ m.icon('wa') }} Quer adiantar? Chame no WhatsApp</a></p>
+      <!-- v6: aviso de protótipo no fim, para não empurrar o texto quando o JS o revela -->
+      <p class="form-error is-visible" data-proto-msg hidden style="text-align:left;margin-top:24px">Modo protótipo: nenhum dado foi enviado. Configure o endpoint do formulário antes de publicar.</p>
+    </div>
+
+    <div class="container--narrow" style="margin:56px auto 0;max-width:720px">
+      <h2 style="font-size:1.375rem">O que acontece agora</h2>
+      <ol class="timeline">
+        <li><b>1</b><div><strong>Contato em até 24h úteis</strong><p>Confirmamos os detalhes do seu caso pelo WhatsApp ou telefone.</p></div></li>
+        <li><b>2</b><div><strong>Conversa rápida</strong><p>Uma reunião curta (online ou no CT/UFSM) para entender o que você precisa.</p></div></li>
+        <li><b>3</b><div><strong>Proposta por escrito</strong><p>Escopo, prazo e valor, sem compromisso. Você decide com calma.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="section section--tint" aria-labelledby="ms-titulo">
+  <div class="container">
+    <div class="section-head"><h2 id="ms-titulo">Enquanto isso, veja também</h2></div>
+    <div class="grid grid--3">
+      <a class="card service-card" href="portfolio.html"><span class="icon-badge">{{ m.icon('house') }}</span><h3>Portfólio</h3><p>Projetos reais com antes e depois.</p><span class="link-arrow">Ver projetos {{ m.icon('arrow') }}</span></a>
+{% if not APPLE %}      <a class="card service-card" href="calculadora-custo-de-obra.html"><span class="icon-badge">{{ m.icon('calc') }}</span><h3>Calculadora de obra</h3><p>Estime o custo da construção pelo CUB-RS.</p><span class="link-arrow">Calcular {{ m.icon('arrow') }}</span></a>{% endif %}
+      <a class="card service-card" href="blog/precisa-de-projeto-para-reformar.html"><span class="icon-badge">{{ m.icon('doc') }}</span><h3>Preciso de projeto para reformar?</h3><p>O que a NBR 16280 exige e quando a Prefeitura entra na história.</p><span class="link-arrow">Ler o artigo {{ m.icon('arrow') }}</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

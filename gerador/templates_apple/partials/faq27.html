@@ -1,0 +1,13 @@
+{# v27h: perguntas frequentes compactas — título à esquerda, sanfona à direita #}
+{% import 'partials/macros.html' as m with context %}
+{% macro faq(itens, hid, titulo='Perguntas frequentes', tint=False) -%}
+<section class="s11 fq27{{ ' s11--tint' if tint }}" aria-labelledby="{{ hid }}">
+  <div class="w11 fq27__grid">
+    <div class="fq27__t">
+      <h2 id="{{ hid }}">{{ titulo }}</h2>
+      <p>Não achou sua dúvida? <a href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ hid }}">Pergunte no WhatsApp</a>.</p>
+    </div>
+    <div class="fq27__l">{% for q in itens %}<details{% if loop.first %} open{% endif %}><summary>{{ q.p }}</summary><div class="fq27__a">{{ q.r | safe }}</div></details>{% endfor %}</div>
+  </div>
+</section>
+{%- endmacro %}

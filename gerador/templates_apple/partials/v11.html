@@ -1,0 +1,80 @@
+{# ===== v11 "Luz natural": componentes do redesign do modelo Sênior =====
+   Fotografia grande que se dissolve no fundo (mask-image), tipografia editorial,
+   números grandes, depoimento com estrelas decorativas. Sem cards por padrão. #}
+{% import 'partials/macros.html' as m with context %}
+
+{# Fotografia que se dissolve no fundo. fade: b (baixo), r, l, br, bl, lr, all #}
+{% macro foto(name, alt, sizes='100vw', fade='b', cls='', eager=False, tag=None, tag_foto=False) -%}
+<figure class="ph11 ph11--{{ fade }} {{ cls }}{{ ' ph11--gente' if name.startswith('equipe') }}">
+  {{ m.pic(name, alt, sizes, eager=eager, bare=True) }}
+  {% if tag %}{% set tp = tag.split(' · ', 1) %}<figcaption class="tg11{{ ' tg11--foto' if tag_foto }}">{{ tp[0] }}{% if tp|length > 1 %}<span class="tg11__x"> · {{ tp[1] }}</span>{% endif %}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+{# Rótulo pequeno acima dos títulos #}
+{% macro eb(texto, cls='') -%}<p class="eb11 {{ cls }}">{{ texto }}</p>{%- endmacro %}
+
+{# Cinco estrelas: elemento gráfico de satisfação (decorativo; não afirma nota) #}
+{% macro stars() -%}
+{#- v23: sem estrelas (sugeriam uma nota que não existe) #}
+{%- endmacro %}
+
+{# Depoimento: 1. frase · 2. nome e identificação · 3. estrelas · 4. link do projeto #}
+{% macro quote(t, cls='') -%}
+<figure class="qt11 {{ cls }}">
+  <blockquote><p>{{ t.curto or t.texto }}</p></blockquote>
+  <figcaption>
+    <span class="qt11__who"><strong>{{ t.nome }}</strong><span>{{ 'Cliente de ' ~ t.servico[0]|lower ~ t.servico[1:] if not t.servico.lower().startswith('cliente') else t.servico }}</span></span>
+    <span class="qt11__row">{{ stars() }}{% if t.projeto and P[t.projeto] is defined %}<a class="ln11" href="{{ B }}projetos/{{ t.projeto }}.html">Ver o projeto {{ m.icon('arrow') }}</a>{% endif %}</span>
+  </figcaption>
+</figure>
+{%- endmacro %}
+
+{# Números grandes com contagem ao aparecer #}
+{% macro nums(itens, cls='', titulo='A Base Jr em números') -%}
+<div class="nm11 {{ cls }}">
+  {{ eb(titulo) }}
+  <dl class="nm11__list">
+    {% for valor, sufixo, legenda in itens %}<div class="nm11__i"><dt>{{ legenda }}</dt><dd><span class="nm11__n" data-count="{{ valor }}">{{ valor }}</span><span class="nm11__s">{{ sufixo }}</span></dd></div>{% endfor %}
+  </dl>
+</div>
+{%- endmacro %}
+
+{# Botões do herói #}
+{% macro acoes(href='#orcamento', loc='hero', segundo=None, wa_msg=None) -%}
+<div class="ac11">
+  {% if 'orcamento' in href %}<a class="btn btn--cta btn--lg btn--wa8" href="{{ wa(wa_msg or page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ m.icon('wa') }} Pedir orçamento</a>{% else %}<a class="btn btn--cta btn--lg" href="{{ href }}" data-cta="{{ loc }}">Pedir orçamento {{ m.icon('arrow') }}</a>{% endif %}
+  {% if segundo %}<a class="ln11" href="{{ segundo[1] }}">{{ segundo[0] }} {{ m.icon('arrow') }}</a>
+  {% elif 'orcamento' not in href %}<a class="ln11" href="{{ wa(wa_msg or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ m.icon('wa') }} Conversar no WhatsApp</a>{% else %}<a class="ln11" href="{{ B }}portfolio.html">Ver projetos {{ m.icon('arrow') }}</a>{% endif %}
+</div>
+{%- endmacro %}
+
+
+{# v12: fatos de confiança na primeira tela do celular (somem no computador, onde há a faixa de números) #}
+{% macro fatos() -%}
+<ul class="hf12" role="list" aria-label="A Base Jr em resumo">
+  <li><strong>{{ S.stats.anos }}</strong><span>de experiência</span></li>
+  <li><strong>{{ S.stats.projetos }}</strong><span>projetos entregues</span></li>
+  <li><strong>UFSM</strong><span>empresa júnior sem fins lucrativos</span></li>
+</ul>
+{%- endmacro %}
+
+{# v12: missão (Ad Grants: missão clara e conteúdo útil, não só venda) #}
+{% macro missao(cls='') -%}
+<section class="s11 ms12 {{ cls }}" aria-labelledby="ms-titulo">
+  <div class="w11 ms12__grid">
+    <div>
+      {{ eb('Nossa missão') }}
+      <h2 id="ms-titulo">Formar arquitetos e engenheiros fazendo projetos reais para Santa Maria</h2>
+    </div>
+    <div class="ms12__t">
+      <p>Associação sem fins lucrativos de estudantes da UFSM. Cada projeto é aula prática para a equipe e preço acessível para você.</p>
+      <p class="ms12__k">Conteúdo gratuito para quem vai construir</p>
+      <ul class="ms12__links" role="list">
+        <li><a href="{{ B }}checklist-antes-de-construir.html">Checklist antes de construir {{ m.icon('arrow') }}</a></li>
+        <li><a href="{{ B }}blog.html">Guias no blog {{ m.icon('arrow') }}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

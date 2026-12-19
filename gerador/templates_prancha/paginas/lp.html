@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% import 'partials/pr.html' as pr with context %}
+{% set v = sv.v4 %}
+{% set cod = {'projeto-de-casa': 'ARQ', 'reforma-e-interiores': 'INT', 'projeto-comercial': 'COM', 'regularizacao-de-imovel': 'REG', 'projeto-eletrico-e-hidrossanitario': 'ELH'}[sv.slug] %}
+{% block preload %}{% set pre = {'projeto-de-casa': 'amabile-area-gourmet', 'reforma-e-interiores': 'quarto-infantil-depois', 'projeto-comercial': 'sibrama-depois'}.get(sv.slug) %}{% if pre %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG[pre].widths %}assets/img/projetos/{{ pre }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 56vw, 100vw">{% endif %}{% endblock %}
+{% block content %}
+{#- v9: cada serviço tem uma assinatura própria na primeira tela.
+    casa: traço ↔ imagem 3D · reforma: antes ↔ 3D · comercial: fachada antes ↔ 3D
+    regularização: diagnóstico em 4 perguntas · elétrico e hidrossanitário: planta em camadas #}
+
+<section class="h9 h9--lp h9--{{ sv.slug }}" aria-labelledby="lp-titulo">
+  <div class="w9 h9__grid">
+    <div class="h9__title">
+      {{ m.breadcrumb([(sv.menu, None)]) }}
+      <p class="h9__k"><span>Prancha 01</span><span>{{ sv.menu }}</span></p>
+      <h1 id="lp-titulo">{{ sv.h1 }}</h1>
+    </div>
+    <div class="h9__text">
+      <p class="h9__lead">{{ v.sub }}</p>
+      <ul class="nt9" role="list">{% for b in v.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      {{ pr.acoes('#orcamento', 'hero', sv.wa) }}
+    </div>
+    <div class="h9__fig">
+      {% if sv.slug == 'projeto-de-casa' %}
+        {{ pr.cota('Projeto Amabile · área gourmet', 'cota9--top') }}
+        {{ pr.cmp('amabile-area-gourmet', 'amabile-area-gourmet-traco', IMG_ALT['amabile-area-gourmet'], 'Traço da mesma área gourmet, em linhas de desenho', 'Imagem 3D', 'Traço', 'cmp-casa', eager=True, pos=44,
+                  nota='Arraste: do traço à imagem 3D. O traço foi gerado a partir da imagem 3D do projeto.') }}
+      {% elif sv.slug == 'reforma-e-interiores' %}
+        {{ pr.cota('Quarto infantil · antes e depois', 'cota9--top') }}
+        {{ pr.cmp('quarto-infantil-depois', 'quarto-infantil-antes', IMG_ALT['quarto-infantil-depois'], IMG_ALT['quarto-infantil-antes'], 'Imagem 3D', 'Antes · foto', 'cmp-reforma', eager=True, pos=50, ar='4/3', foco_topo='50% 62%',
+                  nota='Arraste para comparar o quarto como era (foto) com a proposta (imagem 3D).') }}
+      {% elif sv.slug == 'projeto-comercial' %}
+        {{ pr.cota('Sibrama · fachada de loja', 'cota9--top') }}
+        {{ pr.cmp('sibrama-depois', 'sibrama-antes', IMG_ALT['sibrama-depois'], IMG_ALT['sibrama-antes'], 'Imagem 3D', 'Antes · foto', 'cmp-comercial', eager=True, pos=50, ar='4/3', foco_topo='35% 50%', foco_base='45% 50%',
+                  nota='Arraste para comparar a esquina como era com a nova fachada. Na foto, pessoas e placas foram desfocadas.') }}
+      {% elif sv.slug == 'regularizacao-de-imovel' %}
+        {% include 'partials/diag.html' %}
+      {% else %}
+        {% include 'partials/camadas.html' %}
+      {% endif %}
+    </div>
+    <div class="h9__stamp">{{ pr.carimbo([
+        ('Serviço', sv.menu),
+        ('Prazo e valor', 'Por escrito na proposta'),
+        ('Responsabilidade', 'RRT ou ART quando o projeto exige'),
+        ('Resposta', 'Em até 24h úteis')], 'cb9--hero', 'Resumo do serviço') }}</div>
+  </div>
+</section>
+
+<section class="tr9" aria-label="Clientes da Base Jr">
+  <div class="w9">{{ m.logos_marquee() }}</div>
+</section>
+
+{# 02 · LISTA DE PRANCHAS ENTREGUES #}
+<section class="sec9" aria-labelledby="inc-titulo">
+  <div class="w9 ls9">
+    {{ pr.head('02', 'Lista de pranchas', 'O que você recebe', 'inc-titulo', 'Valor e prazo exatos vão por escrito na proposta, sem custo.') }}
+    <ol class="ls9__list" role="list">
+      {% for i in v.incluso %}<li><span class="ls9__c" aria-hidden="true">{{ cod }}-{{ '%02d' % loop.index }}</span><span class="ls9__t">{{ i }}</span></li>{% endfor %}
+    </ol>
+    {% if sv.ancora %}<p class="ls9__anchor">Para comparar: pelo CUB-RS de {{ S.cub.mes }}, construir 100 m² em padrão normal custa cerca de <strong>{{ brl0(S.cub.R1N*100) }}</strong>. O projeto é uma fração disso e evita retrabalho. <a href="calculadora-custo-de-obra.html">Calcule a sua obra</a></p>{% endif %}
+  </div>
+</section>
+
+{# 03 · FOLHA DE PEDIDO #}
+{{ pr.pedido('orcamento-' ~ sv.slug, sv.valor, 'Peça o orçamento de ' ~ sv.menu|lower, '03') }}
+
+{# 04 · EIXOS #}
+<section class="sec9 sec9--grid" aria-labelledby="cf-titulo">
+  <div class="w9">
+    {{ pr.head('04', 'Eixos do processo', 'Como funciona', 'cf-titulo', 'Você aprova cada etapa antes da próxima.') }}
+    {{ pr.eixos(sv.etapas, 'ex9--row') }}
+  </div>
+</section>
+
+{# 05 · TRABALHOS (ou, sem galeria, a assinatura complementar) #}
+{% if v.galeria %}
+<section class="sec9" aria-labelledby="gal-titulo">
+  <div class="w9">
+    <div class="ph9row">{{ pr.head('05', 'Projetos deste serviço', v.gal_titulo, 'gal-titulo') }}<a class="ln9" href="portfolio.html">Ver portfólio {{ m.icon('arrow') }}</a></div>
+    <ul class="mo9 mo9--lp" role="list">
+      {% for img, leg in v.galeria[:4] %}
+      <li class="mo9__i mo9__i--{{ 'abcd'[loop.index0] }}"><figure>
+        <span class="mo9__media">{{ m.pic(img, IMG_ALT.get(img, leg), '(min-width: 960px) 640px, 100vw') }}</span>
+        <figcaption class="mo9__cb"><strong>{{ leg }}</strong><em>Imagem 3D</em></figcaption>
+      </figure></li>
+      {% endfor %}
+    </ul>
+    {% set d = DEP[v.dep] %}
+    <figure class="qt9 qt9--sm"><blockquote><p>{{ d.curto or d.texto }}</p></blockquote><figcaption><strong>{{ d.nome }}</strong><span>{{ d.servico | lower }}</span></figcaption></figure>
+  </div>
+</section>
+{% elif sv.slug == 'regularizacao-de-imovel' %}
+<section class="sec9" aria-labelledby="doc-titulo">
+  <div class="w9 dc9">
+    {{ pr.head('05', 'Checklist de documentos', 'Separe estes documentos', 'doc-titulo', 'Marque o que você já tem. Com eles em mãos, a análise inicial é mais rápida. Nada aqui é enviado ao site.') }}
+    <ul class="dc9__list" role="list" data-docs>
+      {% for d in sv.docs %}<li><input type="checkbox" id="doc-{{ loop.index }}"><label for="doc-{{ loop.index }}">{{ d }}</label></li>{% endfor %}
+    </ul>
+    <p class="dc9__count" aria-live="polite" data-docs-count>0 de {{ sv.docs|length }} documentos separados</p>
+    {% set d = DEP[v.dep] %}
+    <figure class="qt9 qt9--sm"><blockquote><p>{{ d.curto or d.texto }}</p></blockquote><figcaption><strong>{{ d.nome }}</strong><span>{{ d.servico | lower }}</span></figcaption></figure>
+  </div>
+</section>
+{% else %}
+<section class="sec9" aria-label="Depoimento de cliente">
+  <div class="w9">{% set d = DEP[v.dep] %}<figure class="qt9 qt9--sm"><blockquote><p>{{ d.curto or d.texto }}</p></blockquote><figcaption><strong>{{ d.nome }}</strong><span>{{ d.servico | lower }}</span></figcaption></figure></div>
+</section>
+{% endif %}
+
+{# 06 · REVISÃO #}
+<section class="sec9 rv9 rv9--lp" aria-labelledby="ass-titulo">
+  <div class="w9 rv9__sign">
+    {{ pr.head('06', 'Carimbo de responsabilidade', 'Quem revisa e assina o seu projeto', 'ass-titulo', 'Nossos projetos são revisados por profissionais parceiros, que assinam o registro de responsabilidade técnica (RRT ou ART) quando o projeto exige. A Base Jr é a empresa júnior de Arquitetura e Engenharia Civil da UFSM, sem fins lucrativos: por isso o preço é mais acessível.') }}
+    <dl class="cb9 cb9--sign">
+      {% for k in sv.resp %}{% set r = RESP[k] %}<div class="cb9__c"><dt>{{ r.registro }}</dt><dd><strong>{{ r.nome }}</strong>{{ r.papel }}</dd></div>{% endfor %}
+      <div class="cb9__c"><dt>Empresa júnior vinculada</dt><dd><strong>UFSM</strong>Centro de Tecnologia</dd></div>
+    </dl>
+  </div>
+</section>
+
+{# 07 · DÚVIDAS #}
+<section class="sec9 faq9" aria-labelledby="faq-titulo">
+  <div class="w9 faq9__grid">
+    <div>
+      {{ pr.head('07', 'Memorial', 'Perguntas sobre ' ~ sv.menu|lower, 'faq-titulo') }}
+      <p class="faq9__wa">Outra dúvida? <a href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-loc="faq">Fale com a gente no WhatsApp</a>.</p>
+    </div>
+    {{ m.faq(sv.faq) }}
+  </div>
+</section>
+
+<section class="sec9 sec9--tight" aria-labelledby="mais-titulo">
+  <div class="w9">
+    <h2 id="mais-titulo" class="ph9__mini">Outros serviços</h2>
+    <ul class="ix9 ix9--mini" role="list">
+      {% for sl in sv.rel %}<li class="ix9__i"><a class="ix9__a" href="{{ sl }}.html"><span class="ix9__t"><strong>{{ SV[sl].menu }}</strong><span>{{ SV[sl].menu_desc }}</span></span><span class="ix9__go" aria-hidden="true">{{ m.icon('arrow') }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% import 'partials/pr.html' as pr with context %}
+{% block content %}
+{#- v9: o portfólio é um jogo de pranchas; cada projeto tem o seu carimbo. #}
+<section class="h9 h9--pf" aria-labelledby="pt-titulo">
+  <div class="w9">
+    {{ m.breadcrumb([('Portfólio', None)]) }}
+    <p class="h9__k"><span>Jogo de pranchas</span><span>{{ PROJETOS|length }} projetos</span></p>
+    <h1 id="pt-titulo">Portfólio</h1>
+    <p class="h9__lead">Casas, reformas, interiores e espaços comerciais em Santa Maria e região, desenvolvidos pela equipe da Base Jr e revisados por profissionais habilitados.</p>
+  </div>
+</section>
+
+<section class="sec9 sec9--flush" aria-labelledby="grid-titulo">
+  <div class="w9">
+    <h2 id="grid-titulo" class="sr-only">Pranchas de projetos</h2>
+    <div class="pf9__bar">
+      <div class="ch9" role="group" aria-label="Filtrar projetos por tipo" data-filters>
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="residencial" aria-pressed="false">Residencial</button>
+        <button type="button" data-filter="reforma" aria-pressed="false">Reforma e interiores</button>
+        <button type="button" data-filter="comercial" aria-pressed="false">Comercial</button>
+      </div>
+      <p class="pf9__count" aria-live="polite" data-filter-count>{{ PROJETOS|length }} projetos</p>
+    </div>
+    <ul class="pf9" role="list">
+      {% for p in PROJETOS %}
+      <li class="pf9__i{% if loop.index in [1, 7] %} pf9__i--w{% endif %}" data-cat="{{ p.cat }}">
+        <a class="pf9__a" href="projetos/{{ p.id }}.html">
+          <span class="pf9__media">{{ m.pic(p.imgs[0], p.alts[0], '(min-width: 960px) 640px, 100vw' if loop.index in [1, 7] else '(min-width: 960px) 420px, 100vw') }}</span>
+          <span class="pf9__cb">
+            <span class="pf9__f"><small>Folha</small>{{ '%02d' % loop.index }}</span>
+            <span class="pf9__t"><strong>{{ p.titulo }}</strong><small>{{ p.label if p.label not in ['Depois'] else 'Interiores' }}{% if p.id in CASOS_IDS %} · estudo de caso{% endif %}</small></span>
+            <span class="pf9__go" aria-hidden="true">{{ m.icon('arrow') }}</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="nt9__small">Imagens 3D dos projetos. Nas fotos “antes”, pessoas e placas de veículos foram desfocadas.</p>
+  </div>
+</section>
+
+<section class="sec9 sec9--grid" aria-labelledby="casos-titulo">
+  {% set c = CASOS[0] %}{% set p = P[c.projeto] %}
+  <div class="w9 cs9">
+    <div class="cs9__fig">{{ pr.cmp('sibrama-depois', 'sibrama-antes', p.alts[0], p.alts[1], 'Imagem 3D', 'Antes · foto', 'cmp-caso', pos=50, ar='4/3', foco_topo='35% 50%', foco_base='45% 50%', nota='Arraste para comparar. Na foto, pessoas e placas foram desfocadas.') }}</div>
+    <div class="cs9__text">
+      {{ pr.head('Estudo de caso', 'Memorial', c.titulo, 'casos-titulo') }}
+      {{ pr.carimbo([('Pedido', c.problema), ('Solução', c.solucao)], 'cb9--memo') }}
+      <a class="ln9" href="projetos/{{ p.id }}.html">Ver o estudo de caso completo {{ m.icon('arrow') }}</a>
+      <p class="cs9__more">Outros estudos de caso: {% for c2 in CASOS[1:] %}<a href="projetos/{{ c2.projeto }}.html">{{ P[c2.projeto].titulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="tr9" aria-label="Clientes da Base Jr"><div class="w9">{{ m.logos_marquee() }}</div></section>
+
+<section class="sec9 sec9--tight" aria-labelledby="pf-cta">
+  <div class="w9">
+    <div class="bd9">
+      <div><p class="bd9__k">Próxima prancha</p><h2 id="pf-cta">O próximo projeto do portfólio pode ser o seu</h2><p>Conte o que você precisa e receba uma proposta gratuita em até 24h úteis.</p></div>
+      {{ pr.acoes('index.html#orcamento', 'portfolio-final') }}
+    </div>
+  </div>
+</section>
+{% endblock %}

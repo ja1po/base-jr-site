@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% import 'partials/pr.html' as pr with context %}
+{% block preload %}<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG['casa-sandra-carlos-fachada'].widths %}assets/img/projetos/casa-sandra-carlos-fachada-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 56vw, 100vw">{% endblock %}
+{% block content %}
+{#- v9 "Caderno de projeto": a página inicial é a capa e o índice do caderno.
+    01 capa (croqui → imagem 3D) · 02 índice de serviços · 03 eixos do processo · 04 projetos
+    05 revisão (marcações) · 06 folha de pedido · dúvidas #}
+
+{# ---------- 01 · CAPA ---------- #}
+<section class="h9" aria-labelledby="h-titulo">
+  <div class="w9 h9__grid">
+    <div class="h9__title">
+      <p class="h9__k"><span>Prancha 01</span><span>Santa Maria – RS</span></p>
+      <h1 id="h-titulo"><span class="h9__l1">Arquitetura e engenharia</span> <span class="h9__l2">em Santa Maria</span></h1>
+    </div>
+    <div class="h9__text">
+      <p class="h9__lead">Projetos de casas, reformas e comércios com preço mais acessível. Somos a empresa júnior de Arquitetura e Engenharia Civil da UFSM.</p>
+      {{ pr.acoes('#orcamento', 'hero', segundo=('Ver projetos', '#projetos')) }}
+    </div>
+    <div class="h9__fig">
+      {{ pr.cota('Residência Sandra e Carlos', 'cota9--top') }}
+      {{ pr.cmp('casa-sandra-carlos-fachada', 'casa-sandra-carlos-fachada-traco',
+                'Imagem 3D da fachada de um sobrado com pedra, madeira e varanda, projeto da Base Jr',
+                'Traço da mesma fachada, em linhas de desenho',
+                'Imagem 3D', 'Traço', 'cmp-capa', eager=True, pos=46,
+                nota='Arraste para passar do traço à imagem 3D. O traço foi gerado a partir da imagem 3D do projeto.') }}
+    </div>
+    <div class="h9__stamp">{{ pr.fatos() }}</div>
+  </div>
+</section>
+
+<section class="tr9" aria-label="Clientes da Base Jr">
+  <div class="w9">{{ m.logos_marquee() }}</div>
+</section>
+
+{# ---------- 02 · ÍNDICE DE SERVIÇOS ---------- #}
+<section class="sec9" id="servicos" aria-labelledby="sv-titulo">
+  <div class="w9">
+    {{ pr.head('02', 'Índice de pranchas', 'O que a Base projeta', 'sv-titulo') }}
+    <ol class="ix9" role="list">
+      {% set thumbs = {'projeto-de-casa': 'amabile-area-gourmet', 'reforma-e-interiores': 'cozinha-reforma-depois-1', 'projeto-comercial': 'serve-bem-salao'} %}
+      {% for s in SERVICOS %}
+      <li class="ix9__i">
+        <a class="ix9__a" href="{{ s.slug }}.html" data-cta="servico-{{ s.slug }}">
+          <span class="ix9__n" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+          <span class="ix9__t"><strong>{{ s.menu }}</strong><span>{{ s.menu_desc }}</span></span>
+          <span class="ix9__media" aria-hidden="true">
+            {% if s.slug in thumbs %}{{ m.pic(thumbs[s.slug], '', '(min-width: 960px) 320px, 40vw') }}
+            {% elif s.slug == 'regularizacao-de-imovel' %}<svg viewBox="0 0 160 100"><path class="l1" d="M20 80V40l40-26 40 26v40z"/><path class="l2" d="M48 80V56h24v24M86 52h10v10H86z"/><path class="l3" d="M112 30l10 10 22-24"/></svg>
+            {% else %}<svg viewBox="0 0 160 100"><path class="l1" d="M14 86V14h132v72z"/><path class="l2" d="M14 50h60V14M74 86V64h72"/><path class="l3 l3--e" d="M30 30h26v34h30v12"/><path class="l3 l3--h" d="M124 26v30H96"/><circle class="l4" cx="30" cy="30" r="4"/><circle class="l4" cx="124" cy="26" r="4"/></svg>{% endif %}
+          </span>
+          <span class="ix9__go" aria-hidden="true">{{ m.icon('arrow') }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="ix9__more"><a class="ln9" href="calculadora-custo-de-obra.html">{{ m.icon('calc') }} Calcular o custo da obra pelo CUB-RS</a></p>
+  </div>
+</section>
+
+{# ---------- 03 · EIXOS DO PROCESSO ---------- #}
+<section class="sec9 sec9--grid" id="como-funciona" aria-labelledby="cf-titulo">
+  <div class="w9 pr9">
+    {{ pr.head('03', 'Eixos do processo', 'Como fazemos o seu projeto arquitetônico', 'cf-titulo', 'Três etapas, cada uma aprovada por você antes da próxima.') }}
+    <ol class="pr9__list" role="list">
+      {% for img, alt, tag, t, d in [
+        ('equipe-campus', 'Equipe da Base Jr reunida no campus da UFSM', 'Foto · equipe da Base Jr', 'Diagnóstico e proposta', 'Vamos até o local, entendemos o que você precisa e enviamos a proposta por escrito, com escopo, prazo e valor.'),
+        ('serve-bem-modelo', 'Modelo digital do salão da Lancheria Serve Bem, com mesas, painel ripado e letreiro', 'Modelagem · Lancheria Serve Bem', 'Levantamento e modelagem', 'Medimos o espaço e modelamos o que existe, para projetar em cima da realidade.'),
+        ('serve-bem-interior', 'Imagem 3D do salão da Lancheria Serve Bem, com cadeiras amarelas e letreiro em neon', 'Imagem 3D · Lancheria Serve Bem', 'Projeto e imagens 3D', 'Você vê o resultado em 3D e aprova cada ajuste antes de receber o projeto final.')] %}
+      <li class="pr9__i">
+        <span class="ex9__b" aria-hidden="true">{{ 'ABC'[loop.index0] }}</span>
+        <figure class="pr9__pic">{{ m.pic(img, alt, '(min-width: 960px) 380px, 100vw') }}<figcaption class="tag9">{{ tag }}</figcaption></figure>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ---------- 04 · PROJETOS ---------- #}
+<section class="sec9" id="projetos" aria-labelledby="pj-titulo">
+  <div class="w9">
+    <div class="ph9row">{{ pr.head('04', 'Projetos entregues', 'Do papel para a rua', 'pj-titulo') }}<a class="ln9" href="portfolio.html">Ver o portfólio completo {{ m.icon('arrow') }}</a></div>
+    <ul class="mo9" role="list">
+      {% for pid, img, cls in [('sibrama','sibrama-depois','mo9__i--a'), ('quarto','quarto-infantil-depois','mo9__i--b'), ('queijo-e-carne','queijo-e-carne-fachada','mo9__i--c'), ('interiores','interiores-sala-jantar','mo9__i--d')] %}
+      {% set p = P[pid] %}
+      <li class="mo9__i {{ cls }}"><a href="projetos/{{ pid }}.html">
+        <span class="mo9__media">{{ m.pic(img, IMG_ALT.get(img, p.titulo), '(min-width: 960px) 640px, 100vw') }}</span>
+        <span class="mo9__cb"><strong>{{ p.titulo }}</strong><span>{{ {'residencial':'Residencial','reforma':'Reforma e interiores','comercial':'Comercial'}[p.cat.split()[0]] }}{% if p.ano %} · {{ p.ano }}{% endif %}</span><em>Imagem 3D</em></span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---------- 05 · REVISÃO ---------- #}
+<section class="sec9 rv9" id="por-que" aria-labelledby="pq-titulo">
+  <div class="w9 rv9__grid">
+    <div class="rv9__text">
+      {{ pr.head('05', 'Notas de revisão', 'Assinatura profissional. Preço de empresa júnior.', 'pq-titulo') }}
+      <ol class="rv9__list" role="list">
+        {% for p in PILARES %}<li><span class="rv9__n" aria-hidden="true">{{ loop.index }}</span><div><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div></li>{% endfor %}
+      </ol>
+      <a class="ln9" href="sobre.html">Conhecer a Base Jr {{ m.icon('arrow') }}</a>
+    </div>
+    <figure class="rv9__pic">
+      {{ m.pic('equipe-escadaria', 'Equipe da Base Jr reunida em uma escadaria no campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 620px, 100vw') }}
+      <figcaption class="tag9">Foto · equipe da Base Jr no campus da UFSM</figcaption>
+    </figure>
+  </div>
+  <div class="w9">
+    <figure class="qt9">
+      <blockquote><p>{{ DEP['lidia'].texto }}</p></blockquote>
+      <figcaption><strong>{{ DEP['lidia'].nome }}</strong><span>cliente de projeto de interiores</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+{# ---------- 06 · FOLHA DE PEDIDO ---------- #}
+{{ pr.pedido('orcamento-home', '', 'Peça o orçamento do seu projeto', '06') }}
+
+<section class="sec9 faq9" id="duvidas" aria-labelledby="faq-titulo">
+  <div class="w9 faq9__grid">
+    {{ pr.head('07', 'Memorial', 'Dúvidas sobre o orçamento do projeto', 'faq-titulo') }}
+    {{ m.faq(FAQ_HOME_V4) }}
+  </div>
+</section>
+{% endblock %}

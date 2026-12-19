@@ -1,0 +1,196 @@
+{
+ "a": {
+  "form_index.html": {
+   "ok": true,
+   "variante_no_lead": "a",
+   "erros_js": []
+  },
+  "form_projeto-de-casa.html": {
+   "ok": true,
+   "variante_no_lead": "a",
+   "erros_js": []
+  },
+  "m_index.html": {
+   "telas": 8.7,
+   "palavras": 506,
+   "secoes": 7,
+   "y_cta_principal": 316,
+   "y_primeira_opcao_form": 5245,
+   "y_prova": 552,
+   "y_whatsapp": 5686,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 127,
+   "pedidos": 32
+  },
+  "m_projeto-de-casa.html": {
+   "telas": 7.2,
+   "palavras": 535,
+   "secoes": 7,
+   "y_cta_principal": 710,
+   "y_primeira_opcao_form": 524,
+   "y_prova": 1195,
+   "y_whatsapp": 808,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 217,
+   "pedidos": 23
+  }
+ },
+ "b": {
+  "form_index.html": {
+   "ok": true,
+   "variante_no_lead": "b",
+   "erros_js": []
+  },
+  "form_projeto-de-casa.html": {
+   "ok": true,
+   "variante_no_lead": "b",
+   "erros_js": []
+  },
+  "m_index.html": {
+   "telas": 8.8,
+   "palavras": 527,
+   "secoes": 7,
+   "y_cta_principal": 338,
+   "y_primeira_opcao_form": 5345,
+   "y_prova": 460,
+   "y_whatsapp": 5785,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 224,
+   "pedidos": 31
+  },
+  "m_projeto-de-casa.html": {
+   "telas": 7.4,
+   "palavras": 556,
+   "secoes": 7,
+   "y_cta_principal": 870,
+   "y_primeira_opcao_form": 684,
+   "y_prova": 293,
+   "y_whatsapp": 968,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 116,
+   "pedidos": 21
+  }
+ },
+ "c": {
+  "form_index.html": {
+   "ok": true,
+   "variante_no_lead": "c",
+   "erros_js": []
+  },
+  "form_projeto-de-casa.html": {
+   "ok": true,
+   "variante_no_lead": "c",
+   "erros_js": []
+  },
+  "m_index.html": {
+   "telas": 6.2,
+   "palavras": 332,
+   "secoes": 4,
+   "y_cta_principal": 837,
+   "y_primeira_opcao_form": 494,
+   "y_prova": 1218,
+   "y_whatsapp": 935,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 78,
+   "pedidos": 27
+  },
+  "m_projeto-de-casa.html": {
+   "telas": 5.5,
+   "palavras": 333,
+   "secoes": 5,
+   "y_cta_principal": 710,
+   "y_primeira_opcao_form": 524,
+   "y_prova": 1195,
+   "y_whatsapp": 808,
+   "rotulos_cta": [
+    "Pedir orçamento gratuito",
+    "Orçamento grátis",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 93,
+   "pedidos": 26
+  }
+ },
+ "d": {
+  "form_index.html": {
+   "ok": true,
+   "variante_no_lead": "d",
+   "erros_js": []
+  },
+  "form_projeto-de-casa.html": {
+   "ok": true,
+   "variante_no_lead": "d",
+   "erros_js": []
+  },
+  "m_index.html": {
+   "telas": 8.7,
+   "palavras": 511,
+   "secoes": 7,
+   "y_cta_principal": 316,
+   "y_primeira_opcao_form": 5274,
+   "y_prova": 608,
+   "y_whatsapp": 316,
+   "rotulos_cta": [
+    "Chamar no WhatsApp",
+    "WhatsApp",
+    "Pedir orçamento gratuito",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 235,
+   "pedidos": 32
+  },
+  "m_projeto-de-casa.html": {
+   "telas": 7.4,
+   "palavras": 548,
+   "secoes": 7,
+   "y_cta_principal": 357,
+   "y_primeira_opcao_form": 723,
+   "y_prova": 1304,
+   "y_whatsapp": 357,
+   "rotulos_cta": [
+    "Chamar no WhatsApp",
+    "WhatsApp",
+    "Pedir orçamento gratuito",
+    "Continuar",
+    "Receber meu orçamento"
+   ],
+   "largura_320": 320,
+   "kb_iniciais": 100,
+   "pedidos": 23
+  }
+ }
+}

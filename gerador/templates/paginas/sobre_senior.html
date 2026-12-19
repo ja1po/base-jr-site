@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+{#- v8: aba "Sobre nós" (como no site atual da Base), com fotos, números, qualidade, história e o Movimento Empresa Júnior.
+    Ser empresa júnior aparece como vantagem: preço acessível, conhecimento da UFSM, parte de um movimento nacional.
+    Fotos da equipe: os espaços ficam marcados até a Base enviar as fotos (nada inventado). #}
+
+{# 1. ABERTURA #}
+<section class="ab8" aria-labelledby="sb-titulo">
+  <div class="container wrap ab8__grid">
+    <div class="ab8__text">
+      {{ m.breadcrumb([('Sobre nós', None)]) }}
+      <h1 id="sb-titulo">Contratar a Base&nbsp;Jr é mais do que contratar um projeto</h1>
+      <p class="ab8__lead">Há {{ S.stats.anos }}, a empresa júnior de Arquitetura e Engenharia Civil da UFSM projeta casas, reformas e negócios em Santa Maria. Com assinatura profissional e preço acessível.</p>
+      <div class="hero7__cta">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', 'sobre-hero') }}<a class="link-arrow" href="portfolio.html">Ver projetos {{ m.icon('arrow') }}</a></div>
+    </div>
+    <figure class="ab8__pic">{{ m.pic('equipe-campus', 'Equipe da Base Jr reunida entre os pinheiros do campus da UFSM, com a bandeira da empresa', '(min-width: 960px) 700px, 100vw', eager=True) }}<span class="tag3d">Equipe da Base Jr no campus da UFSM</span></figure>
+  </div>
+</section>
+
+{# 2. NÚMEROS #}
+<section class="nb8" aria-label="A Base Jr em números">
+  <div class="container wrap">
+    <ul class="nb8__list" role="list">
+      <li><strong>{{ S.stats.anos }}</strong><span>de experiência em projetos</span></li>
+      <li><strong>{{ S.stats.projetos }}</strong><span>projetos entregues</span></li>
+      <li><strong>{{ S.stats.estudantes_ano }}</strong><span>estudantes em formação por ano</span></li>
+      <li><strong>100%</strong><span>do resultado reinvestido na formação</span></li>
+    </ul>
+  </div>
+</section>
+
+{# 3. DIFERENCIAIS — ser empresa júnior como vantagem #}
+<section class="section" aria-labelledby="df-titulo">
+  <div class="container wrap">
+    <h2 id="df-titulo" class="ab8__h2">Por que contratar a Base Jr</h2>
+    <ul class="df8" role="list">
+      <li>{{ m.icon('coin') }}<h3>Preço acessível</h3><p>Somos uma associação sem fins lucrativos. Você paga o projeto, não a margem de lucro.</p></li>
+      <li>{{ m.icon('shield') }}<h3>Revisão profissional</h3><p>Arquiteto (CAU) e engenheiro (CREA) parceiros revisam nossos projetos e assinam o RRT ou a ART quando exigido.</p></li>
+      <li>{{ m.icon('clock') }}<h3>{{ S.stats.anos }} de experiência</h3><p>Mais de 150 projetos em Santa Maria, com um processo testado e documentado.</p></li>
+      <li>{{ m.icon('cap') }}<h3>Conhecimento da UFSM</h3><p>Equipe dos cursos de Arquitetura e Urbanismo e de Engenharia Civil, com apoio de professores.</p></li>
+    </ul>
+  </div>
+</section>
+
+{# 4. QUALIDADE #}
+<section class="section section--tint" aria-labelledby="q-titulo">
+  <div class="container wrap q8">
+    <div class="q8__head">
+      <h2 id="q-titulo" class="ab8__h2">Como garantimos a qualidade</h2>
+      <p>Cada projeto passa por três camadas antes de chegar a você.</p>
+    </div>
+    <ol class="q8__list" role="list">
+      <li><span aria-hidden="true">01</span><h3>Quem sabe mais ensina quem chega</h3><p>Membros experientes capacitam e acompanham os novos em cada projeto.</p></li>
+      <li><span aria-hidden="true">02</span><h3>Processo documentado</h3><p>Cada etapa segue um padrão escrito, refinado ao longo de {{ S.stats.anos }}.</p></li>
+      <li><span aria-hidden="true">03</span><h3>Revisão profissional</h3><p>Profissionais habilitados revisam o projeto final e assinam a responsabilidade técnica quando ela é exigida.</p></li>
+    </ol>
+    <div class="who4 who4--plain q8__who">
+      <div class="who4__head"><h3>Profissionais parceiros</h3></div>
+      {{ m.signers(['gabriel', 'resoluto']) }}
+    </div>
+  </div>
+</section>
+
+{# 5. POR DENTRO DA BASE — fotos reais da equipe (espaços marcados até a Base enviar) #}
+<section class="section" aria-labelledby="ft-titulo">
+  <div class="container wrap">
+    <div class="head7"><h2 id="ft-titulo" class="ab8__h2">Por dentro da Base</h2><a class="link-arrow" href="{{ S.instagram }}" target="_blank" rel="noopener">Ver no Instagram {{ m.icon('arrow') }}</a></div>
+    <ul class="gal8 gal8--2" role="list">
+      {% for img, alt, leg in [('equipe-escadaria', 'Equipe da Base Jr de braços cruzados em uma escadaria do campus da UFSM, com a bandeira da empresa', 'A equipe no campus da UFSM'), ('equipe-evento', 'Membros da Base Jr em um palco, com a bandeira da empresa e um troféu', 'Equipe em evento')] %}
+      <li class="gal8__item"><figure>{{ m.pic(img, alt, '(min-width: 760px) 50vw, 100vw') }}<figcaption>{{ leg }}</figcaption></figure></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# 6. HISTÓRIA #}
+<section class="section section--tint" aria-labelledby="hist-titulo">
+  <div class="container wrap">
+    <h2 id="hist-titulo" class="ab8__h2">{{ S.stats.anos }} de história</h2>
+    <ol class="tl8" role="list">
+      <li><strong>2012</strong><p>Estudantes de Engenharia Civil da UFSM fundam a Base Jr. Os primeiros projetos são regularizações de imóveis em Santa Maria.</p></li>
+      <li><strong>2016</strong><p>Estudantes de Arquitetura e Urbanismo entram no time, e a Base passa a unir as duas áreas.</p></li>
+      <li><strong>2023</strong><p>A UFSM aprova o plano acadêmico da Base Jr, vinculada aos cursos de Engenharia Civil e de Arquitetura e Urbanismo (Resolução nº 130/2023).</p></li>
+      <li><strong>Hoje</strong><p>Mais de {{ S.stats.projetos | replace('+','') }} projetos entregues para famílias e negócios de Santa Maria e região.</p></li>
+    </ol>
+  </div>
+</section>
+
+{# 7. MOVIMENTO EMPRESA JÚNIOR #}
+<section class="mej8" aria-labelledby="mej-titulo">
+  <div class="container wrap mej8__grid">
+    <div>
+      <h2 id="mej-titulo">Parte do maior movimento de empresas juniores do mundo</h2>
+      <p>O Movimento Empresa Júnior nasceu na França, em 1967, e chegou ao Brasil em 1988. Hoje o país tem o maior movimento do mundo. Em todas as empresas juniores, a regra é a mesma: aprender fazendo projetos reais, sem fins lucrativos (Lei 13.267/2016).</p>
+    </div>
+    <ul class="mej8__nums" role="list">
+      <li><strong>1967</strong><span>início do movimento, na França</span></li>
+      <li><strong>1.600+</strong><span>empresas juniores no Brasil</span></li>
+      <li><strong>28 mil</strong><span>universitários no movimento</span></li>
+    </ul>
+    <p class="mej8__src">Números da Brasil Júnior, confederação nacional das empresas juniores (Rádio Senado, dezembro de 2025).</p>
+  </div>
+</section>
+
+
+
+{# 10. DEPOIMENTOS #}
+<section class="section section--tint" aria-labelledby="dep-titulo">
+  <div class="container wrap">
+    <div class="dep8__logos">{{ m.logos_marquee('Clientes da Base Jr') }}</div>
+    <h2 id="dep-titulo" class="ab8__h2">O que dizem os clientes</h2>
+    {{ m.google_badge() }}
+    <div class="quotes4">{% for k in ['lidia','pedro','eloes'] %}{{ m.quote_big(DEP[k]) }}{% endfor %}</div>
+  </div>
+</section>
+
+
+<section class="section section--tight" aria-labelledby="sb-cta">
+  <div class="container wrap">
+    <div class="band4">
+      <div class="band4__text"><h2 id="sb-cta">Tem um projeto em mente?</h2><p>Orçamento gratuito, com resposta em até 24h úteis.</p></div>
+      <div class="band4__act">{{ m.cta('Pedir orçamento gratuito', 'index.html#orcamento', 'sobre-final') }}<a class="band4__wa" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="sobre-final">{{ m.icon('wa') }} ou chame no WhatsApp</a></div>
+    </div>
+    <p class="fp8" id="faca-parte">Estudante de Engenharia Civil ou de Arquitetura e Urbanismo da UFSM? <a href="{{ S.instagram }}" target="_blank" rel="noopener">Acompanhe o processo seletivo no Instagram</a>.</p>
+  </div>
+</section>
+{% endblock %}

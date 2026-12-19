@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lp-hero">
+  <div class="container">
+    <p class="eyebrow">Uso interno · não indexado</p>
+    <h1>Mini design system — site Base Jr</h1>
+    <p class="hero__sub">Referência para os membros que vão manter o site. Tudo aqui é CSS real de <code>assets/css/site.css</code>. Itens marcados “derivado” são evoluções opcionais da paleta, criadas só para atingir contraste WCAG AA.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <h2>1. Cores</h2>
+    <h3>Paleta oficial (Manual da Marca 2022)</h3>
+    <div class="swatches">
+      {% for c in DS_CORES if not c.derivado %}<div class="swatch"><div class="swatch__c" style="background:{{ c.hex }}"></div><div class="swatch__b"><strong>{{ c.nome }} · {{ c.hex }}</strong>{{ c.uso }}<br><span class="muted">{{ c.contraste }}</span></div></div>{% endfor %}
+    </div>
+    <h3 style="margin-top:32px">Derivados (opcionais)</h3>
+    <div class="swatches">
+      {% for c in DS_CORES if c.derivado %}<div class="swatch"><div class="swatch__c" style="background:{{ c.hex }}"></div><div class="swatch__b"><strong>{{ c.nome }} · {{ c.hex }}</strong>{{ c.uso }}<br><span class="muted">{{ c.contraste }}</span></div></div>{% endfor %}
+    </div>
+    <div class="infobox" style="margin-top:24px">
+      <div class="infobox__row">{{ m.icon('shield') }}<div><strong>Regra de ouro (Von Restorff)</strong><p>O amarelo #FDBA12 aparece <strong>somente</strong> no botão de ação principal. Nenhum título, ícone, fundo ou destaque usa amarelo. A única exceção de cor é o verde do WhatsApp (#01AA74, da própria paleta), mantido por reconhecimento.</p></div></div>
+    </div>
+
+    <h2 style="margin-top:64px">2. Tipografia — Montserrat</h2>
+    <p>Montserrat Bold para títulos e destaques; Regular para texto (manual de marca). SemiBold apenas em rótulos de interface. Arquivos WOFF2 com subconjunto latino (~18 KB cada), hospedados no próprio site.</p>
+    <div class="type-sample"><span>H1 · Bold · clamp(32px → 56px) · altura 1.08</span><p style="font-size:var(--fs-h1);font-weight:700;color:var(--grafite-900);line-height:1.08;margin:0">Projeto de casa em Santa Maria</p></div>
+    <div class="type-sample"><span>H2 · Bold · clamp(26px → 40px)</span><p style="font-size:var(--fs-h2);font-weight:700;color:var(--grafite-900);margin:0">Tudo o que você recebe</p></div>
+    <div class="type-sample"><span>H3 · Bold · 18–22px</span><p style="font-size:var(--fs-h3);font-weight:700;color:var(--grafite-900);margin:0">Vai construir a primeira casa</p></div>
+    <div class="type-sample"><span>Corpo · Regular · 17px · altura 1.65 · cor #374248</span><p style="margin:0">Planejamos sua casa do jeito que sua família vive — com conforto e um orçamento realista.</p></div>
+    <div class="type-sample"><span>Eyebrow · Bold · 13px · caixa alta · azul derivado</span><p class="eyebrow" style="margin:0">Arquitetura residencial</p></div>
+
+    <h2 style="margin-top:64px">3. Botões</h2>
+    <div class="ds-row">{{ m.cta('Pedir orçamento gratuito', '#', 'ds') }} <a class="btn btn--cta" href="#">CTA padrão</a> <button class="btn btn--cta" disabled>Desabilitado</button></div>
+    <div class="ds-row"><a class="btn btn--secondary" href="#">Secundário</a> {{ m.wa_btn('teste', 'Conversar no WhatsApp', 'ds') }} <a class="link-arrow" href="#">Link com seta {{ m.icon('arrow') }}</a></div>
+    <div class="ds-row" style="background:var(--grafite-900);padding:20px;border-radius:12px"><a class="btn btn--cta" href="#">CTA no escuro</a> <a class="btn btn--light" href="#">Secundário claro</a></div>
+    <p class="muted">Altura mínima 48px (alvo de toque), raio 8px, texto Bold 16–17px. Foco: contorno azul de 3px. Um CTA principal por seção (Lei de Hick), sempre com prova social logo abaixo.</p>
+
+    <h2 style="margin-top:64px">4. Cards</h2>
+    <div class="grid grid--3">
+      <a class="card service-card" href="#"><span class="icon-badge">{{ m.icon('house') }}</span><h3>Card de serviço</h3><p>Ícone, título, uma frase de benefício e link.</p><span class="link-arrow">Ver detalhes {{ m.icon('arrow') }}</span></a>
+      {{ m.project_card(P['serve-bem']) }}
+      {{ m.testimonial(DEP['gabriel']) }}
+    </div>
+    <p class="muted" style="margin-top:12px">Motivos da marca: <strong>rótulo vertical</strong> (vem do portfólio 2026: azul = categoria, laranja = “antes”, grafite = “depois”), <strong>chanfro</strong> nos cantos de imagens (ecoa o símbolo) e <strong>padrão de linhas</strong> do símbolo em fundos.</p>
+
+    <h2 style="margin-top:64px">5. Formulário</h2>
+    <div class="grid grid--2">
+      <div class="ds-box">
+        <div class="field"><label for="ds1">Campo normal</label><input id="ds1" placeholder="(55) 9 0000-0000"></div>
+        <div class="field"><label for="ds2">Campo com erro</label><input id="ds2" aria-invalid="true" value="123"><span class="field__err is-visible">Informe um número com DDD.</span></div>
+        <div class="chips"><div class="chip"><input type="radio" name="dsc" id="dsc1" checked><label for="dsc1">Selecionado</label></div><div class="chip"><input type="radio" name="dsc" id="dsc2"><label for="dsc2">Opção</label></div></div>
+        <div class="choice-grid"><div class="choice"><input type="radio" name="dsx" id="dsx1" checked><label for="dsx1">{{ m.icon('house') }}Opção escolhida</label></div><div class="choice"><input type="radio" name="dsx" id="dsx2"><label for="dsx2">{{ m.icon('doc') }}Opção</label></div></div>
+      </div>
+      <div>
+        <h3>Regras do formulário</h3>
+        <ul class="checklist">
+          <li>{{ m.icon('check') }}<span>3 etapas: serviço (só cliques) → detalhes (cliques) → contato. Compromisso progressivo.</span></li>
+          <li>{{ m.icon('check') }}<span>Nas landing pages o serviço já vem marcado e o formulário abre na etapa 2 (“progresso já iniciado”).</span></li>
+          <li>{{ m.icon('check') }}<span>Só 2 campos obrigatórios de texto: nome e WhatsApp. E-mail opcional.</span></li>
+          <li>{{ m.icon('check') }}<span>Consentimento LGPD sem caixa pré-marcada.</span></li>
+          <li>{{ m.icon('check') }}<span>Rótulo sempre visível (nada de placeholder como rótulo); erro em texto, não só em cor.</span></li>
+          <li>{{ m.icon('check') }}<span>Sucesso sempre redireciona para <code>obrigado.html</code> (conversão).</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px">6. Logo</h2>
+    <div class="ds-row"><div class="ds-box"><img src="assets/img/logo-base-jr.svg" alt="Logo Base Jr escura" width="214" height="72"></div><div class="ds-box" style="background:var(--grafite-900)"><img src="assets/img/logo-base-jr-claro.svg" alt="Logo Base Jr clara" width="214" height="72"></div></div>
+    <p class="muted">SVG vetorizado a partir do arquivo oficial (7 KB). Cores das logos: #1F2B31 e #EAE7E5. Respeitar a área de proteção do manual (2 módulos ao redor). Altura mínima no site: 42px.</p>
+  </div>
+</section>
+{% endblock %}

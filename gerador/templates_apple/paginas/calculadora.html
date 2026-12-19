@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% import 'partials/v11.html' as v with context %}
+{% import 'partials/calc27.html' as cc with context %}
+{% block content %}
+{% set c = S.cub %}
+<section class="s11 cp27" aria-labelledby="calc-titulo">
+  <div class="w11 cs27__grid">
+    <div class="cs27__t">
+      {{ m.breadcrumb([('Quanto custa construir', None)]) }}
+      <h1 id="calc-titulo">Quanto custa construir em Santa&nbsp;Maria?</h1>
+      <p>Simule em quatro passos o custo de uma casa, sobrado, prédio, sala comercial ou galpão. A conta usa o CUB-RS, publicado todo mês pelo Sinduscon-RS, e mostra a faixa de valores, as premissas e as fontes.</p>
+      <p class="cs27__fonte">CUB-RS de {{ c.mes }}, divulgado em {{ c.publicado }}.</p>
+    </div>
+    {{ cc.calc('c27-pagina', '#orcamento') }}
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-labelledby="como-titulo">
+  <div class="w11 cm27">
+    <div>
+      <h2 id="como-titulo">Como a conta é feita</h2>
+      <p>Área informada × CUB-RS do tipo de obra e do padrão escolhidos. O CUB é o custo de referência de projetos-padrão da norma ABNT NBR 12.721: serve para planejar, não é o preço final de uma obra.</p>
+      <p>A faixa vai do valor com os preços de hoje até o mesmo valor com a alta dos últimos 12 meses, porque uma obra leva meses e os preços mudam no caminho.</p>
+      <h3>O CUB não inclui</h3>
+      <p>Fundações e contenções, projetos, taxas e aprovação, terreno, elevadores, equipamentos (ar-condicionado, aquecedor, bombas), áreas externas, lazer e paisagismo, nem a remuneração e os impostos da construtora.</p>
+    </div>
+    <div>
+      <h3>Valores desta versão</h3>
+      <table class="cm27__tab">
+        <caption>CUB-RS de {{ c.mes }}, em R$ por m² (sem desoneração)</caption>
+        <thead><tr><th scope="col">Tipo de obra</th><th scope="col">Código</th><th scope="col">R$/m²</th></tr></thead>
+        <tbody>
+          {% for cod, nome in [('R1-B','Casa, padrão baixo'),('R1-N','Casa, padrão normal'),('R1-A','Casa, padrão alto'),('R8-B','Prédio até 8 pav., baixo'),('R8-N','Prédio até 8 pav., normal'),('R8-A','Prédio até 8 pav., alto'),('R16-N','Prédio 9+ pav., normal'),('R16-A','Prédio 9+ pav., alto'),('CSL8-N','Salas e lojas até 8 pav.'),('CSL16-N','Salas e lojas 9+ pav.'),('GI','Galpão industrial')] %}
+          <tr><td>{{ nome }}</td><td>{{ cod }}</td><td class="num">{{ brl(c.tab[cod]) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="cm27__nota">Fonte: <a href="{{ c.url }}" target="_blank" rel="noopener">Sinduscon-RS</a>. Variação em 12 meses usada no máximo: R1-B {{ c.var12['R1-B'] }}%, R1-N {{ c.var12['R1-N'] }}%, R1-A {{ c.var12['R1-A'] }}%, R8-N {{ c.var12['R8-N'] }}%, R8-A {{ c.var12['R8-A'] }}%; os demais usam a do R8-N.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s11 or11 or23 or27" id="orcamento" aria-labelledby="orc-titulo">
+  <div class="w11 or11__grid">
+    <div class="or11__t">
+      <h2 id="orc-titulo">Quer tirar seu projeto do papel?</h2>
+      <p>Conte o que você vai construir. A equipe responde em até 24h úteis com escopo, prazo e valor do projeto por escrito.</p>
+    </div>
+    <div class="or11__form">{{ m.lead_form('calculadora-contato', '', 'Fale com a equipe', 'Leva menos de 1 minuto', 'h3') }}</div>
+  </div>
+</section>
+{% endblock %}

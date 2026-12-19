@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lp-hero" aria-labelledby="ck-titulo">
+  <div class="container lp-hero__grid">
+    <div>
+      {{ m.breadcrumb([('Checklist antes de construir', None)]) }}
+      <h1 id="ck-titulo">Checklist: antes de construir sua casa em Santa Maria</h1>
+      <p class="hero__sub">Os 10 passos que evitam os erros mais caros de quem constrói pela primeira vez — do terreno ao habite-se. Preparado pela equipe da Base Jr.</p>
+      <div class="ck-preview">
+        <p class="ck-preview__tag">Prévia — os 2 primeiros passos completos</p>
+        <ol class="ck-list">
+          {% for t in CHECKLIST %}<li class="{{ 'is-open' if loop.index <= 2 else 'is-locked' }}"><span class="ck-n">{{ '%02d' % loop.index }}</span><div><strong>{{ t.t }}</strong>{% if loop.index <= 2 %}<p>{{ t.d }}</p>{% endif %}</div></li>{% endfor %}
+          <li class="ck-more"><span class="ck-n">+8</span><div><strong>passos completos no PDF</strong></div></li>
+        </ol>
+        <p class="ck-preview__foot">{{ m.icon('download') }} PDF de 2 páginas, para imprimir e marcar cada item. Download liberado na hora.</p>
+      </div>
+    </div>
+    <div class="lp-hero__form">{{ m.short_form('checklist-lead', 'checklist', 'Baixe o checklist grátis', 'Informe seu contato e o download é liberado na hora.', 'Baixar o checklist', {'pergunta':'Em que fase você está?','opcoes':['Ainda sem terreno','Já tenho terreno','Já tenho projeto']}) }}</div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">{{ m.mission_block(True) }}</div>
+</section>
+{% endblock %}

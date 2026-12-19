@@ -1,0 +1,503 @@
+{# ===== Componentes reutilizáveis (Jinja2) ===== #}
+
+{% macro icon(name, cls='') -%}
+<svg class="i {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro ph(texto) -%}<span class="ph">[PLACEHOLDER: {{ texto }}]</span>{%- endmacro %}
+
+{# Imagem responsiva AVIF/WebP. sizes ex.: "(min-width: 960px) 50vw, 100vw" #}
+{% macro pic(name, alt, sizes='100vw', eager=False, cls='', bare=False) -%}
+{%- set m = IMG[name] -%}
+{%- set img -%}<img src="{{ B }}assets/img/projetos/{{ name }}-{{ m.widths[1] if m.widths|length > 1 else m.widths[0] }}.webp" srcset="{% for w in m.widths %}{{ B }}assets/img/projetos/{{ name }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ m.w }}" height="{{ m.h }}" alt="{{ alt }}"{% if eager %} fetchpriority="high" loading="eager"{% else %} loading="lazy" decoding="async"{% endif %}>{%- endset -%}
+{%- if bare %}{{ img }}{# v7: <img> direto, para os momentos (o CSS deles espera a imagem como filha do quadro) #}
+{%- else %}<picture{% if cls %} class="{{ cls }}"{% endif %}>
+  {% if AVIF %}<source type="image/avif" srcset="{% for w in m.widths %}{{ B }}assets/img/projetos/{{ name }}-{{ w }}.avif {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}">{% endif %}
+  {{ img }}
+</picture>{% endif %}
+{%- endmacro %}
+
+{% macro cta(texto='Pedir orçamento gratuito', href='#orcamento', loc='conteudo', cls='btn--lg') -%}
+{% if APPLE and 'orcamento' in href %}<a class="btn btn--cta btn--wa8 {{ cls }}" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ icon('wa') }} Pedir orçamento</a>{% else %}<a class="btn btn--cta {{ cls }}" href="{{ href }}" data-cta="{{ loc }}">{{ texto }} {{ icon('arrow') }}</a>{% endif %}
+{%- endmacro %}
+
+{% macro proof(texto=None) -%}
+<p class="cta-proof">{{ icon('check') }} <span>{{ texto or (S.stats.projetos ~ ' projetos entregues em Santa Maria e região, desde 2012') }}</span></p>
+{%- endmacro %}
+
+{% macro wa_btn(msg, texto='Conversar no WhatsApp', loc='conteudo', cls='btn--secondary') -%}
+<a class="btn {{ cls }} btn--wa" href="{{ wa(msg) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ icon('wa') }} {{ texto }}</a>
+{%- endmacro %}
+
+{% macro project_card(p, sizes='(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw') -%}
+<article class="project" data-cat="{{ p.cat }}">
+  <div class="project__media">
+    <span class="vlabel {{ p.vclass }}" aria-hidden="true">{{ p.label }}</span>
+    {{ pic(p.imgs[0], p.alts[0], sizes) }}
+  </div>
+  <div class="project__body">
+    <h3>{{ p.titulo }}</h3>
+    <p>{{ p.resumo }}</p>
+    <ul class="tags" aria-label="Categorias">{% for t in p.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+    <a class="link-arrow project__more" href="{{ B }}projetos/{{ p.id }}.html">Ver o projeto {{ icon('arrow') }}</a>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro testimonial(t) -%}
+<figure class="card quote">
+  <blockquote><p class="mb-0">{{ t.texto }}</p></blockquote>
+  <figcaption><span class="avatar" aria-hidden="true">{{ t.iniciais }}</span><span><cite>{{ t.nome }}</cite><span>{{ t.servico }}</span></span></figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro faq(itens) -%}
+{#- v7: respostas sempre abertas (taste-skill: sem sanfona; nada anima altura) #}
+{% if SENIOR %}{# v8: abre ao clicar, como antes (pedido da Base) #}
+<div class="faq faq--fold">
+{% for q in itens %}
+  <details><summary>{{ q.p }}</summary><div class="faq__a">{{ q.r | safe }}</div></details>
+{% endfor %}
+</div>
+{% else %}
+<dl class="faq faq--open">
+{% for q in itens %}
+  <div class="faq__item"><dt class="faq__q">{{ q.p }}</dt><dd class="faq__a">{{ q.r | safe }}</dd></div>
+{% endfor %}
+</dl>
+{% endif %}
+{%- endmacro %}
+
+{# Formulário de orçamento: uma pergunta por etapa (serviço → tipo de imóvel* → área → prazo → contato).
+   * tipo de imóvel é pulado quando o serviço já diz isso (data-imovel). Opções avançam sozinhas ao tocar. #}
+{% macro chips_step(form_id, n, nome, legenda, opcoes, prefixo, visivel=False, pular=False, marcado='') -%}
+  <fieldset class="fstep" data-step="{{ n }}" data-name="{{ nome }}" data-auto{% if pular %} data-skip="true"{% endif %}{% if not visivel %} hidden{% endif %}>
+    <legend>{{ legenda }}</legend>
+    <div class="chips chips--step">
+      {% for v in opcoes %}<div class="chip"><input type="radio" name="{{ nome }}" id="{{ form_id }}-{{ prefixo }}{{ loop.index }}" value="{{ v }}" data-label="{{ v }}"{% if v == marcado %} checked{% endif %}><label for="{{ form_id }}-{{ prefixo }}{{ loop.index }}">{{ v }}</label></div>{% endfor %}
+    </div>
+    <div class="form-nav"><button type="button" class="btn btn--secondary btn--back" data-prev aria-label="Voltar para a pergunta anterior">{{ icon('arrow-left') }}</button><button type="button" class="btn btn--cta" data-next>Continuar {{ icon('arrow') }}</button></div>
+  </fieldset>
+{%- endmacro %}
+
+{% macro wa_card(titulo='Peça seu orçamento', sub='Resposta em até 24h úteis, sem compromisso.', heading='h2', loc='orcamento') -%}
+<div class="wa28">
+  <{{ heading }} class="wa28__t">{{ titulo }}</{{ heading }}>
+  <p class="wa28__s">{{ sub }}</p>
+  <ul class="wa28__l" role="list"><li>{{ icon('check') }} O que você precisa</li><li>{{ icon('check') }} Onde fica o imóvel</li><li>{{ icon('check') }} Quando quer começar</li></ul>
+  <a class="btn btn--cta btn--lg btn--block btn--wa8" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ icon('wa') }} Pedir pelo WhatsApp</a>
+  <p class="wa28__n">O orçamento é feito só pelo WhatsApp: <span style="white-space:nowrap">{{ S.whatsapp_fmt }}</span></p>
+</div>
+{%- endmacro %}
+
+{% macro lead_form(form_id, preselect='', titulo='Peça seu orçamento gratuito', sub='Leva menos de 1 minuto. Resposta em até 24h úteis.', heading='h2', wa_alt=True) -%}
+{% if APPLE %}{{ wa_card(titulo, 'Resposta em até 24h úteis, sem compromisso.', heading, form_id) }}{% else %}
+<form class="lead-form" id="{{ form_id }}" data-lead-form data-form-id="{{ form_id }}" data-origem="orcamento"{% if preselect %} data-preselect="{{ preselect }}"{% endif %} novalidate action="{{ B }}obrigado.html" method="post">
+  <{{ heading }} class="lead-form__title">{{ titulo }}</{{ heading }}>
+  <p class="lead-form__sub">{{ sub }}</p>
+  {#- v6: o estado inicial vem pronto do servidor (antes o JS trocava a pergunta depois de carregar e a página pulava) #}
+  {%- set pre = namespace(s=None) %}{% for s in SERVICOS_FORM %}{% if preselect and s.valor == preselect %}{% set pre.s = s %}{% endif %}{% endfor %}
+  {%- set pim = pre.s.imovel if pre.s and pre.s.imovel else '' %}{% set total = 4 if pim else 5 %}
+  <div class="progress" aria-hidden="true"><span data-progress-label>Etapa {{ 2 if pre.s else 1 }} de {{ total }}</span><div class="progress__bar"><span style="width:{{ ((2 if pre.s else 1) / total * 100)|round(2) }}%"></span></div></div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+  <div class="selected-service" data-selected-box{% if not pre.s %} hidden{% endif %}><span>Serviço: <strong data-service-label>{{ pre.s.label if pre.s else '—' }}</strong></span><button type="button" data-goto="1">Alterar</button></div>
+
+  <fieldset class="fstep" data-step="1" data-name="servico" data-auto{% if pre.s %} hidden{% endif %}>
+    <legend>Do que você precisa?</legend>
+    <div class="choice-grid">
+      {% for s in SERVICOS_FORM if not s.oculto or s.valor == preselect %}
+      <div class="choice"><input type="radio" name="servico" id="{{ form_id }}-s{{ loop.index }}" value="{{ s.valor }}" data-label="{{ s.label }}"{% if pre.s and s.valor == pre.s.valor %} checked{% endif %}{% if s.imovel %} data-imovel="{{ s.imovel }}"{% endif %}><label for="{{ form_id }}-s{{ loop.index }}">{{ icon(s.icone) }}{{ s.titulo }}</label></div>
+      {% endfor %}
+    </div>
+    <div class="form-nav"><button type="button" class="btn btn--cta" data-next>Continuar {{ icon('arrow') }}</button></div>
+  </fieldset>
+  {{ chips_step(form_id, 2, 'imovel', 'Qual é o tipo de imóvel?', ['Casa','Apartamento','Comercial','Terreno'], 'im', visivel=(pre.s and not pim), pular=pim, marcado=pim) }}
+  {{ chips_step(form_id, 3, 'area', 'Qual é a área aproximada?', ['Até 70 m²','70 a 150 m²','150 a 300 m²','Mais de 300 m²','Não sei'], 'ar', visivel=(pre.s and pim)) }}
+  {{ chips_step(form_id, 4, 'prazo', 'Quando você pretende começar?', ['O quanto antes','Em 1 a 3 meses','Em 3 a 6 meses','Só pesquisando'], 'pz') }}
+
+  <fieldset class="fstep" data-step="5" data-name="contato" hidden>
+    <legend>Para onde enviamos o orçamento?</legend>
+    {{ contact_fields(form_id, com_email=False, nota=False) }}
+    <details class="more-details"><summary>Adicionar e-mail ou detalhes (opcional)</summary>
+      {{ email_field(form_id) }}
+      <div class="field"><label for="{{ form_id }}-msg">Conte mais sobre o projeto</label><textarea id="{{ form_id }}-msg" name="mensagem" rows="3" maxlength="1200" placeholder="Ex.: casa de 2 quartos em terreno de 12 x 30 m, no Camobi"></textarea></div>
+    </details>
+    <div class="form-nav"><button type="button" class="btn btn--secondary btn--back" data-prev aria-label="Voltar para a pergunta anterior">{{ icon('arrow-left') }}</button><button type="submit" class="btn btn--cta"><span class="spinner" aria-hidden="true"></span>Receber meu orçamento</button></div>
+  </fieldset>
+  {#- v6: o aviso fica abaixo dos botões; acima, ele empurrava o "Continuar" 60 px para baixo no momento do toque #}
+  <div class="form-error form-error--below" role="alert" data-form-error></div>
+  {{ honeypot() }}
+  {% if wa_alt %}<p class="form-alt">Prefere conversar? <a href="{{ wa('Olá! Vim pelo site da Base Jr e quero um orçamento.') }}" target="_blank" rel="noopener" data-wa-form data-loc="formulario">{{ icon('wa') }} Chamar no WhatsApp</a></p>{% endif %}
+  <p class="form-trust4">{{ "Sem compromisso · dados protegidos (LGPD)" if APPLE else "Gratuito · sem compromisso · dados protegidos (LGPD)" }}</p>
+</form>
+{% endif %}
+{%- endmacro %}
+
+{% macro contact_fields(form_id, email_obrig=False, com_email=True, nota=True) -%}
+<div class="field"><label for="{{ form_id }}-nome">Seu nome</label><input id="{{ form_id }}-nome" name="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" required minlength="2" maxlength="80" aria-describedby="{{ form_id }}-nome-e"><span class="field__err" id="{{ form_id }}-nome-e">Informe seu nome.</span></div>
+<div class="field"><label for="{{ form_id }}-tel">WhatsApp com DDD</label><input id="{{ form_id }}-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="done" required placeholder="(55) 9 0000-0000" aria-describedby="{{ form_id }}-tel-e"><span class="field__err" id="{{ form_id }}-tel-e">Informe um número com DDD.</span></div>
+{% if com_email %}{{ email_field(form_id, email_obrig) }}{% endif %}
+<label class="consent"><input type="checkbox" name="consentimento" value="sim" required> <span>Concordo que a Base Jr use estes dados para responder ao meu pedido, conforme a <a href="{{ B }}politica-de-privacidade.html">Política de Privacidade</a>.</span></label>
+<p class="field__err" data-consent-err style="margin:-8px 0 12px">Marque a caixa para continuar.</p>
+{% if nota %}<p class="form-note">Usamos seu contato só para responder a este pedido. Nada de spam.</p>{% endif %}
+{%- endmacro %}
+
+{% macro email_field(form_id, email_obrig=False) -%}
+<div class="field"><label for="{{ form_id }}-email">E-mail {% if not email_obrig %}<span class="opt">(opcional)</span>{% endif %}</label><input id="{{ form_id }}-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="120"{% if email_obrig %} required{% endif %} aria-describedby="{{ form_id }}-email-e"><span class="field__err" id="{{ form_id }}-email-e">Confira o e-mail.</span></div>
+{%- endmacro %}
+
+{% macro honeypot() -%}
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Não preencha este campo<input type="text" name="empresa_site" tabindex="-1" autocomplete="off"></label></div>
+{%- endmacro %}
+
+{# Formulário curto (calculadora, checklist) #}
+{% macro short_form(form_id, origem, titulo, sub, botao, qualificador=None) -%}
+{% if APPLE %}{% if origem == 'checklist' %}<div class="wa28"><h2 class="wa28__t">Baixe o checklist grátis</h2><p class="wa28__s">PDF de 2 páginas, sem cadastro.</p><a class="btn btn--cta btn--lg btn--block" href="{{ B }}materiais/checklist-antes-de-construir-santa-maria.pdf" download data-loc="checklist">{{ icon('download') }} Baixar o checklist</a></div>{% else %}{{ wa_card() }}{% endif %}{% else %}
+<form class="lead-form" id="{{ form_id }}" data-lead-form data-form-id="{{ form_id }}" data-origem="{{ origem }}" novalidate action="{{ B }}obrigado.html" method="post">
+  <h2 class="lead-form__title">{{ titulo }}</h2>
+  <p class="lead-form__sub">{{ sub }}</p>
+  <div class="form-error" role="alert" data-form-error></div>
+  <fieldset class="fstep" data-step="1">
+    <legend class="sr-only">Seus dados de contato</legend>
+    <input type="hidden" name="servico" value="{{ origem }}">
+    <input type="hidden" name="variante" value="{{ VAR }}">
+    {% if qualificador %}<p class="flabel" id="{{ form_id }}-q">{{ qualificador.pergunta }}</p>
+    <div class="chips" role="radiogroup" aria-labelledby="{{ form_id }}-q">{% for v in qualificador.opcoes %}<div class="chip"><input type="radio" name="fase" id="{{ form_id }}-f{{ loop.index }}" value="{{ v }}" data-label="{{ v }}"><label for="{{ form_id }}-f{{ loop.index }}">{{ v }}</label></div>{% endfor %}</div>{% endif %}
+    {{ contact_fields(form_id) }}
+    <button type="submit" class="btn btn--cta btn--block btn--lg"><span class="spinner" aria-hidden="true"></span>{{ botao }}</button>
+  </fieldset>
+  {{ honeypot() }}
+  <p class="form-trust4">Gratuito · sem spam · você sai quando quiser</p>
+</form>
+{% endif %}
+{%- endmacro %}
+
+{% macro steps(itens, cls='') -%}
+<ol class="steps {{ cls }}" style="list-style:none;padding:0;margin:0">
+{% for s in itens %}<li class="step"><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>{% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro breadcrumb(itens) -%}
+<nav class="breadcrumb" aria-label="Você está em"><ol>
+<li><a href="{{ B }}index.html">Início</a></li>
+{% for nome, href in itens %}<li>{% if href %}<a href="{{ href }}">{{ nome }}</a>{% else %}<span aria-current="page">{{ nome }}</span>{% endif %}</li>{% endfor %}
+</ol></nav>
+{%- endmacro %}
+
+{% macro mission_block(compacto=False) -%}
+<div class="mission">
+  <div>
+    <h2>Preço acessível sem abrir mão da segurança técnica</h2>
+    <p class="lead">A Base Jr é uma associação sem fins lucrativos de estudantes de Engenharia Civil e Arquitetura e Urbanismo da UFSM. Não distribuímos lucro: tudo o que entra com os projetos volta para a formação dos membros, como prevê a Lei das Empresas Juniores (Lei 13.267/2016).</p>
+    {% if not compacto %}<p>Quando você contrata a Base, recebe um projeto feito com dedicação e conhecimento atualizado da universidade — e ainda ajuda a formar a próxima geração de engenheiros e arquitetos de Santa Maria.</p>{% endif %}
+    <a class="link-arrow" href="{{ B }}sobre.html">Conheça a Base Jr {{ icon('arrow') }}</a>
+  </div>
+  <ul class="mission__list">
+    <li><span class="icon-badge">{{ icon('coin') }}</span><div><h3>Preço mais acessível</h3><p>Sem fins lucrativos, cobramos o necessário para manter a empresa e capacitar os membros.</p></div></li>
+    <li><span class="icon-badge">{{ icon('shield') }}</span><div><h3>Responsável técnico em todo projeto</h3><p>Arquiteto e engenheiro habilitados parceiros revisam o trabalho e assinam a RRT ou ART.</p></div></li>
+    <li><span class="icon-badge">{{ icon('cap') }}</span><div><h3>Conhecimento da UFSM</h3><p>Suporte de professores, engenheiros e arquitetos da universidade, e equipe estudando o que há de mais atual.</p></div></li>
+    <li><span class="icon-badge">{{ icon('users') }}</span><div><h3>Atenção de verdade</h3><p>Seu projeto é tratado como parte da formação de quem o desenvolve: dedicação e cuidado em cada detalhe.</p></div></li>
+  </ul>
+</div>
+{%- endmacro %}
+
+{% macro blueprint(tipo) -%}
+<div class="blueprint" role="img" aria-label="{{ 'Ilustração de planta baixa com selo de aprovado' if tipo == 'regularizacao' else ('Ilustração de planta baixa com cotas' if tipo == 'projeto' else 'Ilustração de planta com circuitos elétricos e tubulações') }}">
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><pattern id="g-{{ tipo }}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7FD3EA" stroke-opacity=".12"/></pattern></defs>
+  <rect width="640" height="360" fill="#1F2B31"/><rect width="640" height="360" fill="url(#g-{{ tipo }})"/>
+  <g fill="none" stroke="#EAE7E5" stroke-width="3" stroke-linejoin="round">
+    <path d="M120 70h360v230H120z"/><path d="M300 70v110M300 220v80M120 180h120M270 180h210"/><path d="M400 180v120"/>
+  </g>
+  <g fill="none" stroke="#EAE7E5" stroke-opacity=".7" stroke-width="1.5"><path d="M240 180a30 30 0 0 1 30-30M300 180a40 40 0 0 0 40 40" stroke-dasharray="4 4"/></g>
+  <g stroke="#7FD3EA" stroke-width="1.5"><path d="M120 330h360M120 322v16M480 322v16M300 326v8"/><path d="M90 70v230M82 70h16M82 300h16"/></g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="13" fill="#7FD3EA"><text x="196" y="352">12,00 m</text><text x="384" y="352">8,50 m</text><text x="50" y="190" transform="rotate(-90 60 190)">10,00 m</text></g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="12" fill="#EAE7E5" fill-opacity=".85"><text x="160" y="130">SALA</text><text x="330" y="130">COZINHA</text><text x="150" y="250">QUARTO 1</text><text x="320" y="250">BANHO</text><text x="420" y="250">QUARTO 2</text></g>
+  {% if tipo == 'regularizacao' %}
+  <g transform="translate(470 40) rotate(-12)"><circle cx="70" cy="70" r="62" fill="none" stroke="#5FE0B4" stroke-width="4"/><circle cx="70" cy="70" r="52" fill="none" stroke="#5FE0B4" stroke-width="1.5"/><path d="M44 72l18 18 34-38" fill="none" stroke="#5FE0B4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="122" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="12" fill="#5FE0B4" letter-spacing="2">APROVADO</text></g>
+  {% elif tipo != 'projeto' %}
+  <g fill="none" stroke="#7FD3EA" stroke-width="2"><circle cx="210" cy="120" r="9"/><circle cx="390" cy="120" r="9"/><circle cx="210" cy="240" r="9"/><circle cx="440" cy="240" r="9"/><path d="M219 120h162M210 129v102M390 129v40h50v62" stroke-dasharray="6 5"/></g>
+  <g fill="#7FD3EA"><path d="M130 100h10v14h-10zM130 220h10v14h-10zM460 150h10v14h-10z"/></g>
+  <g fill="none" stroke="#5FE0B4" stroke-width="3"><path d="M330 300v-40h40v-40M330 260h-20M480 210h-60v60"/></g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="11" fill="#5FE0B4"><text x="490" y="214">AF</text><text x="292" y="264">ES</text></g>
+  <g transform="translate(520 40)"><path d="M28 0L4 36h18l-4 32 26-40H26z" fill="#7FD3EA"/></g>
+  <g transform="translate(570 46)"><path d="M18 0c10 13 18 22 18 33a18 18 0 01-36 0C0 22 8 13 18 0z" fill="#5FE0B4"/></g>
+  {% endif %}
+</svg>
+</div>
+{%- endmacro %}
+
+{# Selos de confiança (Trust & Authority) #}
+{% macro trust_bar(cls='') -%}
+<ul class="trust {{ cls }}" aria-label="Por que confiar na Base Jr">
+  <li>{{ icon('cap') }}<span><strong>Vinculada à UFSM</strong>empresa júnior oficial</span></li>
+  <li>{{ icon('shield') }}<span><strong>RRT/ART</strong>em todo projeto</span></li>
+  <li>{{ icon('users') }}<span><strong>NPS {{ S.stats.nps }}</strong>clientes que recomendam</span></li>
+  <li>{{ icon('coin') }}<span><strong>Sem fins lucrativos</strong>preço acessível</span></li>
+</ul>
+{%- endmacro %}
+
+{# Quem assina o projeto #}
+{% macro responsaveis(ids, titulo='Quem revisa e assina o seu projeto') -%}
+<div class="resp">
+  <div class="resp__head">
+    <h2>{{ titulo }}</h2>
+    <p class="muted">Estudantes desenvolvem; profissionais habilitados revisam e assinam. É o modelo previsto na Lei das Empresas Juniores (Lei 13.267/2016).</p>
+  </div>
+  <div class="resp__grid">
+    {% for k in ids + ['ufsm'] %}{% set r = RESP[k] %}
+    <div class="resp__card">
+      <span class="resp__mono" aria-hidden="true">{{ r.iniciais }}</span>
+      <div><h3>{{ r.nome }}</h3><p class="resp__papel">{{ r.papel }} · {{ r.registro }}</p><p>{{ r.texto }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# Serviços relacionados (links internos + retenção) #}
+{% macro relacionados(slugs, leia=None) -%}
+<div class="rel">
+  <h2 class="rel__title">Você também pode precisar de</h2>
+  <div class="rel__grid">
+    {% for sl in slugs %}{% set x = SV[sl] %}
+    <a class="rel__item" href="{{ B }}{{ x.slug }}.html"><span class="icon-badge">{{ icon(x.icone) }}</span><span><strong>{{ x.menu }}</strong><small>{{ x.menu_desc }}</small></span>{{ icon('arrow') }}</a>
+    {% endfor %}
+    {% if leia %}{% set po = PO[leia] %}<a class="rel__item rel__item--post" href="{{ B }}blog/{{ po.slug }}.html"><span class="icon-badge">{{ icon('doc') }}</span><span><strong>Leia: {{ po.titulo }}</strong><small>{{ po.leitura }} de leitura</small></span>{{ icon('arrow') }}</a>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# Quem confia — parede de logos (rolagem lateral no celular) #}
+{% macro logo_wall(titulo='Quem já confiou o projeto à Base Jr', compacto=False) -%}
+<div class="logos{{ ' logos--compact' if compacto }}">
+  <div class="logos__head">
+    <p class="logos__title">{{ titulo }}</p>
+    <ul class="logos__stats" aria-label="Números">
+      <li><strong>{{ S.stats.projetos }}</strong> projetos</li><li><strong>{{ S.stats.anos }}</strong></li><li><strong>NPS {{ S.stats.nps }}</strong></li><li><strong>{{ S.stats.academicos }}</strong> acadêmicos</li>
+    </ul>
+  </div>
+  <ul class="logos__row" role="list" aria-label="Clientes atendidos" tabindex="0">
+    {% for nome, arq in (CLIENTES[:8] if compacto else CLIENTES) %}<li><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ nome }}" width="72" height="72" loading="lazy" decoding="async"></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{% macro parceiros() -%}
+<div class="partners">
+  <p class="partners__title">Parceiros</p>
+  <ul class="partners__row" role="list">
+    {% for nome, arq in PARCEIROS %}<li><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ nome }}" width="56" height="56" loading="lazy" decoding="async"><span>{{ nome }}</span></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# Antes e depois no mesmo quadro: alterna com dois botões (fotos não precisam estar alinhadas) #}
+{% macro ba_toggle(depois, antes, alt_depois, alt_antes, id) -%}
+<div class="bat" data-bat>
+  <div class="bat__frame">
+    <div class="bat__img" data-bat-pane="depois">{{ pic(depois, alt_depois, '(min-width: 960px) 55vw, 100vw') }}</div>
+    <div class="bat__img" data-bat-pane="antes" hidden>{{ pic(antes, alt_antes, '(min-width: 960px) 55vw, 100vw') }}</div>
+  </div>
+  <div class="bat__ctrl" role="group" aria-label="Comparar antes e depois">
+    <button type="button" aria-pressed="false" data-bat-btn="antes">Antes</button>
+    <button type="button" aria-pressed="true" data-bat-btn="depois">Projeto 3D</button>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Por que confiar: depoimento + NPS + responsáveis + parceiros, em uma seção só #}
+{% macro confianca(dep, resp_ids) -%}
+<div class="trustsec">
+  <div class="trustsec__left">
+    <h2>Estudantes desenvolvem. Profissionais habilitados revisam e assinam.</h2>
+    <p class="muted">A Base Jr é uma associação sem fins lucrativos: a receita volta para a formação dos alunos (Lei 13.267/2016). Por isso o preço é mais acessível — sem abrir mão da responsabilidade técnica.</p>
+    <div class="nps"><strong>NPS {{ S.stats.nps }}</strong><span>na pesquisa de satisfação com clientes{{ ph('nº de respostas e período da pesquisa') }}</span></div>
+    {{ testimonial(DEP[dep]) }}
+  </div>
+  <div class="trustsec__right">
+    {% for k in resp_ids + ['ufsm'] %}{% set r = RESP[k] %}
+    <div class="resp__card"><span class="resp__mono" aria-hidden="true">{{ r.iniciais }}</span><div><h3>{{ r.nome }}</h3><p class="resp__papel">{{ r.papel }} · {{ r.registro }}</p><p>{{ r.texto }}</p></div></div>
+    {% endfor %}
+    {{ parceiros() }}
+  </div>
+</div>
+{%- endmacro %}
+
+
+{# ===================== V4 — componentes enxutos ===================== #}
+
+{# Números-chave (substituem selos, faixa de estatísticas e "prova" repetida) #}
+{% macro nums(cls='') -%}
+<ul class="nums {{ cls }}" aria-label="A Base Jr em números">
+  <li><strong>{{ S.stats.projetos }}</strong><span>projetos entregues</span></li>
+  <li><strong>2012</strong><span>ano de fundação</span></li>
+  <li><strong>NPS {{ S.stats.nps }}</strong><span>satisfação dos clientes</span></li>
+</ul>
+{%- endmacro %}
+
+{# Faixa de logos monocromática (cor volta no hover) #}
+{% macro logos(lista=None, titulo='Quem já confiou na Base Jr', cls='', nomes=False) -%}
+<div class="logos4 {{ cls }}{{ ' logos4--named' if nomes }}">
+  <p class="logos4__title">{{ titulo }}</p>
+  <ul class="logos4__row" role="list">
+    {% for nome, arq in (lista or CLIENTES_TOP) %}<li><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ '' if nomes else nome }}" title="{{ nome }}" width="56" height="56" loading="lazy" decoding="async">{% if nomes %}<span>{{ nome }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# v8: clientes em letreiro lento; dá para arrastar/rolar para o lado. A segunda volta é cópia (aria-hidden) para emendar. #}
+{% macro logos_marquee(titulo='Quem já confiou na Base Jr', lista=None) -%}
+<div class="mq8">
+  <div class="mq8__head"><p class="mq8__title">{{ titulo }}</p><button type="button" class="mq8__toggle" data-mq-toggle aria-pressed="false" aria-label="Pausar o movimento dos logos"><svg class="mq8__ic mq8__ic--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg><svg class="mq8__ic mq8__ic--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7z"/></svg></button></div>
+  <div class="mq8__vp" data-mq tabindex="0" role="region" aria-label="{{ titulo }}: role para o lado para ver todos">
+    <ul class="mq8__track" role="list">
+      {% for nome, arq in (lista or CLIENTES) %}<li><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ nome }}" title="{{ nome }}" width="64" height="64" loading="lazy" decoding="async" draggable="false"></li>{% endfor %}
+      {% for nome, arq in (lista or CLIENTES) %}<li aria-hidden="true"><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="" width="64" height="64" loading="lazy" decoding="async" draggable="false"></li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Grade editorial: 1 imagem grande + 4 menores #}
+{% macro work_grid(items) -%}
+<ul class="work4" role="list">
+{% for d in items %}
+  <li class="work4__item{{ ' work4__item--lg' if loop.first }}">
+    <a href="{{ B }}{{ d.href }}">
+      {{ pic(d.img, d.alt, '(min-width: 960px) 50vw, 100vw' if loop.first else '(min-width: 960px) 25vw, 50vw') }}
+      <span class="work4__cap"><strong>{{ d.titulo }}</strong><span>{{ d.cat }}</span></span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{%- endmacro %}
+
+{# Galeria da landing page: no desktop o 1º item fica no hero, então a galeria mostra do 2º em diante #}
+{% macro gallery(items) -%}
+<ul class="gal4" role="list" tabindex="0" aria-label="Projetos (role para o lado)">
+{% for img, cap in items %}<li class="gal4__item"><figure>{% if IMG_PROJ.get(img) %}<a href="{{ B }}projetos/{{ IMG_PROJ[img] }}.html">{% endif %}{{ pic(img, IMG_ALT.get(img, cap), '(min-width: 960px) 33vw, 80vw') }}{% if IMG_PROJ.get(img) %}</a>{% endif %}<figcaption>{% if IMG_PROJ.get(img) %}<a href="{{ B }}projetos/{{ IMG_PROJ[img] }}.html">{{ cap }}</a>{% else %}{{ cap }}{% endif %}</figcaption></figure></li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{# 3 motivos para confiar #}
+{% macro pillars(itens=None) -%}
+<ul class="pil4" role="list">
+{% for p in (itens or PILARES) %}<li><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{# Citação em destaque #}
+{% macro quote_big(t) -%}
+{% if SENIOR %}{{ quote_ed(t) }}{% else %}
+<figure class="q4">
+  <svg class="q4__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 6-10 12h9v19zm27 0V22C27 9 34 2 46 0l2 5c-7 2-10 6-10 12h9v19z"/></svg>
+  <blockquote><p>{{ t.curto or t.texto }}</p></blockquote>
+  <figcaption><cite>{{ t.nome }}</cite><span>{{ t.servico }}</span></figcaption>
+</figure>{% endif %}
+{%- endmacro %}
+
+{# Etapas em linha (aceita texto ou {t, d}) #}
+{% macro steps4(itens, cls='') -%}
+<ol class="steps4 {{ cls }}" role="list">
+{% for s in itens %}<li><span class="steps4__n" aria-hidden="true">{{ loop.index }}</span><div>{% if s is mapping %}<h3>{{ s.t }}</h3><p>{{ s.d }}</p>{% else %}<p class="steps4__t">{{ s }}</p>{% endif %}</div></li>{% endfor %}
+</ol>
+{%- endmacro %}
+
+{# Quem assina (sem cartões) #}
+{% macro signers(ids) -%}
+<ul class="sig4" role="list">
+{% for k in ids %}{% set r = RESP[k] %}<li><strong>{{ r.nome }}</strong><span>{{ r.papel }} · {{ r.registro }}</span></li>{% endfor %}
+  <li><strong>UFSM</strong><span>Empresa júnior vinculada ao Centro de Tecnologia</span></li>
+</ul>
+{%- endmacro %}
+
+{# Faixa final escura com chanfro (eco do símbolo) #}
+{% macro band4(titulo, texto, href='#orcamento', loc='cta-final', wa_msg=None) -%}
+<div class="band4">
+  <div class="band4__text"><h2>{{ titulo }}</h2><p>{{ texto }}</p></div>
+  <div class="band4__act">{{ cta('Pedir orçamento gratuito', href, loc) }}<a class="band4__wa" href="{{ wa(wa_msg or S.wa_padrao) }}" target="_blank" rel="noopener" data-loc="{{ loc }}">{{ icon('wa') }} ou chame no WhatsApp</a></div>
+</div>
+{%- endmacro %}
+
+{# Links internos discretos (SEO) #}
+{% macro see_also(slugs, leia=None) -%}
+<nav class="also4" aria-label="Veja também"><span>Veja também:</span>
+{% for sl in slugs %}<a href="{{ B }}{{ SV[sl].slug }}.html">{{ SV[sl].menu }}</a>{% endfor %}
+{% if leia %}<a href="{{ B }}blog/{{ PO[leia].slug }}.html">{{ PO[leia].titulo.split('?')[0] }}?</a>{% endif %}
+</nav>
+{%- endmacro %}
+
+
+{# ===================== V5 ===================== #}
+
+{# Depoimento com a imagem do projeto (contexto: que projeto, que tipo de cliente) #}
+{% macro quote_img(t) -%}
+<div class="q5">
+  <div class="q5__body">
+    <blockquote><p>{{ t.curto or t.texto }}</p></blockquote>
+    <p class="q5__who"><cite>{{ t.nome }}</cite><span>{{ t.servico }}{% if P[t.projeto].avaliacao %} · {{ P[t.projeto].avaliacao }}{% endif %}</span></p>
+    <a class="link-arrow" href="{{ B }}projetos/{{ t.projeto }}.html">Ver o projeto de {{ t.nome.split()[0] }} {{ icon('arrow') }}</a>
+  </div>
+  <a class="q5__media m-zoom" href="{{ B }}projetos/{{ t.projeto }}.html" tabindex="-1" aria-hidden="true">{{ pic(t.img, t.alt, '(min-width: 960px) 700px, 100vw') }}</a>
+</div>
+{%- endmacro %}
+
+{# Depoimento: com imagem quando o projeto é conhecido #}
+{% macro depo(t) -%}{% if SENIOR %}{{ quote_ed(t) }}{% elif t.img and t.projeto %}{{ quote_img(t) }}{% else %}{{ quote_big(t) }}{% endif %}{%- endmacro %}
+
+{# v10: depoimento editorial (frase grande, linha fina, aspas azuis) #}
+{% macro quote_ed(t, cls='') -%}
+<figure class="qe10 {{ cls }}">
+  <blockquote><p>{{ t.curto or t.texto }}</p></blockquote>
+  <figcaption><strong>{{ t.nome }}</strong><span>{{ 'cliente de ' ~ t.servico[0]|lower ~ t.servico[1:] if not t.servico.lower().startswith('cliente') else t.servico[0]|lower ~ t.servico[1:] }}</span>{% if t.projeto and P[t.projeto] is defined %}<a class="qe10__link" href="{{ B }}projetos/{{ t.projeto }}.html">Ver o projeto {{ icon('arrow') }}</a>{% endif %}</figcaption>
+</figure>
+{%- endmacro %}
+
+{# O que ter em mãos na primeira conversa #}
+{% macro trazer(itens) -%}
+<div class="bring4">
+  <h3>Para a primeira conversa, tenha em mãos</h3>
+  <ul role="list">{% for i in itens %}<li>{{ icon('doc') }}<span>{{ i }}</span></li>{% endfor %}</ul>
+  <p>Não tem tudo? Sem problema: a gente orienta o que falta.</p>
+</div>
+{%- endmacro %}
+
+{# Nota no Google: só aparece com perfil e 5+ avaliações #}
+{% macro google_badge() -%}
+{% set g = S.google %}{% if g and g.url and g.nota and (g.avaliacoes or 0) >= 5 %}
+<a class="gbadge" href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.nota }}</strong><span class="gbadge__stars" aria-hidden="true">★★★★★</span><span>{{ g.avaliacoes }} avaliações no Google</span></a>
+{% endif %}
+{%- endmacro %}
+
+{# Faixa institucional do rodapé: Base Jr + cursos + UFSM #}
+{% macro inst_strip() -%}
+<div class="inst5" aria-label="Base Jr, empresa júnior vinculada aos cursos de Engenharia Civil e de Arquitetura e Urbanismo da UFSM">
+  <div class="inst5__row">
+    <a class="inst5__item inst5__item--base" href="{{ B }}index.html" aria-label="Base Jr — página inicial"><img src="{{ B }}assets/img/logo-base-jr.svg" alt="Base Jr — Engenharia Civil e Arquitetura" width="143" height="48" loading="lazy"></a>
+    {% for i in INSTITUCIONAIS %}
+    {% if i.url %}<a class="inst5__item" href="{{ i.url }}" target="_blank" rel="noopener">{% else %}<span class="inst5__item">{% endif %}
+      {% if i.arquivo %}<img{% if i.w %} class="inst5__claro{% if i.cls %} {{ i.cls }}{% endif %}"{% endif %} src="{{ B }}assets/img/institucional/{{ i.arquivo }}" alt="{{ i.nome }}"{% if i.w %} width="{{ i.w }}"{% endif %} height="56" loading="lazy">
+      {% else %}<span class="inst5__txt"><strong>{{ i.nome }}</strong>{% if i.sub %}<span>{{ i.sub }}</span>{% endif %}</span>{% endif %}
+    {% if i.url %}</a>{% else %}</span>{% endif %}
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# Equipe: foto real + nomes. Sem dados, mostra o espaço a preencher (só na página Sobre) #}
+{% macro equipe(placeholder=True) -%}
+<div class="team5">
+  <figure class="team5__photo">
+    {% if EQUIPE_FOTO %}<img src="{{ B }}assets/img/{{ EQUIPE_FOTO }}" alt="Equipe da Base Jr no Centro de Tecnologia da UFSM" loading="lazy">
+    {% else %}<div class="team5__ph"><span class="team5__sym" aria-hidden="true">{{ SYMBOL | safe }}</span>{{ ph('foto real da equipe no CT/UFSM, de dia, com o nome da Base visível') }}</div>{% endif %}
+  </figure>
+  <div class="team5__list">
+    <h3>Quem faz a Base Jr</h3>
+    {% if EQUIPE %}<ul role="list">{% for p in EQUIPE %}<li><strong>{{ p.nome }}</strong><span>{{ p.cargo }} · {{ p.curso }}</span></li>{% endfor %}</ul>
+    {% else %}<p>{{ ph('nome, curso e cargo de 4 a 6 integrantes da diretoria') }}</p>{% endif %}
+    <p class="team5__note">Estudantes de Engenharia Civil e de Arquitetura e Urbanismo da UFSM, com revisão de profissionais habilitados.</p>
+  </div>
+</div>
+{%- endmacro %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set sv_ = SV[pj.servico] %}
+{% set tipo = pj.label if pj.label not in ['Depois'] else 'Interiores' %}
+<section class="page4 proj5 hero" data-enter aria-labelledby="pj-titulo">
+  <div class="container">
+    {{ m.breadcrumb([('Portfólio', B ~ 'portfolio.html'), (pj.titulo, None)]) }}
+    <h1 id="pj-titulo">{{ pj.titulo }}</h1>
+    <p class="page4__lead">{{ pj.resumo }}</p>
+    <dl class="ficha5">
+      <div><dt>Tipo</dt><dd>{{ tipo }}</dd></div>
+      <div><dt>Serviço</dt><dd><a href="{{ B }}{{ sv_.slug }}.html">{{ sv_.menu }}</a></dd></div>
+      {% if pj.bairro %}<div><dt>Local</dt><dd>{{ pj.bairro }}</dd></div>{% endif %}
+      {% if pj.area_m2 %}<div><dt>Área</dt><dd>{{ pj.area_m2 }} m²</dd></div>{% endif %}
+      {% if pj.ano %}<div><dt>Ano</dt><dd>{{ pj.ano }}</dd></div>{% endif %}
+      {% if pj.avaliacao %}<div><dt>Avaliação do cliente</dt><dd>{{ pj.avaliacao }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</section>
+
+<section class="section section--flush" aria-label="Imagens do projeto">
+  <div class="container">
+    <div class="pg5">
+      {% if antes %}
+      <div class="pg5__main">{{ m.ba_toggle(depois[0], antes, IMG_ALT.get(depois[0], pj.titulo), IMG_ALT.get(antes, pj.titulo), 'pj-' ~ pj.id) }}</div>
+      {% for img in depois[1:] %}<figure class="pg5__fig">{{ m.pic(img, IMG_ALT.get(img, pj.titulo), '(min-width: 960px) 50vw, 100vw') }}</figure>{% endfor %}
+      {% else %}
+      {% for img in depois %}{% if loop.first %}<figure class="pg5__fig pg5__main pg7__dev" data-moment="picture-develops">{{ m.pic(img, IMG_ALT.get(img, pj.titulo), '(min-width: 1240px) 1200px, 100vw', bare=True) }}</figure>{% else %}<figure class="pg5__fig{{ ''}}">{{ m.pic(img, IMG_ALT.get(img, pj.titulo), '(min-width: 960px) 100vw, 100vw' if loop.first else '(min-width: 960px) 50vw, 100vw', eager=loop.first) }}</figure>{% endif %}{% endfor %}
+      {% endif %}
+    </div>
+    <p class="note4">Imagens 3D do projeto{% if antes %}; a foto “antes” foi tirada no local, com pessoas e placas desfocadas{% endif %}.</p>
+  </div>
+</section>
+
+{% if caso %}
+<section class="section section--tight" aria-labelledby="cs-titulo">
+  <div class="container case5">
+    <h2 id="cs-titulo">{{ caso.titulo.split(':')[0] if ':' in caso.titulo else 'O projeto' }}: o pedido e a solução</h2>
+    <dl class="case4__dl case5__dl">
+      <div><dt>Pedido</dt><dd>{{ caso.problema }}</dd></div>
+      <div><dt>Solução</dt><dd>{{ caso.solucao }}</dd></div>
+      <div><dt>Resultado</dt><dd>{{ caso.resultado }}{% if caso.resultado_ph and not SENIOR %} {{ m.ph(caso.resultado_ph) }}{% endif %}</dd></div>
+    </dl>
+  </div>
+</section>
+{% endif %}
+
+{% if pj.depoimento %}
+<section class="section section--tight" aria-label="Depoimento do cliente">
+  <div class="container">{{ m.quote_big(DEP[pj.depoimento]) }}</div>
+</section>
+{% endif %}
+
+<section class="section section--tight" aria-labelledby="pj-cta">
+  <div class="container">
+    <div class="band4">
+      <div class="band4__text"><h2 id="pj-cta">Quer um projeto como este?</h2><p>Orçamento gratuito de {{ sv_.menu|lower }}, com resposta em até 24h úteis.</p></div>
+      <div class="band4__act">{{ m.cta('Pedir orçamento gratuito', B ~ sv_.slug ~ '.html#orcamento', 'projeto-' ~ pj.id) }}<a class="band4__wa" href="{{ wa(sv_.wa) }}" target="_blank" rel="noopener" data-loc="projeto-{{ pj.id }}">{{ m.icon('wa') }} ou chame no WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="rel-titulo">
+  <div class="container">
+    <div class="head4 head4--row"><h2 id="rel-titulo" class="h3">Outros projetos</h2><a class="link-arrow" href="{{ B }}portfolio.html">Ver portfólio completo {{ m.icon('arrow') }}</a></div>
+    <ul class="pf4 pf4--3" role="list">
+      {% for q in relacionados %}
+      <li class="pf4__item"><a class="pf4__link" href="{{ B }}projetos/{{ q.id }}.html"><figure>{{ m.pic(q.imgs[0], q.alts[0], '(min-width: 960px) 33vw, 50vw') }}<figcaption><strong>{{ q.titulo }}</strong><span>{{ q.label if q.label not in ['Depois'] else 'Interiores' }}</span></figcaption></figure></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
