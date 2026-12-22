@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% set v4 = sv.v4 %}
+{% block preload %}
+{% if v4.galeria %}
+<link rel="preload" as="image" type="image/webp" imagesrcset="{% for w in IMG[v4.galeria[0][0]].widths %}assets/img/projetos/{{ v4.galeria[0][0] }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="(min-width: 960px) 55vw, 100vw" fetchpriority="high">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-top" aria-labelledby="lp-titulo">
+  <div class="w11 two-col" style="align-items:start">
+    <div>
+      {{ ui.breadcrumb([('Serviços', B ~ 'index.html#servicos'), (sv.menu, None)]) }}
+      <h1 id="lp-titulo" data-variants='{{ sv.variantes | tojson }}'>{{ sv.h1 }}</h1>
+      <p class="page-top__lead" style="margin-bottom:20px">{{ v4.sub }}</p>
+
+      <ul class="check-list" role="list" style="margin-bottom:24px">
+        {% for b in v4.bullets %}
+        <li>{{ ui.icon('check') }}<span>{{ b }}</span></li>
+        {% endfor %}
+      </ul>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center">
+        <a class="btn btn--cta btn--lg" href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="lp_top">{{ ui.icon('wa') }} Pedir pelo WhatsApp</a>
+        <a class="ln11" href="#escopo">Ver entregáveis {{ ui.icon('arrow') }}</a>
+      </div>
+    </div>
+
+    <div id="orcamento">
+      {{ ui.brief_form('brief-' ~ sv.slug, sv.valor, 'Peça seu orçamento', 'Retorno inicial em até 24h úteis com proposta por escrito.') }}
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-label="Exemplos ou fluxo técnico">
+  <div class="w11">
+    {% if v4.galeria %}
+    <header class="hd11 hd11--split">
+      <div>
+        <h2>{{ v4.gal_titulo }}</h2>
+      </div>
+      <a class="ln11" href="portfolio.html">Ver portfólio completo {{ ui.icon('arrow') }}</a>
+    </header>
+    <ul class="pj11" role="list">
+      {% for img, leg in v4.galeria[:4] %}
+      {% set cls = 'abcd'[loop.index0] %}
+      {% set pid = IMG_PROJ.get(img) %}
+      <li class="pj11__i pj11__i--{{ cls }}">
+        <a href="{{ ('projetos/' ~ pid ~ '.html') if pid else 'portfolio.html' }}">
+          <figure class="ph11--pj">
+            {{ ui.pic(img, IMG_ALT.get(img, leg), '(min-width: 960px) 55vw, 100vw') }}
+          </figure>
+          <span class="pj11__cap"><strong>{{ leg }}</strong><span>{{ sv.menu }}</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="pj11__nota">Perspectivas em renderização 3D desenvolvidas pela Base Jr.</p>
+    {% else %}
+    <div style="border-radius:var(--r-lg);overflow:hidden">
+      {{ ui.reg_plate(sv.blueprint or 'regularizacao') }}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="s11" id="escopo" aria-labelledby="escopo-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="escopo-titulo">Para quem é indicado e o que está incluído</h2>
+    </header>
+
+    <div class="three-col" style="margin-bottom:28px">
+      {% for item in sv.para_quem %}
+      <div class="card-box card-box--tint">
+        <h3>{{ item.t }}</h3>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">{{ item.d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="two-col">
+      <div class="card-box">
+        <h3>O que compõe o escopo</h3>
+        <ul class="check-list" role="list" style="margin-top:14px">
+          {% for inc in v4.incluso %}<li>{{ ui.icon('check') }}<span>{{ inc }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3>O que ajuda ter na primeira conversa</h3>
+        <ul class="check-list" role="list" style="margin-top:14px">
+          {% for tr in v4.trazer %}<li>{{ ui.icon('doc') }}<span>{{ tr }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    {% if sv.ancora %}
+    <p class="note-box">
+      <strong>Referência CUB-RS ({{ S.cub.mes }}):</strong> construir 100 m² em padrão normal no RS tem custo básico de <strong>{{ brl0(S.cub.R1N * 100) }}</strong> (Sinduscon-RS, sem terreno, fundações especiais, projetos e taxas). <a href="calculadora-custo-de-obra.html" style="color:var(--bj-blue-aa);font-weight:600">Simular área no CUB-RS →</a>
+    </p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-labelledby="etapas-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="etapas-titulo">Etapas e responsabilidade técnica</h2>
+    </header>
+    <div class="steps-grid">
+      {% for st in sv.etapas %}
+      <div class="step-item">
+        <span class="step-item__n">0{{ loop.index }}</span>
+        <h3>{{ st.t }}</h3>
+        <p>{{ st.d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if v4.dep and DEP[v4.dep] is defined %}
+    {% set d = DEP[v4.dep] %}
+    <div class="card-box" style="margin-top:24px">
+      <blockquote style="margin:0 0 12px;font-size:var(--fs-lead);font-weight:600;line-height:1.4;color:var(--ink)">“{{ d.curto or d.texto }}”</blockquote>
+      <p class="muted" style="margin:0;font-size:var(--fs-sm)"><strong style="color:var(--ink)">{{ d.nome }}</strong> · {{ d.servico }}</p>
+    </div>
+    {% endif %}
+
+    <p class="note-box" style="background:var(--surface)">
+      <strong>Acompanhamento técnico:</strong> revisão e assinatura aplicável por {% for k in sv.resp %}{{ RESP[k].nome }} ({{ RESP[k].registro }}){% if not loop.last %} e {% endif %}{% endfor %}. Taxas municipais, cartório e prazos da Prefeitura não dependem da Base Jr. Atuamos com projetos e não executamos obras.
+    </p>
+  </div>
+</section>
+
+<section class="s11 fq27" aria-labelledby="faq-sv">
+  <div class="w11 fq27__grid">
+    <div class="fq27__t">
+      <h2 id="faq-sv">Perguntas sobre {{ sv.menu|lower }}</h2>
+      <p>Outra dúvida? <a href="{{ wa(sv.wa) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="lp_faq">Fale no WhatsApp</a>.</p>
+      {% if sv.leia and PO[sv.leia] is defined %}
+      <p style="margin-top:10px">Guia relacionado: <a href="{{ B }}blog/{{ sv.leia }}.html">{{ PO[sv.leia].titulo }}</a>.</p>
+      {% endif %}
+    </div>
+    {{ ui.faq_list(sv.faq) }}
+  </div>
+</section>
+
+{{ ui.closing_cta(
+  'Vamos conversar sobre ' ~ sv.menu|lower ~ '?',
+  'Envie uma mensagem com o resumo do que precisa. Retorno em até 24h úteis.',
+  'projetos/integrante-base.webp',
+  'Integrante da Base Jr. com camiseta oficial',
+  560, 798,
+  sv.wa
+) }}
+{% endblock %}

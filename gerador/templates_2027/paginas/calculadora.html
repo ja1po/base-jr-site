@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set c = S.cub %}
+<section class="page-top" aria-labelledby="calc-titulo">
+  <div class="w11">
+    {{ ui.breadcrumb([('Ferramentas', B ~ 'index.html#servicos'), ('Quanto custa construir', None)]) }}
+    <h1 id="calc-titulo">Quanto custa construir em Santa&nbsp;Maria?</h1>
+    <p class="page-top__lead">Estimativa preliminar pelo CUB-RS ({{ c.mes }}, Sinduscon-RS). Referência inicial de planejamento — não substitui projeto nem orçamento formal.</p>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px" aria-label="Simulador de custo pelo CUB-RS">
+  <div class="w11 two-col" data-cub-calc>
+    <div class="card-box">
+      <h2>Tipo de obra, padrão e área</h2>
+      <div class="field-grid" style="margin-top:16px">
+        <div class="field">
+          <label for="calc-tipo">Tipo de edificação (NBR 12.721)</label>
+          <select id="calc-tipo" data-calc-tipo>
+            <option value="R1" selected>Casa unifamiliar (R1)</option>
+            <option value="R8">Prédio residencial até 8 pavimentos (R8)</option>
+            <option value="R16">Prédio residencial 9+ pavimentos (R16)</option>
+            <option value="CSL8">Salas e lojas até 8 pavimentos (CSL8)</option>
+            <option value="CSL16">Salas e lojas 9+ pavimentos (CSL16)</option>
+            <option value="GI">Galpão industrial (GI)</option>
+          </select>
+        </div>
+
+        <div class="field" data-calc-padrao-wrap>
+          <label>Padrão de acabamento</label>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="calc_padrao" value="B"><strong>Baixo</strong><small>Econômico</small></label>
+            <label class="radio-card"><input type="radio" name="calc_padrao" value="N" checked><strong>Normal</strong><small>Intermediário</small></label>
+            <label class="radio-card"><input type="radio" name="calc_padrao" value="A"><strong>Alto</strong><small>Superior</small></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <label for="calc-area">Área construída aproximada (m²)</label>
+            <span class="muted" style="font-size:.78rem">20 a 5.000 m²</span>
+          </div>
+          <input type="range" min="20" max="600" step="5" value="100" data-calc-range aria-label="Selecionar área construída">
+          <input type="number" id="calc-area" min="15" max="5000" step="1" value="100" inputmode="numeric" data-calc-area>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-result" aria-live="polite">
+      <div>
+        <p style="font-size:var(--fs-cap);font-weight:600;color:#B8C7CE;margin-bottom:6px">Faixa estimativa preliminar</p>
+        <div class="calc-result__range" data-calc-out-range>—</div>
+        <p style="font-size:.84rem;color:#B8C7CE;margin-top:8px">Do valor base do mês de referência até a projeção com a variação de 12 meses do CUB-RS.</p>
+      </div>
+      <dl class="calc-result__meta">
+        <div><dt>Código CUB-RS</dt><dd data-calc-out-cod>—</dd></div>
+        <div><dt>Índice base (R$/m²)</dt><dd data-calc-out-m2>—</dd></div>
+        <div><dt>Valor base (mês atual)</dt><dd data-calc-out-base>—</dd></div>
+        <div><dt>Teto com variação 12m</dt><dd data-calc-out-max>—</dd></div>
+        <div style="grid-column:1/-1"><dt>Referência complementar SINAPI-RS ({{ c.sinapi.mes }})</dt><dd data-calc-out-sinapi>—</dd></div>
+      </dl>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn--cta" data-calc-wa href="{{ wa(page.wa) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="calc_result">{{ ui.icon('wa') }} Enviar no WhatsApp</a>
+        <a class="btn btn--glass" href="contato.html?servico=projeto-de-casa" data-track="cta" data-track-loc="calc_briefing">Preencher briefing {{ ui.icon('arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-labelledby="metodologia-titulo">
+  <div class="w11 two-col">
+    <div class="prose">
+      <h2 id="metodologia-titulo" style="margin-top:0">Como a conta é feita e o que o CUB não inclui</h2>
+      <p>O <strong>CUB-RS</strong> (ABNT NBR 12.721/2006) representa o custo unitário básico de projetos-padrão no RS. Ele <strong>não é o preço final de uma obra específica</strong> nem um orçamento formal da Base Jr.</p>
+      <h3>Ficam de fora do CUB</h3>
+      <ul>
+        <li>Terreno, topografia, sondagem, fundações especiais e contenções;</li>
+        <li>Projetos arquitetônico, estrutural e complementares;</li>
+        <li>Impostos, taxas municipais, alvará e custos de cartório;</li>
+        <li>Equipamentos (ar-condicionado, aquecedores, elevadores, energia solar);</li>
+        <li>Muros, calçadas, áreas externas, paisagismo e remuneração de construtora.</li>
+      </ul>
+      <p>Leia também o <a href="blog/quanto-custa-construir-casa-santa-maria.html">guia completo sobre o CUB-RS com exemplos de 70 a 150 m²</a>.</p>
+      <p class="muted" style="font-size:.84rem">Fontes: <a href="{{ c.url }}" target="_blank" rel="noopener">Sinduscon-RS ({{ c.mes }}, publicado em {{ c.publicado }})</a> e <a href="{{ c.sinapi.url }}" target="_blank" rel="noopener">SINAPI IBGE/Caixa ({{ c.sinapi.mes }})</a>.</p>
+    </div>
+
+    <div class="card-box">
+      <h3>Tabela oficial CUB-RS ({{ c.mes }})</h3>
+      <table class="data-table">
+        <thead><tr><th scope="col">Tipo de obra</th><th scope="col">Código</th><th scope="col" class="num">R$/m²</th></tr></thead>
+        <tbody>
+          {% for cod, nome in [('R1-B','Casa, padrão baixo'),('R1-N','Casa, padrão normal'),('R1-A','Casa, padrão alto'),('R8-B','Prédio até 8 pav., baixo'),('R8-N','Prédio até 8 pav., normal'),('R8-A','Prédio até 8 pav., alto'),('R16-N','Prédio 9+ pav., normal'),('R16-A','Prédio 9+ pav., alto'),('CSL8-N','Salas e lojas até 8 pav.'),('CSL16-N','Salas e lojas 9+ pav.'),('GI','Galpão industrial')] %}
+          <tr><td>{{ nome }}</td><td>{{ cod }}</td><td class="num">{{ brl(c.tab[cod]) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

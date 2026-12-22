@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="ct-titulo">
+  <div class="w11">
+    {{ ui.breadcrumb([('Contato', None)]) }}
+    <h1 id="ct-titulo">Seu projeto começa com uma boa conversa.</h1>
+    <p class="page-top__lead">Conte o que você quer construir, reformar ou regularizar. Retornamos em até 24h úteis.</p>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px">
+  <div class="w11 two-col">
+    <div>
+      {{ ui.brief_form('brief-contato', '', 'Envie seu briefing', 'Preencha o essencial para agilizarmos seu retorno.') }}
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="card-box card-box--tint">
+        <h3>Canais oficiais</h3>
+        <ul class="check-list" role="list" style="margin-top:14px">
+          <li>{{ ui.icon('wa') }}<span><strong>WhatsApp:</strong> <a href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" style="color:var(--bj-blue-aa)" data-track="whatsapp" data-track-loc="contato_canais">{{ S.whatsapp_fmt }}</a></span></li>
+          <li>{{ ui.icon('phone') }}<span><strong>Telefone:</strong> <a href="tel:{{ S.telefone }}" style="color:var(--bj-blue-aa)">{{ S.whatsapp_fmt }}</a></span></li>
+          <li>{{ ui.icon('mail') }}<span><strong>E-mail:</strong> <a href="mailto:{{ S.email }}" style="color:var(--bj-blue-aa)">{{ S.email }}</a></span></li>
+          <li>{{ ui.icon('pin') }}<span><strong>Sede:</strong> {{ S.endereco_curto }}, Santa Maria – RS, CEP {{ S.cep }}</span></li>
+        </ul>
+      </div>
+      <div class="card-box card-box--tint">
+        <h3>Como funciona até a proposta</h3>
+        <ol style="margin:12px 0 0;padding-left:1.25em;display:grid;gap:8px;font-size:var(--fs-sm);color:var(--ink2)">
+          <li><strong>Retorno em até 24h úteis</strong> para tirar dúvidas iniciais.</li>
+          <li><strong>Levantamento básico</strong> de medidas, documentos e necessidade.</li>
+          <li><strong>Proposta por escrito</strong> com escopo, RRT/ART aplicável, prazo e valor.</li>
+          <li><strong>Início do projeto</strong> somente após sua aprovação.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

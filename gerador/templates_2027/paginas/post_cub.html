@@ -1,0 +1,52 @@
+{% extends 'paginas/post.html' %}
+{% block corpo %}
+<p class="page-hero__lead" style="margin-bottom:1.4em">Em {{ S.cub.mes }}, construir uma casa de padrão normal no Rio Grande do Sul teve custo unitário básico de referência de <strong>{{ brl(S.cub.R1N) }} por metro quadrado</strong>, segundo o CUB-RS divulgado pelo Sinduscon-RS em {{ S.cub.publicado }}. Neste guia, explicamos o que esse índice significa, mostramos exemplos de 70 a 150 m² e listamos o que fica de fora da conta.</p>
+
+<h2>O que é o CUB e por que ele importa</h2>
+<p>O CUB (Custo Unitário Básico) é calculado mensalmente pelos sindicatos da indústria da construção civil seguindo a norma <strong>ABNT NBR 12.721</strong> e a <strong>Lei Federal nº 4.591/1964</strong>. Ele representa o custo médio por m² de projetos-padrão (materiais, mão de obra, despesas administrativas e equipamentos). No Rio Grande do Sul, o órgão responsável pela apuração e divulgação é o Sinduscon-RS.</p>
+<p>Para casas unifamiliares, a referência é o projeto-padrão <strong>R1</strong>, dividido em acabamento baixo (R1-B), normal (R1-N) e alto (R1-A).</p>
+
+<h2>CUB-RS de {{ S.cub.mes }} (padrão residencial R1)</h2>
+<table class="data-table">
+  <thead><tr><th>Padrão</th><th class="num">R$/m²</th><th class="num">Variação em 12 meses</th></tr></thead>
+  <tbody>
+    <tr><td>R1-B (baixo)</td><td class="num">{{ brl(S.cub.R1B) }}</td><td class="num">7,29%</td></tr>
+    <tr><td>R1-N (normal)</td><td class="num">{{ brl(S.cub.R1N) }}</td><td class="num">9,42%</td></tr>
+    <tr><td>R1-A (alto)</td><td class="num">{{ brl(S.cub.R1A) }}</td><td class="num">10,52%</td></tr>
+  </tbody>
+</table>
+<p class="muted" style="font-size:.86rem">Fonte primária: <a href="{{ S.cub.url }}" target="_blank" rel="noopener">Sinduscon-RS — Preços e Custos da Construção ({{ S.cub.mes }}, publicado em {{ S.cub.publicado }})</a>.</p>
+
+<h2>Referência preliminar para 70, 100 e 150 m²</h2>
+<p>A conta inicial multiplica a área construída pelo CUB do padrão escolhido:</p>
+<table class="data-table">
+  <thead><tr><th>Área</th><th class="num">Baixo (R1-B)</th><th class="num">Normal (R1-N)</th><th class="num">Alto (R1-A)</th></tr></thead>
+  <tbody>
+    {% for a in [70, 100, 150] %}
+    <tr><td style="white-space:nowrap">{{ a }} m²</td><td class="num">{{ brl0(S.cub.R1B * a) }}</td><td class="num">{{ brl0(S.cub.R1N * a) }}</td><td class="num">{{ brl0(S.cub.R1A * a) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Faça sua simulação preliminar:</strong> use nossa <a href="{{ B }}calculadora-custo-de-obra.html">estimativa CUB-RS para Santa Maria</a> com diferentes tipologias, áreas e faixa de variação em 12 meses.
+</div>
+
+<h2>O que o CUB não inclui</h2>
+<p>O CUB serve para planejamento preliminar e <strong>não substitui um orçamento executivo de obra</strong>. Conforme a metodologia da NBR 12.721, ficam de fora:</p>
+<ul>
+  <li>Terreno, topografia, sondagem, fundações especiais e contenções;</li>
+  <li>Projetos arquitetônico, estrutural e de instalações;</li>
+  <li>Impostos, taxas municipais, alvará e custos de cartório;</li>
+  <li>Equipamentos (ar-condicionado, aquecedores, bombas, energia solar);</li>
+  <li>Obras externas, muros, calçadas, paisagismo e remuneração da construtora.</li>
+</ul>
+
+<h2>Três formas práticas de planejar melhor o orçamento</h2>
+<ol>
+  <li><strong>Dimensione bem a área:</strong> cada metro quadrado desnecessário impacta diretamente o custo total de construção e manutenção.</li>
+  <li><strong>Compatibilize os projetos antes da obra:</strong> com arquitetura, elétrico e hidrossanitário resolvidos, os orçamentos ficam comparáveis e evita-se retrabalho.</li>
+  <li><strong>Priorize onde investir nos acabamentos:</strong> combinar acabamentos intermediários em áreas gerais com escolhas específicas em ambientes-chave melhora o equilíbrio do orçamento.</li>
+</ol>
+<p>Para organizar as primeiras etapas, acesse também o <a href="{{ B }}checklist-antes-de-construir.html">Checklist: 10 passos antes de construir em Santa Maria</a>.</p>
+{% endblock %}

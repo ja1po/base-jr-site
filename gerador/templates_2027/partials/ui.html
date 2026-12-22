@@ -1,0 +1,273 @@
+{% macro icon(name, cls='') -%}
+<svg class="i {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro pic(img, alt, sizes='100vw', eager=False, cls='', extra='') -%}
+{% set m = IMG[img] %}
+{% set fallback = 800 if 800 in m.widths else m.widths[-1] %}
+<img{% if cls %} class="{{ cls }}"{% endif %}{% if extra %} {{ extra | safe }}{% endif %} src="{{ B }}assets/img/projetos/{{ img }}-{{ fallback }}.webp" srcset="{% for w in m.widths %}{{ B }}assets/img/projetos/{{ img }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ m.w }}" height="{{ m.h }}" alt="{{ alt }}"{% if eager %} fetchpriority="high" loading="eager"{% else %} loading="lazy" decoding="async"{% endif %}>
+{%- endmacro %}
+
+{% macro breadcrumb(itens) -%}
+<nav class="breadcrumb" aria-label="Você está em">
+  <a href="{{ B }}index.html">Início</a>
+  {% for label, href in itens %}
+  <span aria-hidden="true">/</span>
+  {% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{# Padrão gráfico oficial do Brandbook: símbolo geométrico sobreposto da Base Jr. em traço branco #}
+{% macro brand_pattern(cls='') -%}
+<svg class="brand-panel__pattern {{ cls }}" viewBox="0 0 675 697" aria-hidden="true">
+  <path fill="currentColor" d="M511 0 L0 148 L1 165 L506 19 L657 157 L656 206 L462 112 L1 213 L1 294 L401 244 L419 245 L657 292 L657 342 L1 342 L2 421 L261 471 L649 424 L658 425 L658 472 L656 474 L218 570 L202 565 L1 466 L1 548 L164 697 L675 550 L675 533 L169 678 L18 540 L18 495 L20 494 L214 588 L674 487 L674 405 L267 455 L18 406 L18 359 L674 359 L673 277 L414 227 L18 274 L18 228 L20 226 L458 130 L475 136 L674 233 L674 149Z"/>
+</svg>
+{%- endmacro %}
+
+{# Capa cinematográfica de tela cheia para páginas internas (fiel à capa27 da referência, sem badges sobre a foto) #}
+{# Foto de capa: no celular usa o recorte vertical; acima disso, 'sizes' considera a altura da tela #}
+{% macro pic_capa(img, alt) -%}
+<picture>
+  <source media="(max-width: 639px)" srcset="{{ B }}assets/img/projetos/{{ img }}-capa-m.webp" type="image/webp">
+  {{ pic(img, alt, 'max(100vw, 178vh)', eager=True) }}
+</picture>
+{%- endmacro %}
+
+{% macro preload_capa(img) -%}
+<link rel="preload" as="image" type="image/webp" href="{{ B }}assets/img/projetos/{{ img }}-capa-m.webp" media="(max-width: 639px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width: 640px)" imagesrcset="{% for w in IMG[img].widths %}{{ B }}assets/img/projetos/{{ img }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" imagesizes="max(100vw, 178vh)" fetchpriority="high">
+{%- endmacro %}
+
+{% macro capa_int(img, titulo, lead, eb, hid, pos='50% 45%', sec_label=None, sec_href=None, tag=None) -%}
+<section class="h27 h27--int" aria-labelledby="{{ hid }}" data-h27 style="--h27-pos:{{ pos }}">
+  <figure class="h27__bg">{{ pic_capa(img, '') }}</figure>
+  <div class="h27__veu" aria-hidden="true"></div>
+  <div class="h27__c">
+    {% if eb %}<p class="h27__eb">{{ eb }}</p>{% endif %}
+    <h1 id="{{ hid }}" class="h27__t">{{ titulo }}</h1>
+    <p class="h27__lead">{{ lead }}</p>
+    <div class="h27__acoes">
+      <a class="btn btn--cta btn--lg" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="capa_int">Pedir orçamento {{ icon('arrow') }}</a>
+      {% if sec_label and sec_href %}<a class="btn btn--glass btn--lg" href="{{ sec_href }}">{{ sec_label }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{# Letreiro de clientes (pausável, acessível) #}
+{% macro client_marquee(titulo='Quem já confiou na Base Jr.') -%}
+<div class="mq8">
+  <div class="mq8__head">
+    <p class="mq8__title">{{ titulo }}</p>
+    <button type="button" class="mq8__toggle" data-mq-toggle aria-pressed="false">Pausar</button>
+  </div>
+  <div class="mq8__vp" tabindex="0" role="region" aria-label="{{ titulo }}">
+    <ul class="mq8__track" role="list">
+      {% for nome, arq in CLIENTES %}
+      <li><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ nome }}" title="{{ nome }}" width="64" height="64" loading="eager" decoding="async" draggable="false"></li>
+      {% endfor %}
+      {% for nome, arq in CLIENTES %}
+      <li aria-hidden="true"><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="" width="64" height="64" loading="eager" decoding="async" draggable="false"></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Símbolos de parceiros e apoio técnico (UFSM, InovaTec, Gabriel Munhoz, Resoluto, Prasino, Falk Tintas) #}
+{% macro partners_strip(titulo='Parceiros técnicos e institucionais', compact=False) -%}
+<div class="partners-band{{ ' partners-band--compact' if compact }}">
+  <p class="mq8__title">{{ titulo }}</p>
+  <ul class="partners-row{{ ' partners-row--compact' if compact }}" role="list">
+    {% for nome, arq in PARCEIROS %}
+    <li class="partner-pill">
+      <span class="partner-pill__logo"><img src="{{ B }}assets/img/logos/{{ arq }}.webp" alt="{{ nome }}" title="{{ nome }}" width="120" height="56" loading="{{ 'eager' if compact else 'lazy' }}" decoding="async"></span>
+      {% if not compact %}<span class="partner-pill__name">{{ nome }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# Nota registrada do depoimento. Só aparece quando DEP[x].estrelas existe; nunca preencher sem a nota real do cliente #}
+{% macro estrelas(t) -%}
+{% if t.estrelas %}
+<p class="est5">
+  <span class="est5__i" role="img" aria-label="Nota {{ t.estrelas }} de 5">{% for _ in range(t.estrelas) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>{% endfor %}</span>
+  {% if t.estrelas_fonte %}<span class="est5__f">{{ t.estrelas_fonte }}</span>{% endif %}
+</p>
+{% endif %}
+{%- endmacro %}
+
+{# Selo da ficha pública do Google. Só aparece com nota 5,0 e 5+ avaliações em SITE['google'] #}
+
+{# Carrossel circular manual de depoimentos pr29 (loop manual, card central em azul-marinho, sem autoplay) #}
+{% macro pr29_testimonials(chaves) -%}
+<div class="pr29" data-pr29 role="region" aria-roledescription="carrossel" aria-label="Depoimentos de clientes">
+  <div class="pr29__vp" tabindex="0">
+    <ul class="pr29__track" role="list">
+      {% for k in chaves %}
+      {% set t = DEP[k] %}
+      <li class="pr29__card{{ ' is-active' if loop.first }}" role="group" aria-roledescription="slide" aria-label="Depoimento {{ loop.index }} de {{ chaves|length }}" data-pr29-idx="{{ loop.index0 }}">
+        <figure>
+          <div>
+            {{ estrelas(t) }}
+            <blockquote><p>{{ t.curto or t.texto }}</p></blockquote>
+          </div>
+          <figcaption>
+            <span class="pr27__ini" aria-hidden="true">{{ t.iniciais }}</span>
+            <span>
+              <strong>{{ t.nome }}</strong>
+              <span>{{ t.servico }}</span>
+            </span>
+            {% if t.projeto and P[t.projeto] is defined %}
+            <a class="ln11 pr29__proj" href="{{ B }}projetos/{{ t.projeto }}.html">Ver projeto {{ icon('arrow') }}</a>
+            {% endif %}
+          </figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="pr29__nav">
+    <button type="button" class="pr29__seta" data-pr29-passo="-1" aria-label="Depoimento anterior">{{ icon('arrow-left') }}</button>
+    <div class="pr29__pts" role="group" aria-label="Selecionar depoimento">
+      {% for _ in chaves %}
+      <button type="button" class="pr29__pt{{ ' is-on' if loop.first }}" data-pr29-ir="{{ loop.index0 }}" aria-label="Ir para depoimento {{ loop.index }} de {{ chaves|length }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+      {% endfor %}
+    </div>
+    <button type="button" class="pr29__seta" data-pr29-passo="1" aria-label="Próximo depoimento">{{ icon('arrow') }}</button>
+    <p class="sr-only" aria-live="polite" data-pr29-aviso></p>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Painel tipográfico limpo das etapas para LPs sem foto (Regularização e Complementares) #}
+{% macro reg_plate(kind='regularizacao') -%}
+<div class="reg-plate" role="region" aria-label="Etapas técnicas do serviço">
+  <ol class="reg-plate__steps" role="list">
+    {% if kind == 'regularizacao' %}
+    <li class="reg-plate__step"><b>Documentação</b><span>Matrícula, IPTU e Plano Diretor</span></li>
+    <li class="reg-plate__step"><b>Levantamento</b><span>Medição técnica no local</span></li>
+    <li class="reg-plate__step"><b>Projeto + ART/RRT</b><span>Revisão de profissional habilitado</span></li>
+    <li class="reg-plate__step"><b>Prefeitura</b><span>Orientação para protocolo</span></li>
+    {% else %}
+    <li class="reg-plate__step"><b>Planta base</b><span>Análise do arquitetônico (PDF/DWG)</span></li>
+    <li class="reg-plate__step"><b>Normas ABNT</b><span>NBR 5410, 5626 e 8160</span></li>
+    <li class="reg-plate__step"><b>Compatibilização</b><span>Menos quebra-quebra na obra</span></li>
+    <li class="reg-plate__step"><b>Entrega + ART</b><span>Pranchas, memorial e lista</span></li>
+    {% endif %}
+  </ol>
+</div>
+{%- endmacro %}
+
+{# FAQ compacto fq27 #}
+{% macro faq_list(itens, open_first=False) -%}
+<div class="fq27__l">
+  {% for q in itens %}
+  <details{% if open_first and loop.first %} open{% endif %}>
+    <summary>{{ q.p }}</summary>
+    <div class="fq27__a">{{ q.r | safe }}</div>
+  </details>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{# Formulário honesto de briefing #}
+{% macro brief_form(form_id, preselect='', heading='Inicie uma conversa sobre seu projeto', sub='Preencha os dados essenciais para organizarmos o primeiro retorno em até 24h úteis.') -%}
+<div class="card-box">
+  <h2>{{ heading }}</h2>
+  <p class="muted" style="font-size:var(--fs-sm);margin-bottom:18px">{{ sub }}</p>
+  <form data-brief-form id="{{ form_id }}" novalidate>
+    <div class="sr-only" aria-hidden="true">
+      <label for="{{ form_id }}-hp">Não preencher</label>
+      <input type="text" id="{{ form_id }}-hp" name="empresa_site" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field-grid">
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form_id }}-nome">Seu nome *</label>
+          <input type="text" id="{{ form_id }}-nome" name="nome" required autocomplete="name" aria-describedby="{{ form_id }}-nome-err" placeholder="Nome completo">
+          <span class="field__err" id="{{ form_id }}-nome-err">Informe seu nome.</span>
+        </div>
+        <div class="field">
+          <label for="{{ form_id }}-tel">WhatsApp com DDD *</label>
+          <input type="tel" id="{{ form_id }}-tel" name="whatsapp" required autocomplete="tel" inputmode="tel" aria-describedby="{{ form_id }}-tel-err" placeholder="(55) 9 0000-0000">
+          <span class="field__err" id="{{ form_id }}-tel-err">Informe um telefone válido com DDD.</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form_id }}-serv">Tipo de necessidade *</label>
+          <select id="{{ form_id }}-serv" name="servico" required aria-describedby="{{ form_id }}-serv-err">
+            <option value="">Selecione o serviço</option>
+            {% for opt in SERVICOS_FORM %}
+            <option value="{{ opt.valor }}"{% if preselect == opt.valor %} selected{% endif %}>{{ opt.titulo }}</option>
+            {% endfor %}
+          </select>
+          <span class="field__err" id="{{ form_id }}-serv-err">Selecione o serviço desejado.</span>
+        </div>
+        <div class="field">
+          <label for="{{ form_id }}-cidade">Cidade / bairro</label>
+          <input type="text" id="{{ form_id }}-cidade" name="cidade" placeholder="Ex.: Santa Maria – Camobi">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="{{ form_id }}-det">Resumo do que você precisa</label>
+        <textarea id="{{ form_id }}-det" name="detalhes" placeholder="Conte sobre o imóvel, terreno, reforma ou dúvida principal."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field__check">
+          <input type="checkbox" name="consentimento" required aria-describedby="{{ form_id }}-cons-err">
+          <span>Concordo em compartilhar estas informações para receber o retorno da Base Jr., conforme a <a href="{{ B }}politica-de-privacidade.html" style="color:var(--bj-blue-aa)">Política de Privacidade</a>.</span>
+        </label>
+        <span class="field__err" id="{{ form_id }}-cons-err">Marque o aceite para continuar.</span>
+      </div>
+
+      <div class="form-alert" data-form-alert role="alert"></div>
+
+      <div>
+        <button type="submit" class="btn btn--cta btn--lg" style="width:100%">
+          {% if S.form_endpoint %}Solicitar orçamento {{ icon('arrow') }}{% else %}Gerar resumo para WhatsApp / e-mail {{ icon('arrow') }}{% endif %}
+        </button>
+      </div>
+    </div>
+
+    <div class="form-handoff" data-form-handoff hidden aria-live="polite">
+      <div>
+        <strong style="display:block;color:var(--ink);margin-bottom:4px">Resumo pronto — escolha como enviar</strong>
+        <p class="muted" style="font-size:.82rem;margin:0">Conferiu os dados? Clique abaixo para enviar seu briefing preenchido diretamente à equipe pelo WhatsApp ou e-mail.</p>
+      </div>
+      <pre class="form-handoff__summary" data-handoff-summary></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn--wa" data-handoff-wa href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener">{{ icon('wa') }} Enviar pelo WhatsApp</a>
+        <a class="btn btn--outline" data-handoff-mail href="mailto:{{ S.email }}">{{ icon('mail') }} Enviar por e-mail</a>
+      </div>
+    </div>
+  </form>
+</div>
+{%- endmacro %}
+
+{# Faixa humana final eq27 — Azul-Marinho institucional #122942 + Emblema + Integrante real + CTA Laranja #}
+{% macro closing_cta(title='Gente de verdade por trás de cada projeto', body='Estudantes da UFSM projetam e profissionais registrados assinam. Retorno inicial em até 24h úteis.', img='projetos/integrante-base.webp', alt='Integrante da Base Jr. sorrindo com a camiseta oficial da empresa', w=560, h=798, wa_msg=None, extra_href=None, extra_label=None, grupo=False, section_id='fechamento', show_sec=True) -%}
+<section class="eq27{{ ' eq27--grupo' if grupo }}" id="{{ section_id }}" aria-labelledby="eq-titulo">
+  <div class="w11 eq27__grid">
+    <div class="eq27__arte">
+      <svg class="eq27__marca" viewBox="0 0 675 697" aria-hidden="true"><path fill="#FFFFFF" d="M511 0 L0 148 L1 165 L506 19 L657 157 L656 206 L462 112 L1 213 L1 294 L401 244 L419 245 L657 292 L657 342 L1 342 L2 421 L261 471 L649 424 L658 425 L658 472 L656 474 L218 570 L202 565 L1 466 L1 548 L164 697 L675 550 L675 533 L169 678 L18 540 L18 495 L20 494 L214 588 L674 487 L674 405 L267 455 L18 406 L18 359 L674 359 L673 277 L414 227 L18 274 L18 228 L20 226 L458 130 L475 136 L674 233 L674 149Z"/></svg>
+      <img class="eq27__pessoa" src="{{ B }}assets/img/{{ img }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async">
+    </div>
+    <div class="eq27__t">
+      <h2 id="eq-titulo">{{ title }}</h2>
+      <p>{{ body }}</p>
+      <div class="eq27__acoes">
+        <a class="btn btn--cta btn--lg" href="{{ wa(wa_msg or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="closing_cta">{{ icon('wa') }} Falar com a equipe</a>
+        {% if show_sec %}<a class="btn btn--glass btn--lg" href="{{ extra_href or (B ~ 'contato.html') }}" data-track="cta" data-track-loc="closing_cta_sec">{{ extra_label or 'Preencher briefing' }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

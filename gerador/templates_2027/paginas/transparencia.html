@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="tr-titulo">
+  <div class="w11">
+    {{ ui.breadcrumb([('Sobre nós', B ~ 'sobre.html'), ('Transparência', None)]) }}
+    <h1 id="tr-titulo">Transparência institucional</h1>
+    <p class="page-top__lead">Dados verificados, base legal (Lei nº 13.267/2016), vínculo com a UFSM e solicitação de documentos.</p>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px">
+  <div class="w11 two-col">
+    <div class="card-box">
+      <h2>Quem somos, no papel</h2>
+      <table class="data-table">
+        <tbody>
+          <tr><th scope="row">Organização</th><td>Base Júnior (Base Jr.) — Empresa Júnior de Engenharia Civil e Arquitetura</td></tr>
+          <tr><th scope="row">Natureza jurídica</th><td>Associação civil sem fins lucrativos (Lei Federal nº 13.267/2016)</td></tr>
+          {% if S.razao_social %}<tr><th scope="row">Razão social</th><td>{{ S.razao_social }}</td></tr>{% endif %}
+          {% if S.cnpj %}<tr><th scope="row">CNPJ</th><td>{{ S.cnpj }}</td></tr>{% endif %}
+          <tr><th scope="row">Vínculo UFSM</th><td>Cursos de Engenharia Civil e Arquitetura e Urbanismo (Plano Acadêmico, Resolução nº 130/2023)</td></tr>
+          <tr><th scope="row">Endereço</th><td>{{ S.endereco_curto }}, Santa Maria – RS, CEP {{ S.cep }}</td></tr>
+          <tr><th scope="row">Contato oficial</th><td><a href="mailto:{{ S.email }}" style="color:var(--bj-blue-aa)">{{ S.email }}</a> · {{ S.whatsapp_fmt }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid;gap:20px">
+      <div class="card-box card-box--tint">
+        <h3>Associação sem fins lucrativos</h3>
+        <p class="muted" style="font-size:var(--fs-sm)">Conforme a Lei nº 13.267/2016 e o estatuto vigente, a Base Jr. não distribui resultados entre membros: os recursos mantêm a estrutura e são reinvestidos na formação dos estudantes da UFSM.</p>
+      </div>
+      <div class="card-box card-box--tint">
+        <h3>Estatuto, cartão CNPJ e relatórios</h3>
+        <p class="muted" style="font-size:var(--fs-sm)">Os downloads diretos estão em atualização pela gestão vigente. Para solicitar documentação oficial para contratação ou parceria:</p>
+        <div style="margin-top:14px">
+          <a class="btn btn--cta" href="mailto:{{ S.email }}?subject=Documenta%C3%A7%C3%A3o%20institucional%20%E2%80%94%20Base%20Jr.">{{ ui.icon('mail') }} Solicitar via {{ S.email }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

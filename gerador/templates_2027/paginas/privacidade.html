@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="priv-titulo">
+  <div class="w11--narrow">
+    {{ ui.breadcrumb([('Política de Privacidade', None)]) }}
+    <h1 id="priv-titulo">Política de Privacidade</h1>
+    <p class="page-top__lead">Como a Base Jr. trata os dados pessoais compartilhados neste site (LGPD — Lei nº 13.709/2018).</p>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px">
+  <div class="w11--narrow prose">
+    <p class="muted" style="font-size:var(--fs-sm)">Documento institucional sujeito a revisão jurídica periódica pela gestão vigente da Base Jr. Solicitações sobre dados pessoais: <a href="mailto:{{ S.email }}">{{ S.email }}</a>.</p>
+    <h2>1. Controladora dos dados</h2>
+    <p><strong>Base Júnior (Base Jr.)</strong> — Empresa Júnior de Engenharia Civil e Arquitetura vinculada à Universidade Federal de Santa Maria (UFSM){% if S.cnpj %}, CNPJ {{ S.cnpj }}{% endif %}, com sede em {{ S.endereco_curto }}, Santa Maria – RS, CEP {{ S.cep }}, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+    <h2>2. Quais dados tratamos</h2>
+    <table class="data-table">
+      <thead><tr><th>Dado</th><th>Finalidade</th><th>Base legal (LGPD)</th></tr></thead>
+      <tbody>
+        <tr><td>Nome, WhatsApp, e-mail, cidade e resumo do projeto</td><td>Realizar o retorno inicial e elaborar proposta sob solicitação</td><td>Procedi&shy;mentos preliminares a contrato (art. 7º, V) e consentimento (art. 7º, I)</td></tr>
+        <tr><td>Preferência de tema e escolha de cookies</td><td>Armazena&shy;mento local funcional no navegador</td><td>Funciona&shy;lidade estrita</td></tr>
+        <tr><td>Cookies analíticos (quando ativados)</td><td>Métricas agregadas de navegação, somente após aceite</td><td>Consenti&shy;mento (art. 7º, I)</td></tr>
+      </tbody>
+    </table>
+    {% if S.form_endpoint %}
+    <p>Ao enviar o formulário, registramos também a página usada, a origem do acesso (quando o link traz essa informação), a estimativa da calculadora, se você a fez, e o seu aceite.{% if 'script.google.com' in S.form_endpoint %} O registro fica em uma planilha do Google, que pode armazenar dados fora do Brasil.{% endif %}{% if S.form_retencao %} Guardamos esses pedidos por {{ S.form_retencao }}.{% endif %}</p>
+    {% endif %}
+    <h2 id="cookies">3. Cookies</h2>
+    <p>Cookies analíticos ficam desativados por padrão (Google Consent Mode v2) e só são ativados caso você clique em “Aceitar”. Você pode alterar sua escolha a qualquer momento pelo botão “Preferências de cookies” no rodapé.</p>
+    <h2>4. Compartilhamento</h2>
+    <p>Não comercializamos dados pessoais. Dados estritamente necessários podem ser compartilhados com profissionais parceiros legalmente habilitados (arquiteto/CAU e engenheiro/CREA) na execução do projeto contratado, provedores técnicos de operação do site e órgãos públicos quando autorizado para aprovação ou regularização.</p>
+    <h2>5. Direitos do titular</h2>
+    <p>Você pode solicitar acesso, correção, revogação de consentimento ou eliminação dos seus dados pelo e-mail <a href="mailto:{{ S.email }}">{{ S.email }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

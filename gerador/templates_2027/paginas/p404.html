@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="e404-titulo">
+  <div class="w11--narrow">
+    <h1 id="e404-titulo">Página não encontrada.</h1>
+    <p class="page-top__lead">O endereço acessado pode ter mudado ou não existe mais.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+      <a class="btn btn--cta" href="{{ B }}index.html">Ir para o início {{ ui.icon('arrow') }}</a>
+      <a class="btn btn--outline" href="{{ B }}portfolio.html">Ver portfólio</a>
+      <a class="btn btn--outline" href="{{ B }}contato.html">Contato</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

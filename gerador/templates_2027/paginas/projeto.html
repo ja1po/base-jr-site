@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set sv_ = SV[pj.servico] %}
+{% set tipo = pj.label if pj.label != 'Depois' else 'Interiores' %}
+
+<section class="page-top" aria-labelledby="pj-titulo">
+  <div class="w11 two-col" style="align-items:end">
+    <div>
+      {{ ui.breadcrumb([('Portfólio', B ~ 'portfolio.html'), (pj.titulo, None)]) }}
+      <h1 id="pj-titulo">{{ pj.titulo }}</h1>
+      <p class="page-top__lead">{{ pj.resumo }}</p>
+    </div>
+    <div class="card-box card-box--tint">
+      <table class="data-table" style="margin:0">
+        <tbody>
+          <tr><th scope="row">Serviço</th><td><a href="{{ B }}{{ sv_.slug }}.html" style="color:var(--bj-blue-aa);font-weight:600">{{ sv_.menu }}</a></td></tr>
+          <tr><th scope="row">Temas</th><td>{{ pj.tags | join(' · ') }}</td></tr>
+          <tr><th scope="row">Material</th><td>{% if antes %}Renderização 3D + foto real do local (antes){% else %}Renderização 3D do projeto{% endif %}</td></tr>
+          <tr><th scope="row">Localização</th><td>{{ pj.bairro or 'Santa Maria – RS' }}</td></tr>
+          {% if pj.avaliacao %}<tr><th scope="row">Satisfação</th><td>{{ pj.avaliacao }}</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px" aria-label="Imagens do projeto">
+  <div class="w11">
+    {% if antes %}
+    <div class="ba-box" data-bat>
+      <div class="filters" role="group" aria-label="Atalhos de comparação antes e depois">
+        <button type="button" class="filter-btn" data-ba-preset="0" aria-pressed="false">Proposta (Render 3D)</button>
+        <button type="button" class="filter-btn" data-ba-preset="50" aria-pressed="true">Comparar (arraste)</button>
+        <button type="button" class="filter-btn" data-ba-preset="100" aria-pressed="false">Foto do local (Antes)</button>
+      </div>
+      <div class="bat__frame">
+        <div class="bat__pane" data-bat-pane="depois">
+          {{ ui.pic(depois[0], IMG_ALT.get(depois[0], pj.titulo), '100vw', eager=True) }}
+        </div>
+        <div class="bat__pane" data-bat-pane="antes">
+          {{ ui.pic(antes, IMG_ALT.get(antes, pj.titulo), '100vw', eager=False) }}
+        </div>
+        <div class="bat__line" aria-hidden="true">
+          <span class="bat__bar"></span>
+          <span class="bat__knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        </div>
+        <span class="bat__tag bat__tag--a" aria-hidden="true">Antes (foto)</span>
+        <span class="bat__tag bat__tag--d" aria-hidden="true">Projeto 3D</span>
+        <input type="range" class="bat__range" min="0" max="100" step="1" value="50" aria-label="Comparar foto de antes com a proposta 3D">
+      </div>
+    </div>
+    {% else %}
+    <figure class="pj-hero-fig" style="margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--elev-1);background:var(--card)">
+      {{ ui.pic(depois[0], IMG_ALT.get(depois[0], pj.titulo), '100vw', eager=True) }}
+    </figure>
+    {% endif %}
+
+    {% if depois[1:] %}
+    <div class="two-col" style="margin-top:22px">
+      {% for img in depois[1:] %}
+      <figure style="margin:0;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--elev-1);background:var(--card)">
+        {{ ui.pic(img, IMG_ALT.get(img, pj.titulo), '(min-width: 860px) 48vw, 100vw') }}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <p class="note-box">
+      <strong>Nota técnica:</strong> as perspectivas apresentadas são renderizações 3D para visualização espacial e de acabamentos{% if antes %}; a foto “antes” foi registrada no local (com pessoas e placas desfocadas para privacidade){% endif %}.
+    </p>
+  </div>
+</section>
+
+{% if caso %}
+<section class="s11 s11--tint" aria-labelledby="cs-titulo">
+  <div class="w11">
+    <h2 id="cs-titulo" style="font-size:var(--fs-h2s);margin-bottom:24px">{{ caso.titulo }}</h2>
+    <div class="three-col">
+      <div class="card-box"><h3>Pedido</h3><p class="muted" style="margin:0">{{ caso.problema }}</p></div>
+      <div class="card-box"><h3>Solução</h3><p class="muted" style="margin:0">{{ caso.solucao }}</p></div>
+      <div class="card-box"><h3>Resultado</h3><p class="muted" style="margin:0">{{ caso.resultado }}</p></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if pj.depoimento %}
+{% set d = DEP[pj.depoimento] %}
+<section class="s11" aria-label="Depoimento do cliente">
+  <div class="w11--narrow">
+    <div class="card-box card-box--tint">
+      <blockquote style="margin:0 0 18px;font-size:var(--fs-q);font-weight:600;line-height:1.3;color:var(--ink)">“{{ d.texto }}”</blockquote>
+      <p style="margin:0"><strong>{{ d.nome }}</strong> · <span class="muted">{{ d.servico }}</span></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="s11 s11--tint" aria-labelledby="rel-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split" style="margin-bottom:24px">
+      <div><h2 id="rel-titulo" style="font-size:var(--fs-h3x)">Outros projetos</h2></div>
+      <a class="ln11" href="{{ B }}portfolio.html">Ver portfólio completo {{ ui.icon('arrow') }}</a>
+    </header>
+    <div class="archive-grid">
+      {% for q in relacionados %}
+      <article class="archive-card">
+        <a class="archive-card__link" href="{{ B }}projetos/{{ q.id }}.html">
+          <div class="archive-card__thumb">
+            {{ ui.pic(q.imgs[0], q.alts[0], '(min-width: 960px) 33vw, 100vw') }}
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__cat">{{ q.label if q.label != 'Depois' else 'Interiores' }}</span>
+            <h3 class="archive-card__title">{{ q.titulo }}</h3>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ui.closing_cta(
+  ('Quer um ' ~ sv_.menu|lower ~ ' como este?') if sv_.menu|lower is search('^projeto') else ('Quer um projeto de ' ~ sv_.menu|lower ~ ' como este?'),
+  'Conte o que você precisa. Retorno inicial em até 24h úteis.',
+  'projetos/integrante-base.webp',
+  'Integrante da Base Jr. com camiseta oficial',
+  560, 798,
+  page.wa or sv_.wa
+) }}
+{% endblock %}

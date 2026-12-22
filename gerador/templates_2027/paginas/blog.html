@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="blog-titulo">
+  <div class="w11">
+    {{ ui.breadcrumb([('Blog', None)]) }}
+    <h1 id="blog-titulo">Guias para construir, reformar e regularizar em Santa Maria</h1>
+    <p class="page-top__lead">Conteúdo técnico em linguagem simples, com base em normas ABNT e referências oficiais do RS.</p>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:8px">
+  <div class="w11">
+    {# POSTS chega ordenado por data (build.py): o mais recente vira o destaque sozinho #}
+    {% macro capa(p, sizes, eager=False) %}
+    {% if p.img %}
+    <div class="bl27__img">{{ ui.pic(p.img, IMG_ALT.get(p.img, p.titulo), sizes, eager=eager) }}</div>
+    {% else %}
+    <div class="bl27__img bl27__img--tipo" aria-hidden="true">{{ ui.brand_pattern() }}<span>{{ p.cat }}</span></div>
+    {% endif %}
+    {% endmacro %}
+    {% macro ficha(p) %}
+    <p class="bl27__ficha"><strong>{{ p.autor or 'Equipe Base Jr. (UFSM)' }}</strong><span><time datetime="{{ p.data }}">{{ p.data_fmt }}</time> · {{ p.leitura }} de leitura</span></p>
+    {% endmacro %}
+    {% set d = POSTS[0] %}
+    <article class="bl27__dest">
+      {{ capa(d, '(min-width: 960px) 760px, 100vw', True) }}
+      <div class="bl27__t">
+        <p class="bl27__cat">Mais recente · {{ d.cat }}</p>
+        <h2><a href="blog/{{ d.slug }}.html" data-track="cta" data-track-loc="blog_destaque">{{ d.titulo }}</a></h2>
+        <p class="bl27__resumo">{{ d.resumo }}</p>
+        {{ ficha(d) }}
+      </div>
+    </article>
+
+    <h2 class="bl27__mais">Mais guias</h2>
+    <div class="bl27__grade">
+      {% for p in POSTS[1:] %}
+      <article class="bl27__item">
+        {{ capa(p, '(min-width: 960px) 600px, (min-width: 640px) 50vw, 100vw') }}
+        <div class="bl27__t">
+          <p class="bl27__cat">{{ p.cat }}</p>
+          <h3><a href="blog/{{ p.slug }}.html" data-track="cta" data-track-loc="blog_grade">{{ p.titulo }}</a></h3>
+          <p class="bl27__resumo">{{ p.resumo }}</p>
+          {{ ficha(p) }}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="tools-row" style="margin-top:clamp(40px,5vw,64px)">
+      <a class="tool-card" href="calculadora-custo-de-obra.html">
+        <div><strong>Estimativa CUB-RS</strong><span>Quanto custa construir em Santa Maria pelo Sinduscon-RS.</span></div>
+        {{ ui.icon('arrow') }}
+      </a>
+      <a class="tool-card" href="checklist-antes-de-construir.html">
+        <div><strong>Checklist antes de construir (PDF)</strong><span>Os 10 passos essenciais antes de iniciar sua obra.</span></div>
+        {{ ui.icon('arrow') }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

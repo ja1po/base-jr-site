@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block preload %}
+{{ ui.preload_capa('fabricia-sala-1') }}
+{% endblock %}
+
+{% block content %}
+{{ ui.capa_int(
+  'fabricia-sala-1',
+  'Projetos desenvolvidos pela Base Jr.',
+  'Casas, reformas, interiores e espaços comerciais desenvolvidos em Santa Maria.',
+  None,
+  'pt-titulo',
+  '50% 50%',
+  'Explorar projetos',
+  '#galeria'
+) }}
+
+<section class="s11" id="galeria" aria-labelledby="grid-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split" style="margin-bottom:24px">
+      <div>
+        <h2 id="grid-titulo">Portfólio completo</h2>
+      </div>
+      <span class="muted" style="font-size:var(--fs-sm);font-weight:600" data-archive-count aria-live="polite">{{ PROJETOS|length }} projetos</span>
+    </header>
+
+    <div class="archive-bar">
+      <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
+        <button type="button" class="filter-btn" data-filter-btn="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter-btn="residencial" aria-pressed="false">Residencial</button>
+        <button type="button" class="filter-btn" data-filter-btn="reforma" aria-pressed="false">Reforma e interiores</button>
+        <button type="button" class="filter-btn" data-filter-btn="comercial" aria-pressed="false">Comercial</button>
+      </div>
+      <div class="filters" role="group" aria-label="Modo de visualização">
+        <button type="button" class="filter-btn" data-view-btn="grade" aria-pressed="true">Galeria</button>
+        <button type="button" class="filter-btn" data-view-btn="lista" aria-pressed="false">Lista técnica</button>
+      </div>
+    </div>
+
+    <div class="archive-grid" data-archive data-view="grade">
+      {% for p in PROJETOS %}
+      {% set sv_ = SV[p.servico] %}
+      {% set cover = p.imgs[0] %}
+      {% set has_before = p.imgs | select('search', 'antes') | list | length > 0 %}
+      {% set status_label = 'Antes e depois · 3D' if has_before else 'Renderização 3D' %}
+      {% set mz = MOSAICO[p.id] %}
+      {% set nome, _, compl = p.titulo.partition(' — ') %}
+      <article class="archive-card{{ ' is-larga' if mz.todos.larga }}" data-archive-item data-cat="{{ p.cat }}" style="--ga:{{ mz.todos.area }}"{% for f, m in mz.items() %} data-mz-{{ f }}="{{ m.area }}|{{ m.larga }}"{% endfor %}>
+        <a class="archive-card__link" href="projetos/{{ p.id }}.html" data-track="cta" data-track-loc="portfolio_mosaico">
+          <div class="archive-card__thumb">
+            {{ ui.pic(cover, p.alts[0], '(min-width: 960px) 900px, 100vw' if mz.todos.grande else '(min-width: 960px) 640px, 100vw') }}
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__cat">{{ p.label if p.label != 'Depois' else 'Interiores' }} · {{ status_label }}</span>
+            <h3 class="archive-card__title">{{ nome }}{% if compl %}<span class="archive-card__compl"> — {{ compl }}</span>{% endif %}</h3>
+            <p class="archive-card__desc">{{ p.resumo }}</p>
+          </div>
+        </a>
+        <div class="archive-card__bar">
+          <a class="ln11 archive-card__ver" href="projetos/{{ p.id }}.html" data-track="cta" data-track-loc="portfolio_lista">Ver projeto {{ ui.icon('arrow') }}</a>
+          <button type="button" class="filter-btn archive-card__zoom"
+            data-lb-open
+            data-lb-src="assets/img/projetos/{{ cover }}-{{ IMG[cover].widths[-1] }}.webp"
+            data-lb-alt="{{ p.alts[0] }}"
+            data-lb-title="{{ p.titulo }}"
+            data-lb-meta="{{ status_label }} · {{ sv_.menu }}"
+            data-lb-href="projetos/{{ p.id }}.html"
+            aria-label="Ampliar imagem: {{ nome }}">{{ ui.icon('expand') }}<span>Ampliar</span></button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="note-box">
+      <strong>Nota:</strong> as perspectivas são renderizações 3D de projeto; nos trabalhos marcados como “Antes e depois”, o “antes” é fotografia real do local.
+    </p>
+  </div>
+
+  <dialog class="g27__lb" data-lightbox aria-label="Imagem ampliada">
+    <figure>
+      <img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+      <figcaption>
+        <span><strong data-lb-title style="display:block"></strong><span data-lb-meta style="font-size:.82rem;color:rgba(255,255,255,.78)"></span></span>
+        <a class="btn btn--cta btn--sm" data-lb-link data-track="cta" data-track-loc="portfolio_lightbox" href="#">Abrir estudo do projeto {{ ui.icon('arrow') }}</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="g27__x" data-lb-close aria-label="Fechar">{{ ui.icon('close') }}</button>
+  </dialog>
+</section>
+
+{{ ui.closing_cta(
+  'O próximo projeto do portfólio pode ser o seu',
+  'Conte o que você precisa construir, reformar ou regularizar. Retorno em até 24h úteis.',
+  'projetos/integrante-membro.webp',
+  'Integrante da Base Jr. sorrindo com a camiseta da empresa',
+  600, 733,
+  page.wa or S.wa_padrao
+) }}
+{% endblock %}

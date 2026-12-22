@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% block preload %}
+{{ ui.preload_capa('equipe-escadaria') }}
+{% endblock %}
+
+{% block content %}
+{{ ui.capa_int(
+  'equipe-escadaria',
+  'Transformar conhecimento em desenvolvimento',
+  'Desde 2012, estudantes de Engenharia Civil e Arquitetura e Urbanismo da UFSM desenvolvem projetos reais para Santa Maria, com revisão profissional.',
+  None,
+  'sb-titulo',
+  '50% 38%',
+  'Ver portfólio',
+  'portfolio.html'
+) }}
+
+<section class="s11 s11--nums" aria-label="A Base Jr. em números">
+  <div class="w11">
+    <dl class="nm11__list">
+      <div class="nm11__i"><dt>de atuação na UFSM</dt><dd><span>14</span><span class="nm11__s"> anos</span></dd></div>
+      <div class="nm11__i"><dt>projetos entregues</dt><dd><span>150</span><span class="nm11__s">+</span></dd></div>
+      <div class="nm11__i"><dt>estudantes por ano</dt><dd><span>50</span><span class="nm11__s">+</span></dd></div>
+      <div class="nm11__i"><dt>reinvestidos na formação</dt><dd><span>100</span><span class="nm11__s">%</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+{# Movimento Empresa Júnior (MEJ), base legal e impacto na UFSM #}
+<section class="s11 s11--tint" id="mej" aria-labelledby="mej-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="mej-titulo">O Movimento Empresa Júnior e nossa base legal</h2>
+      <p class="hd11__sub">Nascido na França nos anos 1960 e presente no Brasil desde 1988, o Movimento Empresa Júnior (MEJ) aproxima a universidade pública das demandas reais da sociedade por meio da prática empreendedora.</p>
+    </header>
+
+    <div class="three-col">
+      <article class="card-box">
+        <h3>Lei Federal nº 13.267/2016</h3>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">Regulamenta as empresas juniores no Brasil (Arts. 2º e 5º): associações civis sem fins lucrativos geridas por graduandos, com trabalho voluntário (Lei nº 9.608/1998), finalidade educacional e <strong>100% da receita reinvestida</strong> na formação técnica e estrutura da organização.</p>
+      </article>
+      <article class="card-box">
+        <h3>Brasil Júnior e FEJERS</h3>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">Integramos a rede representada nacionalmente pela Confederação Brasileira de Empresas Juniores (Brasil Júnior) e no Rio Grande do Sul pela FEJERS (atuando desde 2000), compartilhando cultura de governança, postura empreendedora e compromisso com resultados.</p>
+      </article>
+      <article class="card-box">
+        <h3>UFSM e impacto em Santa Maria</h3>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">Vinculada aos cursos de Engenharia Civil e Arquitetura e Urbanismo (Resolução UFSM nº 130/2023), com sede no Centro de Tecnologia e conexão ao InovaTec UFSM, a Base Jr. transforma conhecimento acadêmico em projetos acessíveis para famílias e negócios locais.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# Propósito, Missão, Visão, Posicionamento e 4 Valores na Prática (Brandbook Oficial) #}
+<section class="brand-panel grain mej-brand" id="valores" aria-labelledby="brand-missao-titulo">
+  <div class="w11">
+    <h2 id="brand-missao-titulo" class="mej-brand__quote" style="max-width:22ch">Jovem no pensamento, técnica na execução e comprometida com a transformação.</h2>
+    <p style="max-width:62ch">Nosso posicionamento une formação acadêmica na UFSM, protagonismo estudantil e acompanhamento técnico profissional para entregar soluções que transformam pessoas e espaços.</p>
+
+    <div class="three-col" style="margin-top:28px">
+      <div class="mej-brand__card">
+        <h3>Propósito</h3>
+        <p>Transformar conhecimento em desenvolvimento para pessoas e sociedade.</p>
+      </div>
+      <div class="mej-brand__card">
+        <h3>Missão</h3>
+        <p>Desenvolver pessoas e transformar realidades por meio de projetos de Engenharia Civil e Arquitetura, conectando academia, inovação e prática.</p>
+      </div>
+      <div class="mej-brand__card">
+        <h3>Visão</h3>
+        <p>Ser referência em formação empreendedora e soluções em Engenharia Civil e Arquitetura pela excelência dos projetos e impacto positivo.</p>
+      </div>
+    </div>
+
+    <div class="mej-values">
+      <h3 class="mej-values__title">Nossos valores na prática</h3>
+      <div class="four-col">
+        <div class="mej-brand__card">
+          <h4>Entusiasmo e protagonismo</h4>
+          <p>Estudantes assumem desafios reais de gestão e projeto desde a graduação, conduzindo cada entrega com energia e autonomia.</p>
+        </div>
+        <div class="mej-brand__card">
+          <h4>Colaboração multidisciplinar</h4>
+          <p>Engenharia Civil e Arquitetura trabalham juntas desde o briefing, integrando conforto, função e viabilidade técnica.</p>
+        </div>
+        <div class="mej-brand__card">
+          <h4>Responsabilidade e rigor técnico</h4>
+          <p>Cada entrega segue normas técnicas vigentes e passa por revisão e assinatura (RRT/ART) de profissionais habilitados.</p>
+        </div>
+        <div class="mej-brand__card">
+          <h4>Transparência e acessibilidade</h4>
+          <p>Escopo, prazo e investimento claros por escrito — com recursos reinvestidos na educação para viabilizar projetos de qualidade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="ft-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--split">
+      <div>
+        <h2 id="ft-titulo">Uma equipe que se renova. Um padrão que permanece.</h2>
+      </div>
+      <a class="ln11" href="{{ S.instagram }}" target="_blank" rel="noopener">Acompanhar no Instagram {{ ui.icon('arrow') }}</a>
+    </header>
+
+    <div class="gestoes-grid">
+      {% for g in GESTOES %}
+      <figure>
+        {{ ui.pic(g.img, g.alt, '(min-width: 768px) 33vw, 100vw') }}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint" aria-labelledby="hist-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="hist-titulo">14 anos construindo história na UFSM</h2>
+    </header>
+    <ol class="hs11__list" role="list">
+      <li><strong>2012</strong><p>Estudantes de Engenharia Civil fundam a Base Jr., iniciando com regularizações de imóveis.</p></li>
+      <li><strong>2016</strong><p>Arquitetura e Urbanismo integra a empresa júnior, consolidando a atuação multidisciplinar.</p></li>
+      <li><strong>2023</strong><p>A UFSM aprova o plano acadêmico institucional da Base Jr. (Resolução nº 130/2023).</p></li>
+      <li><strong>Hoje</strong><p>Mais de 150 projetos entregues para famílias, empresas e instituições de Santa Maria e região.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s11" aria-labelledby="resp-sobre-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="resp-sobre-titulo">Quem acompanha tecnicamente nossos projetos</h2>
+    </header>
+    <div class="three-col">
+      <div class="card-box card-box--tint">
+        <h3>{{ RESP.gabriel.nome }}</h3>
+        <p class="muted" style="font-size:var(--fs-cap);font-weight:600;margin-bottom:8px">Arquitetura · RRT (CAU)</p>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">{{ RESP.gabriel.texto }}</p>
+      </div>
+      <div class="card-box card-box--tint">
+        <h3>{{ RESP.resoluto.nome }}</h3>
+        <p class="muted" style="font-size:var(--fs-cap);font-weight:600;margin-bottom:8px">Engenharia · ART (CREA)</p>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">{{ RESP.resoluto.papel }} · {{ RESP.resoluto.texto }}</p>
+      </div>
+      <div class="card-box card-box--tint">
+        <h3>{{ RESP.ufsm.nome }}</h3>
+        <p class="muted" style="font-size:var(--fs-cap);font-weight:600;margin-bottom:8px">Vínculo Universitário</p>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">{{ RESP.ufsm.texto }}</p>
+      </div>
+    </div>
+
+    <div class="note-box" id="faca-parte" style="margin-top:28px">
+      <strong>Estuda Engenharia Civil ou Arquitetura e Urbanismo na UFSM?</strong> Acompanhe os processos seletivos no <a href="{{ S.instagram }}" target="_blank" rel="noopener" style="color:var(--bj-blue-aa);font-weight:600">Instagram @oficialbasejr</a> ou acesse nossa <a href="transparencia.html" style="color:var(--bj-blue-aa);font-weight:600">Transparência Institucional</a>.
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint fq27" aria-labelledby="faq-sobre">
+  <div class="w11 fq27__grid">
+    <div class="fq27__t">
+      <h2 id="faq-sobre">Perguntas sobre a Base&nbsp;Jr.</h2>
+      <p><a href="transparencia.html">Ver dados de transparência →</a></p>
+    </div>
+    {{ ui.faq_list(FAQ_SOBRE_V27) }}
+  </div>
+</section>
+
+{{ ui.closing_cta(
+  'Tem um projeto em mente?',
+  'Conte o que você precisa. Retorno inicial em até 24h úteis.',
+  'projetos/integrante-trio.webp',
+  'Três integrantes da Base Jr. com capacetes de obra segurando a bandeira oficial',
+  1000, 794,
+  page.wa or S.wa_padrao,
+  'contato.html',
+  'Enviar briefing',
+  True
+) }}
+{% endblock %}

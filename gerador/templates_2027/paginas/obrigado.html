@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+{# Só afirma "registrado" quando o destino confirmou o pedido nesta sessão (ver sendLead em base27.js) #}
+<section class="page-top" data-thanks aria-label="Contato com a Base Jr.">
+  <div class="w11--narrow" id="obg-neutro">
+    <h1>Fale com a Base Jr.</h1>
+    <p class="page-top__lead">Conte o que você precisa pelo formulário ou chame a equipe no WhatsApp.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+      <a class="btn btn--cta btn--lg" href="contato.html">Preencher formulário {{ ui.icon('arrow') }}</a>
+      <a class="btn btn--outline btn--lg" href="{{ wa(S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="obrigado">{{ ui.icon('wa') }} Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="w11--narrow" id="obg-ok" hidden>
+    <h1>Solicitação registrada com sucesso.</h1>
+    <p class="page-top__lead">Obrigado pelo contato com a Base Jr. Nossa equipe retornará em até 24 horas úteis.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+      <a class="btn btn--wa btn--lg" href="{{ wa(page.wa or 'Olá! Acabei de enviar meu briefing pelo site da Base Jr. e gostaria de adiantar o atendimento.') }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="obrigado">{{ ui.icon('wa') }} Adiantar no WhatsApp</a>
+      <a class="btn btn--outline btn--lg" href="portfolio.html">Ver portfólio</a>
+    </div>
+  </div>
+  <script>
+  (function(){var ok=location.hash==='#enviado';try{ok=ok||!!sessionStorage.getItem('bj_form_submitted');}catch(e){}
+  if(ok){document.getElementById('obg-neutro').hidden=true;document.getElementById('obg-ok').hidden=false;}})();
+  </script>
+</section>
+{% endblock %}

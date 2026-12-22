@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block preload %}
+{{ ui.preload_capa('amabile-area-gourmet') }}
+{% endblock %}
+
+{% block content %}
+{# ---------- 1. CAPA CINEMATOGRÁFICA h27 ---------- #}
+<section class="h27" aria-labelledby="h-titulo" data-h27 style="--h27-pos:50% 52%">
+  <figure class="h27__bg">
+    {{ ui.pic_capa('amabile-area-gourmet', 'Renderização 3D da área gourmet do Projeto Amabile desenvolvido pela Base Jr.') }}
+  </figure>
+  <div class="h27__veu" aria-hidden="true"></div>
+  <div class="h27__c">
+    <img class="h27__logo" src="{{ B }}assets/img/logo-base-jr-claro.svg" alt="Base Jr. — Engenharia Civil e Arquitetura" width="2075" height="697">
+    <h1 id="h-titulo" class="h27__t">Arquitetura e engenharia em Santa&nbsp;Maria</h1>
+    <p class="h27__lead">Projetos para construir, reformar ou regularizar seu imóvel — desenvolvidos na UFSM com revisão profissional.</p>
+    <div class="h27__acoes">
+      <a class="btn btn--cta btn--lg" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="hero">Pedir orçamento {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- 2. CLIENTES (LETREIRO LIMPO) ---------- #}
+<section class="s11 s11--clientes" id="clientes" aria-label="Quem já confiou na Base Jr.">
+  <div class="w11">
+    {{ ui.client_marquee() }}
+  </div>
+</section>
+
+{# ---------- 3. SERVIÇOS + GALERIA DE PROJETOS EM LARGURA TOTAL ---------- #}
+<section class="s11" id="servicos" aria-labelledby="sv-titulo">
+  <div class="w11">
+    <header class="hd11">
+      <h2 id="sv-titulo">Nossos serviços</h2>
+    </header>
+
+    <div class="ar11s--2">
+      <article class="ar11 ar11--cyan">
+        <div class="ar11__t">
+          <p class="ar11__rot">Projeto arquitetônico</p>
+          <h3><a href="projeto-de-casa.html" data-track="cta" data-track-loc="servicos_card">Projetamos o que vai ser construído.</a></h3>
+          <p class="ar11__curto">Planta, fachada e imagens 3D para visualizar tudo antes da obra.</p>
+          <ul class="sb16" role="list">
+            <li><a href="projeto-de-casa.html" data-track="cta" data-track-loc="servicos_card">Casa nova {{ ui.icon('arrow') }}</a></li>
+            <li><a href="reforma-e-interiores.html" data-track="cta" data-track-loc="servicos_card">Reforma e interiores {{ ui.icon('arrow') }}</a></li>
+            <li><a href="projeto-comercial.html" data-track="cta" data-track-loc="servicos_card">Comercial {{ ui.icon('arrow') }}</a></li>
+          </ul>
+        </div>
+        <div class="ar11__media">{{ ui.pic('casa-sandra-carlos-fachada', '', '(min-width: 860px) 48vw, 100vw') }}</div>
+      </article>
+
+      <article class="ar11 ar11--cinza">
+        <div class="ar11__t">
+          <p class="ar11__rot">Regularização e engenharia</p>
+          <h3><a href="regularizacao-de-imovel.html" data-track="cta" data-track-loc="servicos_card">Regularizamos o que já existe.</a></h3>
+          <p class="ar11__curto">Imóvel em dia na Prefeitura, além de elétrico e hidrossanitário.</p>
+          <ul class="sb16" role="list">
+            <li><a href="regularizacao-de-imovel.html" data-track="cta" data-track-loc="servicos_card">Regularizar imóvel {{ ui.icon('arrow') }}</a></li>
+            <li><a href="projeto-eletrico-e-hidrossanitario.html" data-track="cta" data-track-loc="servicos_card">Elétrico e hidrossanitário {{ ui.icon('arrow') }}</a></li>
+          </ul>
+        </div>
+        <div class="ar11__media">{{ ui.pic('stars-planta3d', '', '(min-width: 860px) 48vw, 100vw') }}</div>
+      </article>
+    </div>
+
+  </div>
+
+  <div class="pf-car" id="projetos" data-pf-car role="region" aria-roledescription="carrossel" aria-label="Projetos da Base Jr.">
+    <div class="w11 pf-car__head">
+      <h2>Projetos da nossa equipe</h2>
+      <div class="pf-car__ctrl">
+        <button type="button" class="pf-car__btn" data-pf-passo="-1" aria-label="Projetos anteriores">{{ ui.icon('arrow-left') }}</button>
+        <button type="button" class="pf-car__btn pf-car__btn--pausa" data-pf-pausa aria-label="Pausar movimento" hidden>{{ ui.icon('pause', 'i-pausar') }}{{ ui.icon('play', 'i-tocar') }}</button>
+        <button type="button" class="pf-car__btn" data-pf-passo="1" aria-label="Próximos projetos">{{ ui.icon('arrow') }}</button>
+      </div>
+    </div>
+    <div class="pf-car__vp" tabindex="0" role="group" aria-label="Galeria de projetos, role para o lado">
+      <ul class="pf-car__track" role="list">
+        {% for pid, img, alto in [('integrado','fabricia-sala-1',1), ('stars','stars-reuniao',0), ('savio','savio-quarto-1',0), ('cozinha','andreo-cozinha-1',0), ('sibrama','sibrama-depois',0), ('cleonice','cleonice-gourmet',1), ('serve-bem','serve-bem-salao',0), ('eleusa','eleusa-espera',0), ('lidia','lidia-sala-hq',0), ('silvania','silvania-cozinha-1',0), ('queijo-e-carne','queijo-e-carne-fachada',1), ('janaina','janaina-cozinha-1',0), ('amabile','amabile-cozinha-churrasqueira',0)] %}
+        {% set p = P[pid] %}
+        <li class="pf-car__item{{ ' pf-car__item--alto' if alto }}">
+          <a class="pf-car__card" href="projetos/{{ pid }}.html" data-track="cta" data-track-loc="home_projetos_carrossel">
+            {{ ui.pic(img, IMG_ALT.get(img, p.titulo), '(min-width: 925px) 67vw, 640px' if alto else '(min-width: 925px) 34vw, 320px') }}
+            <span class="ov27">
+              <span class="ov27__cat">{{ p.label if p.label != 'Depois' else 'Interiores' }}</span>
+              <strong>{{ p.titulo }}</strong>
+              <span class="ov27__ir">Ver projeto {{ ui.icon('arrow') }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="w11"><div class="pf-car__barra" data-pf-barra aria-hidden="true"><i></i></div></div>
+    <div class="w11 pf-car__foot">
+      <p class="pj11__nota">Perspectivas em renderização 3D desenvolvidas pela Base Jr.</p>
+      <a class="ln11" href="portfolio.html" data-track="cta" data-track-loc="home_portfolio">Ver todos os projetos {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- 4. QUEM NÓS SOMOS (FOTO LIVRE FUNDIDA NO LARANJA + FAIXA DE NÚMEROS) ---------- #}
+<section class="quem27" id="proposito" aria-labelledby="brand-titulo">
+  <div class="quem27__palco">
+    <figure class="quem27__bg">
+      {{ ui.pic('equipe-escadaria', 'Equipe da Base Jr. reunida em uma escadaria, com a bandeira da empresa ao centro', '(min-width: 860px) 64vw, 100vw') }}
+    </figure>
+    <div class="w11">
+      <div class="quem27__t">
+        <h2 id="brand-titulo">Quem nós somos</h2>
+        <p class="quem27__lead">Somos a empresa júnior de Engenharia Civil e Arquitetura da UFSM. Estudantes desenvolvem cada projeto com revisão técnica profissional (CAU/CREA).</p>
+        <a class="ln11 ln11--light" href="sobre.html" data-track="cta" data-track-loc="proposito_sobre">Conhecer nossa história {{ ui.icon('arrow') }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="quem27__faixa">
+    <div class="w11">
+      <dl class="quem27__nums" aria-label="A Base Jr. em números">
+        <div class="quem27__n"><dt>de atuação na UFSM</dt><dd>14<span class="quem27__s"> anos</span></dd></div>
+        <div class="quem27__n"><dt>projetos entregues</dt><dd>150<span class="quem27__s">+</span></dd></div>
+        <div class="quem27__n"><dt>estudantes por ano</dt><dd>50<span class="quem27__s">+</span></dd></div>
+        <div class="quem27__n quem27__n--frase"><dt>os recursos dos projetos na formação técnica dos nossos estudantes, que chegam mais preparados ao mercado</dt><dd>Reinvestimos</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+{# ---------- 5. DEPOIMENTOS pr29 (CARROSSEL EM LARGURA TOTAL, CARD ATIVO EM AZUL-MARINHO, NOTA SÓ QUANDO REGISTRADA) ---------- #}
+<section class="s11" id="depoimentos" aria-labelledby="pr-titulo">
+  <div class="w11">
+    <header class="hd11 hd11--center">
+      <h2 id="pr-titulo">O que dizem nossos clientes</h2>
+    </header>
+  </div>
+
+  {{ ui.pr29_testimonials(['lidia', 'pedro', 'eloes', 'gabriel']) }}
+
+  <div class="w11">
+    <p class="pr23__sig pr23__sig--center">Revisão técnica: Arq. Gabriel Munhoz (CAU) e Eng. Guilherme Lotito (CREA).</p>
+  </div>
+</section>
+
+{# ---------- 6. PERGUNTAS FREQUENTES fq27 (4 PERGUNTAS DIRETAS, FECHADAS POR PADRÃO) ---------- #}
+<section class="s11 s11--tint fq27" id="faq" aria-labelledby="faq-titulo">
+  <div class="w11 fq27__grid">
+    <div class="fq27__t">
+      <h2 id="faq-titulo">Perguntas frequentes</h2>
+      <p>Outra dúvida? <a href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="faq">Chame no WhatsApp</a> ou <a href="contato.html" data-track="cta" data-track-loc="faq_briefing">envie seu briefing</a>.</p>
+    </div>
+    {{ ui.faq_list(FAQ_HOME_V27) }}
+  </div>
+</section>
+
+{# ---------- 7. FAIXA HUMANA FINAL eq27 (1 CTA PRINCIPAL LIMPO) ---------- #}
+{{ ui.closing_cta(
+  'Gente de verdade por trás de cada projeto',
+  'Conte o que você precisa construir, reformar ou regularizar. Retorno inicial em até 24h úteis.',
+  'projetos/integrante-base.webp',
+  'Integrante da Base Jr. sorrindo, de braços cruzados, com a camiseta oficial da empresa',
+  560, 798,
+  page.wa or S.wa_padrao,
+  None,
+  None,
+  False,
+  'orcamento',
+  False
+) }}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="brand-panel grain mej-brand" style="margin-top:16px" aria-labelledby="ds-titulo">
+  <div class="w11">
+    <h1 id="ds-titulo" style="color:#FFFFFF;font-size:var(--fs-d);margin-bottom:14px">Brandbook &amp; Sistema Visual</h1>
+    <p style="max-width:58ch">Aplicação fiel do manual oficial da Base Jr.: CTAs primários em Laranja (#C84305 AA), White (#FFFFFF), presença institucional em Ciano (#00A5C5) e Azul-Marinho (#122942), Amarelo (#FFD000) em destaques pontuais, geometria moderadamente quadrada e 100% Montserrat local.</p>
+  </div>
+</section>
+
+<section class="s11">
+  <div class="w11">
+    <h2 style="font-size:var(--fs-h2s);margin-bottom:24px">Cores primárias, secundárias e neutros</h2>
+    <div class="three-col">
+      {% for cor in DS_CORES %}
+      <div class="card-box card-box--tint">
+        <div class="grain" style="height:72px;border-radius:var(--r-sm);background:{{ cor.hex }};border:1px solid var(--hair);margin-bottom:12px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <strong>{{ cor.nome }}</strong>
+          <span class="muted" style="font-size:.82rem;font-weight:700">{{ cor.hex }}</span>
+        </div>
+        <p class="muted" style="font-size:.84rem;margin:0 0 6px">{{ cor.uso }}</p>
+        <span style="font-size:.74rem;font-weight:600;color:var(--bj-blue-aa)">{{ cor.contraste }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="s11 s11--tint">
+  <div class="w11">
+    <h2 style="font-size:var(--fs-h3);margin-bottom:20px">Tipografia Montserrat &amp; Botões</h2>
+    <div style="display:grid;gap:16px;margin-bottom:28px">
+      <p style="font-size:var(--fs-d);font-weight:700;line-height:1.02;letter-spacing:-.04em;color:var(--ink);margin:0">Montserrat Bold — Display</p>
+      <p style="font-size:var(--fs-h2);font-weight:700;line-height:1.06;color:var(--ink);margin:0">Transformar conhecimento em desenvolvimento</p>
+      <p style="max-width:60ch;margin:0">Corpo em Montserrat Regular/Medium: jovem no pensamento, técnica na execução e comprometida com a transformação.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a class="btn btn--cta btn--lg" href="#!">Pedir orçamento {{ ui.icon('arrow') }}</a>
+      <a class="btn btn--outline btn--lg" href="#!">Secundário</a>
+      <a class="btn btn--wa btn--lg" href="#!">{{ ui.icon('wa') }} Confirmação WhatsApp</a>
+      <a class="ln11" href="#!">Link editorial {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

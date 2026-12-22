@@ -1,0 +1,235 @@
+{% import 'partials/ui.html' as ui with context %}<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t;try{t=localStorage.getItem('bj-tema')}catch(e){}if(t!=='escuro'&&t!=='claro'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t);document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');})()</script>
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if not PRODUCAO %}<meta name="robots" content="noindex, nofollow">{% elif page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+<link rel="canonical" href="{{ S.dominio }}/{{ page.canonical }}">
+<meta name="theme-color" content="#DD4C07">
+<meta property="og:type" content="{{ page.og_type or 'website' }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Base Jr.">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+{% if page.canonical != '404' %}<meta property="og:url" content="{{ S.dominio }}/{{ page.canonical }}">{% endif %}
+<meta property="og:image" content="{{ S.dominio }}/assets/img/og/{{ page.og or 'home' }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ B }}favicon.ico" sizes="48x48">
+<link rel="icon" href="{{ B }}assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ B }}assets/img/apple-touch-icon.png">
+<link rel="manifest" href="{{ B }}site.webmanifest">
+<link rel="preload" href="{{ B }}assets/fonts/montserrat-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ B }}assets/fonts/montserrat-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ B }}assets/fonts/montserrat-bold.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ B }}assets/css/base27.css?v={{ V }}">
+<script>
+window.BJ_CONFIG={{ CONFIG_JSON | safe }};window.BJ_CONFIG.base={{ B | tojson }};
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{var c=localStorage.getItem('bj_consent');if(c==='"granted"'||c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+</script>
+{% for sch in page.schema or [] %}<script type="application/ld+json">{{ sch | tojson }}</script>
+{% endfor %}
+</head>
+<body{% if page.service %} data-service="{{ page.service }}"{% endif %}>
+{% include 'partials/sprite.html' %}
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="header">
+  <div class="w11 header__bar">
+    <a class="header__logo" href="{{ B }}index.html" aria-label="Base Jr. — página inicial">
+      <img class="logo-light" src="{{ B }}assets/img/logo-base-jr.svg" alt="Base Jr. — Engenharia Civil e Arquitetura" width="125" height="42">
+      <img class="logo-dark" src="{{ B }}assets/img/logo-base-jr-claro.svg" alt="Base Jr. — Engenharia Civil e Arquitetura" width="125" height="42">
+    </a>
+
+    <nav class="mainnav" aria-label="Principal">
+      {% if page.og != 'home' %}<a href="{{ B }}index.html">Início</a>{% endif %}
+      <div class="dropdown" data-dropdown>
+        <button class="dropdown__btn" type="button" aria-expanded="false" aria-controls="dd-servicos">
+          Serviços {{ ui.icon('chevron') }}
+        </button>
+        <div class="dropdown__panel" id="dd-servicos">
+          <div>
+            <p class="dropdown__label">Projeto arquitetônico</p>
+            <div class="dropdown__list">
+              {% for sl in ['projeto-de-casa', 'reforma-e-interiores', 'projeto-comercial'] %}
+              {% set s = SV[sl] %}
+              <a class="dropdown__link" href="{{ B }}{{ s.slug }}.html">
+                {{ ui.icon(s.icone) }}
+                <span><strong>{{ s.menu }}</strong><small>{{ s.menu_desc }}</small></span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          <div>
+            <p class="dropdown__label">Regularização e engenharia</p>
+            <div class="dropdown__list">
+              {% for sl in ['regularizacao-de-imovel', 'projeto-eletrico-e-hidrossanitario'] %}
+              {% set s = SV[sl] %}
+              <a class="dropdown__link" href="{{ B }}{{ s.slug }}.html">
+                {{ ui.icon(s.icone) }}
+                <span><strong>{{ s.menu }}</strong><small>{{ s.menu_desc }}</small></span>
+              </a>
+              {% endfor %}
+            </div>
+            <p class="dropdown__label" style="margin-top:14px">Ferramentas</p>
+            <div class="dropdown__list">
+              <a class="dropdown__link" href="{{ B }}calculadora-custo-de-obra.html">
+                {{ ui.icon('calc') }}
+                <span><strong>Quanto custa construir</strong><small>Estimativa pelo CUB-RS</small></span>
+              </a>
+              <a class="dropdown__link" href="{{ B }}checklist-antes-de-construir.html">
+                {{ ui.icon('doc') }}
+                <span><strong>Checklist antes de construir</strong><small>PDF com os 10 passos</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="{{ B }}portfolio.html"{% if page.nav == 'portfolio' %} aria-current="page"{% endif %}>Portfólio</a>
+      <a href="{{ B }}sobre.html"{% if page.nav == 'sobre' %} aria-current="page"{% endif %}>Sobre nós</a>
+      <a href="{{ B }}blog.html"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ B }}contato.html"{% if page.nav == 'contato' %} aria-current="page"{% endif %}>Contato</a>
+    </nav>
+
+    <div class="header__right">
+      <a class="btn btn--cta fab27" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="header">
+        <span class="fab27__l">Pedir orçamento</span><span class="fab27__s">Orçamento</span>
+      </a>
+      <button class="tema23" type="button" data-tema-toggle aria-label="Alternar tema claro e escuro" title="Tema claro ou escuro">
+        <svg class="tema23__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="tema23__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav" data-menu-open>
+        {{ ui.icon('menu') }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mnav__top">
+    <a class="header__logo" href="{{ B }}index.html" aria-label="Base Jr. — página inicial">
+      <img class="logo-light" src="{{ B }}assets/img/logo-base-jr.svg" alt="Base Jr." width="114" height="38">
+      <img class="logo-dark" src="{{ B }}assets/img/logo-base-jr-claro.svg" alt="Base Jr." width="114" height="38">
+    </a>
+    <button class="menu-btn" type="button" aria-label="Fechar menu" data-menu-close style="display:inline-grid">{{ ui.icon('close') }}</button>
+  </div>
+  <div class="mnav__body">
+    {% if page.og != 'home' %}<a href="{{ B }}index.html">{{ ui.icon('house') }} Início</a>{% endif %}
+    <p class="mnav__label">Projeto arquitetônico</p>
+    <a href="{{ B }}projeto-de-casa.html">{{ ui.icon('house') }} Projeto de casa</a>
+    <a href="{{ B }}reforma-e-interiores.html">{{ ui.icon('roller') }} Reforma e interiores</a>
+    <a href="{{ B }}projeto-comercial.html">{{ ui.icon('store') }} Projeto comercial</a>
+    <p class="mnav__label">Regularização e engenharia</p>
+    <a href="{{ B }}regularizacao-de-imovel.html">{{ ui.icon('doc') }} Regularização de imóvel</a>
+    <a href="{{ B }}projeto-eletrico-e-hidrossanitario.html">{{ ui.icon('bolt') }} Elétrico e hidrossanitário</a>
+    <p class="mnav__label">Ferramentas e Base Jr.</p>
+    <a href="{{ B }}calculadora-custo-de-obra.html">{{ ui.icon('calc') }} Quanto custa construir (CUB-RS)</a>
+    <a href="{{ B }}checklist-antes-de-construir.html">{{ ui.icon('doc') }} Checklist antes de construir</a>
+    <a href="{{ B }}portfolio.html">Portfólio</a>
+    <a href="{{ B }}sobre.html">Sobre nós</a>
+    <a href="{{ B }}transparencia.html">Transparência</a>
+    <a href="{{ B }}blog.html">Blog</a>
+    <a href="{{ B }}contato.html">Contato</a>
+    <div class="mnav__ctas">
+      <a class="btn btn--cta btn--lg" href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="mnav">{{ ui.icon('wa') }} Pedir orçamento</a>
+      <a class="btn btn--outline btn--lg" href="{{ B }}contato.html" data-track="cta" data-track-loc="mnav_briefing">Preencher briefing</a>
+    </div>
+  </div>
+</div>
+
+<main id="conteudo">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <svg class="footer__mark" viewBox="0 0 675 697" aria-hidden="true"><path fill="currentColor" d="M511 0 L0 148 L1 165 L506 19 L657 157 L656 206 L462 112 L1 213 L1 294 L401 244 L419 245 L657 292 L657 342 L1 342 L2 421 L261 471 L649 424 L658 425 L658 472 L656 474 L218 570 L202 565 L1 466 L1 548 L164 697 L675 550 L675 533 L169 678 L18 540 L18 495 L20 494 L214 588 L674 487 L674 405 L267 455 L18 406 L18 359 L674 359 L673 277 L414 227 L18 274 L18 228 L20 226 L458 130 L475 136 L674 233 L674 149Z"/></svg>
+  <div class="w11">
+    <div class="inst5" aria-label="Base Jr., empresa júnior vinculada aos cursos de Engenharia Civil e de Arquitetura e Urbanismo da UFSM">
+      <div class="inst5__row">
+        <a class="inst5__item inst5__item--base" href="{{ B }}index.html" aria-label="Base Jr. — página inicial">
+          <img src="{{ B }}assets/img/logo-base-jr-claro.svg" alt="Base Jr. — Engenharia Civil e Arquitetura" width="132" height="44" loading="lazy">
+        </a>
+        {% for inst in INSTITUCIONAIS %}
+        {% if inst.url %}<a class="inst5__item" href="{{ inst.url }}" target="_blank" rel="noopener">{% else %}<span class="inst5__item">{% endif %}
+          <img class="{{ inst.cls or '' }}" src="{{ B }}assets/img/institucional/{{ inst.arquivo }}" alt="{{ inst.nome }}" width="{{ inst.w }}" height="56" loading="lazy">
+        {% if inst.url %}</a>{% else %}</span>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="footer__grid">
+      <div>
+        <p>Empresa júnior de Engenharia Civil e Arquitetura e Urbanismo da UFSM. Associação civil sem fins lucrativos (Lei nº 13.267/2016).</p>
+        <div class="footer__social">
+          <a href="{{ S.instagram }}" target="_blank" rel="noopener" aria-label="Instagram da Base Jr.">{{ ui.icon('instagram') }}</a>
+          <a href="{{ S.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn da Base Jr.">{{ ui.icon('linkedin') }}</a>
+          <a href="{{ S.facebook }}" target="_blank" rel="noopener" aria-label="Facebook da Base Jr.">{{ ui.icon('facebook') }}</a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer__h">Projeto arquitetônico</h2>
+        <ul role="list">
+          <li><a href="{{ B }}projeto-de-casa.html">Projeto de casa</a></li>
+          <li><a href="{{ B }}reforma-e-interiores.html">Reforma e interiores</a></li>
+          <li><a href="{{ B }}projeto-comercial.html">Projeto comercial</a></li>
+        </ul>
+        <h2 class="footer__h footer__h--2">Regularização e engenharia</h2>
+        <ul role="list">
+          <li><a href="{{ B }}regularizacao-de-imovel.html">Regularizar imóvel</a></li>
+          <li><a href="{{ B }}projeto-eletrico-e-hidrossanitario.html">Elétrico e hidrossanitário</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__h">Base Jr.</h2>
+        <ul role="list">
+          <li><a href="{{ B }}portfolio.html">Portfólio</a></li>
+          <li><a href="{{ B }}sobre.html">Sobre nós e MEJ</a></li>
+          <li><a href="{{ B }}transparencia.html">Transparência</a></li>
+          <li><a href="{{ B }}calculadora-custo-de-obra.html">Calculadora CUB-RS</a></li>
+          <li><a href="{{ B }}checklist-antes-de-construir.html">Checklist antes de construir</a></li>
+          <li><a href="{{ B }}blog.html">Blog</a></li>
+          <li><a href="{{ B }}sobre.html#faca-parte">Faça parte (estudantes UFSM)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__h">Fale com a gente</h2>
+        <ul class="footer__contact" role="list">
+          <li>{{ ui.icon('wa') }}<a href="{{ wa(page.wa or S.wa_padrao) }}" target="_blank" rel="noopener" data-track="whatsapp" data-track-loc="footer">WhatsApp {{ S.whatsapp_fmt }}</a></li>
+          <li>{{ ui.icon('phone') }}<a href="tel:{{ S.telefone }}">{{ S.whatsapp_fmt }}</a></li>
+          <li>{{ ui.icon('mail') }}<a href="mailto:{{ S.email }}">{{ S.email }}</a></li>
+          <li>{{ ui.icon('pin') }}<span>{{ S.endereco_curto }}<br>Santa Maria – RS · CEP {{ S.cep }}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Base Júnior · Empresa Júnior vinculada à UFSM{% if S.cnpj %} · CNPJ {{ S.cnpj }}{% endif %}</span>
+      <span><a href="{{ B }}transparencia.html">Transparência</a> · <a href="{{ B }}politica-de-privacidade.html">Política de Privacidade</a> · <button type="button" data-consent-open>Preferências de cookies</button></span>
+    </div>
+  </div>
+</footer>
+
+<div class="consent-banner" id="consent" role="region" aria-label="Aviso de cookies" hidden>
+  <p style="margin:0">Cookies de medição só após seu aceite. <a href="{{ B }}politica-de-privacidade.html#cookies">Privacidade</a></p>
+  <div class="consent-banner__actions">
+    <button type="button" class="btn btn--glass btn--sm" data-consent-reject>Recusar</button>
+    <button type="button" class="btn btn--white btn--sm" data-consent-accept>Aceitar</button>
+  </div>
+</div>
+
+<script src="{{ B }}assets/js/base27.js?v={{ V }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

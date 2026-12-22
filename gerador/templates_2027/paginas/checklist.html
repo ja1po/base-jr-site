@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-top" aria-labelledby="chk-titulo">
+  <div class="w11">
+    {{ ui.breadcrumb([('Ferramentas', B ~ 'index.html#servicos'), ('Checklist antes de construir', None)]) }}
+    <h1 id="chk-titulo">Checklist: 10 passos antes de construir em Santa Maria</h1>
+    <p class="page-top__lead">Da matrícula do terreno e regras do Plano Diretor até projetos, alvará e habite-se.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+      <a class="btn btn--cta btn--lg" href="materiais/checklist-antes-de-construir-santa-maria.pdf" download data-track="cta" data-track-loc="checklist_pdf">{{ ui.icon('download') }} Baixar PDF grátis</a>
+      <a class="btn btn--outline btn--lg" href="calculadora-custo-de-obra.html" data-track="cta" data-track-loc="checklist_calc">Simular no CUB-RS {{ ui.icon('arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="s11" style="padding-top:12px">
+  <div class="w11">
+    <div class="two-col">
+      {% for item in CHECKLIST %}
+      <div class="card-box card-box--tint">
+        <span class="step-item__n">{{ '%02d' % loop.index }}</span>
+        <h2 style="font-size:var(--fs-h4);margin-bottom:6px">{{ item.t }}</h2>
+        <p class="muted" style="font-size:var(--fs-sm);margin:0">{{ item.d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ui.closing_cta(
+  'Quer começar o projeto da sua casa com método?',
+  'Converse com nossa equipe sobre o terreno e o que sua família precisa. Retorno em até 24h úteis.',
+  'projetos/integrante-base.webp',
+  'Integrante da Base Jr. com camiseta oficial',
+  560, 798,
+  page.wa or S.wa_padrao
+) }}
+{% endblock %}
